@@ -10,7 +10,7 @@ metadata-files:
   - _extensions/WFRCAnalytics/wfrc-brand/wfrc-shared.yml
 
 website:
-  title: "WF-TDM Sharing Guidance"
+  title: "WF-TDM Development and Sharing Guidance"
   site-url: "https://wfrcanalytics.github.io/WF-TDM-Sharing-Policy/"
   repo-url: https://github.com/WFRCAnalytics/WF-TDM-Sharing-Policy
   repo-actions: [issue]
