@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: _site
+  brand: _extensions/WFRCAnalytics/wfrc-brand/brand.yml
+  render:
+    - index.md
+    - 1-leadership-memo.md
+    - 2-sharing-policy.md
+    - 3-validation-standard.md
+    - appendix-sources.md
+
+# Org-wide WFRC settings (navbar menus, footer, theme), then this site's own settings.
+metadata-files:
+  - _extensions/WFRCAnalytics/wfrc-brand/wfrc-shared.yml
+
+website:
+  title: "WF-TDM Sharing Guidance"
+  site-url: "https://wfrcanalytics.github.io/WF-TDM-Sharing-Policy/"
+  page-navigation: true
+  repo-url: https://github.com/WFRCAnalytics/WF-TDM-Sharing-Policy
+  repo-actions: [issue]
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - text: "Overview"
+        href: index.md
+      - text: "1. Decisions for leadership"
+        href: 1-leadership-memo.md
+      - text: "2. Sharing policy"
+        href: 2-sharing-policy.md
+      - text: "3. Validation sharing standard"
+        href: 3-validation-standard.md
+      - text: "Appendix: Sources"
+        href: appendix-sources.md
+
+format:
+  html:
+    toc: true
+    toc-depth: 3

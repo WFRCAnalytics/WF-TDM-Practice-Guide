@@ -1,8 +1,11 @@
-# Appendix: Sources (DRAFT)
+---
+title: "Appendix: Sources"
+subtitle: "WF-TDM sharing guidance, draft for review"
+---
 
-> **INTERNAL DRAFT** for WFRC/MAG review, 2026-12-02. Not adopted policy. Do not forward outside WFRC/MAG.
+> **DRAFT for review**, 2026-12-02. Not adopted WFRC/MAG policy. Comments are welcome as [GitHub issues](https://github.com/WFRCAnalytics/WF-TDM-Sharing-Policy/issues).
 
-Sources consulted for [1-leadership-memo.md](1-leadership-memo.md), [2-sharing-policy.md](2-sharing-policy.md), and [3-validation-standard.md](3-validation-standard.md).
+Sources consulted for [Decisions for Leadership](1-leadership-memo.md), [Sharing Policy](2-sharing-policy.md), and [Validation Sharing Standard](3-validation-standard.md).
 
 WFRC and UDOT:
 
