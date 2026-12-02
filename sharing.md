@@ -4,14 +4,14 @@ title: "1. Sharing"
 
 {{< include _banner.md >}}
 
-Which document holds which level of information, how the model is described, what every output carries, and how each document is disclaimed. Sections [1.1](#s1-1) to [1.4](#s1-4) can be reused in the model README and Model Users Group materials.
+Which document holds which level of information, how the model is described, what every output carries, and how each document is disclaimed. Sections [1.1](#s1-1) to [1.4](#s1-4) can be reused on the model home page and in Model Users Group materials.
 
 ## 1.1 Principles {#s1-1}
 
 1. **Open by default.** Documentation, evidence, and official model releases are public. Material is restricted only when WFRC/MAG lack the right to redistribute it, or when it is a draft not yet labeled as working material.
 2. **Share evidence with its limits.** Every published number carries its vintage, source, and status (observed, base-year modeled, forecast).
 3. **Publish aggregates freely; never publish anything that could identify a person or breach a data license.** Record-level survey data is never committed to a repository.
-4. **One front door.** One README section, one contact address, one version table.
+4. **One front door.** One model home page, one contact address, one version table. Every other page that mentions the model links to these rather than repeating them.
 5. **Disclaim, don't gate.** Labels and disclaimers, not access lists, tell readers what a result is and how far to trust it.
 6. **The official model is distinguishable from everything else.** Only WFRC/MAG-approved tagged releases are "official."
 7. **Show where numbers come from.** Every parameter, target, and forecast can be traced to its data, method, and version.
@@ -31,8 +31,8 @@ Every piece of model information sits at one of four levels. Each document holds
 
 | Document | Purpose | Level | Status | Disclaimer ([1.5](#s1-5)) |
 |---|---|---|---|---|
-| Model README | Front door: what the model is, how to get it, version table, terms of use | 1 | Official | Model README and release package |
-| Official release (tag and package) | The released model: scripts, control files, redistributable inputs, parameter register, run guide | 2 and 3 | Official | Model README and release package |
+| Model home page (the front page of the model's GitHub repository, its README file) | Front door: what the model is, how to get it, version table, terms of use | 1 | Official | Model home page and release package |
+| Official release (tag and package) | The released model: scripts, control files, redistributable inputs, parameter register, run guide | 2 and 3 | Official | Model home page and release package |
 | Development repository | Ongoing model development: branches, issues, pull requests | 3 | Working material | Development repository |
 | What's New | Changes since the previous version | 1 | Official | Process Report and related |
 | Process Report | Model structure and methods, coefficient and rate tables | 2 | Official | Process Report and related |
@@ -52,7 +52,7 @@ Every piece of model information sits at one of four levels. Each document holds
 
 1. **A document never holds a lower level than its row allows.** Level 4 data appears only in the restricted package or at its owner; other documents carry aggregates of it that meet the minimum group sizes ([3.2](validation.md#s3-2) rule 3).
 2. **Information moves up a level only through a gate.** Working material (Level 3) enters an official document only from the adopted run, in the standard groupings, with comparison labels ([3.5](validation.md#s3-5)).
-3. **Each level links down to the next,** so readers can trace a headline to its supporting detail and its working record: README to reports, reports to the calibration site and run records.
+3. **Each level links down to the next,** so readers can trace a headline to its supporting detail and its working record: model home page to reports, reports to the calibration site and run records.
 4. **The disclaimer matches the level and status,** not the audience: anyone may read any document except the restricted package.
 
 ### Notes
@@ -113,7 +113,7 @@ Required on each item, or in a metadata block one click away:
 Additional rules:
 
 - **Maps:** the legend says whether values are modeled. Suppress values on segments where the model has no basis for detail.
-- **Downloads:** include a README, a data dictionary, and a `metadata.json` or header block with the table above. No bare CSVs.
+- **Downloads:** include a short read-me note describing the files, a data dictionary, and a `metadata.json` or header block with the table above. No bare CSVs.
 - **Drafts:** watermark "DRAFT, not for decision use."
 - **Third-party runs:** must say "Run by [organization] using WF-TDM; not reviewed by WFRC/MAG" unless reviewed.
 
@@ -134,7 +134,7 @@ Anyone can land on any page from a search result or a forwarded link, without th
 
 | Document | Status | Disclaimer (banner text) |
 |---|---|---|
-| **Model README and release package** | Official, public | "WF-TDM v[X.Y.Z], released [date] by WFRC and MAG. Use is subject to the WF-TDM terms of use. Results are modeled estimates, not observations; results from a modified model must say so. Read 'About the model' before applying results. Contact: [address]." |
+| **Model home page and release package** | Official, public | "WF-TDM v[X.Y.Z], released [date] by WFRC and MAG. Use is subject to the WF-TDM terms of use. Results are modeled estimates, not observations; results from a modified model must say so. Read 'About the model' before applying results. Contact: [address]." |
 | **Development repository** | Working material, public | "WORKING MATERIAL. This repository holds ongoing development of WF-TDM. Branches other than `main` are unreleased and may change or be wrong. The latest official release is tag [vX.Y.Z]; use it for any applied work. Terms of use: [link]." |
 | **Restricted data package** | Restricted | "Restricted data for use with WF-TDM v[X.Y.Z], shared under [owner]'s terms. Do not redistribute. Owner: [name and link]." |
 | **Validation Report** (released) | Official, public | "Validation of WF-TDM v[X.Y.Z], base year [2023]. Most comparisons use observed data that were also used to calibrate the model; they show fit, not independent accuracy. Sections labeled 'Independent validation' use data held out from calibration. Model results are estimates with known limits; see 'Appropriate use.'" |

@@ -10,7 +10,7 @@ Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 | Role | Responsible for |
 |---|---|
-| **Release owner** | README, terms of use, version table, contact line, release package |
+| **Release owner** | Model home page, terms of use, version table, contact line, release package |
 | **Modeling lead** | Model structure, estimation, calibration plan and log, Validation Report |
 | **Data steward** | Rights inventory, observed data handling, privacy rules |
 | **Land-use lead** | SE data versions and approval |
@@ -23,7 +23,7 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 - **One owner per release** ([6.1](#s6-1)).
 - **Joint sign-off.** WFRC and MAG both sign off on an official release.
-- **One front door.** One contact address (`analytics@wfrc.utah.gov`) and one version table, linked from every page that mentions the model.
+- **One front door.** One model home page, one contact address (`analytics@wfrc.utah.gov`), and one version table, linked from every page that mentions the model ([1.1](sharing.md#s1-1) principle 4).
 - **Approval levels.**
 
   | What is published | Approved by |
@@ -63,8 +63,8 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 1. **History is clean.** The full git history, not only the current files, holds no Level 4 data, credentials, or personal information. Anything found is purged from history before the switch; once public, a repository can be copied and cached.
 2. **Restricted data loads from outside the repository,** from a secure share or the owner's site.
-3. **The disclaimer is in place:** README banner, GitHub "About" text, and a NOTICE file ([1.5](sharing.md#s1-5)).
-4. **Official is easy to find.** `main` holds the latest official release, releases are tags, and the README names the current version.
+3. **The disclaimer is in place:** a banner at the top of the model home page (the README), the GitHub "About" text, and a NOTICE file ([1.5](sharing.md#s1-5)).
+4. **Official is easy to find.** `main` holds the latest official release, releases are tags, and the model home page names the current version.
 5. **Branch protection** is on for `main` and release tags (GitHub provides it for public repositories).
 6. **Contribution guide and issue templates** say how outside reports and changes are handled, and what support to expect ([6.6](#s6-6)).
 
@@ -89,7 +89,7 @@ A sequence that fits current staffing:
 
 1. **Roles named** ([6.1](#s6-1)).
 2. **One version table** for each release's documentation, linked from every page.
-3. **Model README (1 to 2 pages):** what the model is, how to get it, terms-of-use summary, version table, contact, model-use notes, and labels.
+3. **Model home page (1 to 2 pages):** what the model is, how to get it, terms-of-use summary, version table, contact, model-use notes, and labels.
 4. **Terms of use, LICENSE, and NOTICE,** reviewed by counsel, in each repository.
 5. **Status disclaimers** on every public site and document.
 6. **Parameter register** for the current version.
