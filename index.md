@@ -19,14 +19,14 @@ This guidance covers the Wasatch Front Travel Demand Model (WF-TDM) from input d
 | Validation | Validation Report, sensitivity tests, review findings | 3 |
 | Release | Release package, documentation set, change-impact report | 4 |
 | Application | Project and plan forecasts, forecast memos, forecast archive | 5 |
-| Sharing | What each audience can see, labels, disclaimers | 1 |
+| Sharing | Information levels, document map, labels, disclaimers | 1 |
 | Governance | Roles, approvals, rights, privacy, support | 6 |
 
 Terms such as *calibration*, *validation*, *official*, and *adjustment factor* have one meaning throughout; see the [Glossary](#glossary).
 
 ## 1. Sharing
 
-What is open and what is restricted, how the model is described, and what every output carries. Sections 1.1 to 1.4 can be reused in the model README and Model Users Group materials.
+Which document holds which level of information, how the model is described, what every output carries, and how each document is disclaimed. Sections 1.1 to 1.4 can be reused in the model README and Model Users Group materials.
 
 ### 1.1 Principles
 
@@ -38,43 +38,51 @@ What is open and what is restricted, how the model is described, and what every 
 6. **The official model is distinguishable from everything else.** Only WFRC/MAG-approved tagged releases are "official."
 7. **Show where numbers come from.** Every parameter, target, and forecast can be traced to its data, method, and version.
 
-### 1.2 What is open and what is restricted
+### 1.2 Information levels and where they live
 
-Access depends on the material, not on who asks. Anyone can get open material; restricted material is shared only on its owner's terms.
+Every piece of model information sits at one of four levels. Each document holds a set level, and its disclaimer (1.5) says what that level means for the reader.
 
-**Key.** **O** = open: published, no request. **W** = open working material: published with the working-material disclaimer (1.5). **S** = summary open; detail is staff-only until adopted. **L** = link to the owning source instead of republishing. **R** = restricted: on request, under the data owner's terms.
-
-| Material | Access | Notes |
+| Level | What it contains | Reader takeaway |
 |---|---|---|
-| Official releases: scripts, control files, and inputs WFRC/MAG may redistribute | O | Tagged releases in a public repository, under the terms of use |
-| Restricted inputs: licensed, survey-derived, or partner data | R | Separate package, or a link to the owner; never bundled with the public release |
-| Development branches and working material | W | Calibration sites, run records, development branches |
-| Model process, run guide, software requirements | O | |
-| Scenario definitions and assumptions | O | One-page definition per official scenario (2.1) |
-| Future-year SE forecasts below county level | S | Open once adopted; county summaries open while in draft |
-| Parcel-level land-use data | R | |
-| Parameter register, estimation reports, coefficients, estimation code | O | |
-| Estimation datasets | L/R | Per the data owner's terms |
-| Calibration plan, targets, and log | O | |
-| Validation Report, sensitivity tests, validation workbooks | O | |
-| Count-station comparisons | O/L | Per 3.3 |
-| Change-impact report | O | |
-| Model outputs from official runs, base and future | O | With the labels in 1.4; draft scenario outputs are W |
-| Survey data | L/R | Aggregates meeting 3.2 rule 3 are O |
-| Traffic forecasts for projects | O | With the forecast disclaimer and forecast memo (5.2) |
-| Forecast archive and look-back summaries | O | |
-| Run records for official runs | O | |
-| Terms of use, license, disclaimers | O | |
-| Version history, errata, data dictionary | O | |
-| Registry of third-party runs | O | |
-| Support | Tiered | Per 6.6 |
+| **1. Headline** | Region, county, and major-corridor results; plain-language summaries; Level 1 validation metrics (3.2) | What the model says at the scale it claims to be reliable |
+| **2. Supporting** | Component-level detail: coefficients and rates, one-way breakdowns (county, facility class, period), station and screenline tables, change-impact detail | How the headline was produced and checked |
+| **3. Working** | Intermediate and abandoned runs, combined breakdowns, tuning views, link- and TAZ-level outputs, draft scenarios, code in development | How the work is being done; not for citation |
+| **4. Restricted** | Record-level survey data, licensed data, partner data WFRC/MAG may not redistribute | Not published; held only in a restricted package or at its owner |
 
-**Notes**
+#### Document map
 
-- **Why the model can be open.** Running it requires Cube/Voyager, a licensed product, so the practical barrier stays with serious users. Labels, disclaimers, and the third-party rules (5.3) carry the limits. Model files held by WFRC and MAG are generally public records under GRAMA (6.4).
+| Document | Purpose | Level | Status | Disclaimer (1.5) |
+|---|---|---|---|---|
+| Model README | Front door: what the model is, how to get it, version table, terms of use | 1 | Official | Model README and release package |
+| Official release (tag and package) | The released model: scripts, control files, redistributable inputs, parameter register, run guide | 2 and 3 | Official | Model README and release package |
+| Development repository | Ongoing model development: branches, issues, pull requests | 3 | Working material | Development repository |
+| What's New | Changes since the previous version | 1 | Official | Process Report and related |
+| Process Report | Model structure and methods, coefficient and rate tables | 2 | Official | Process Report and related |
+| Estimation reports and parameter register | Where each parameter came from (2.2) | 2 | Official | Process Report and related |
+| Calibration plan and log | Targets, tolerances, changes, results (2.3) | 2 | Official at release; working before | Process Report and related, or Calibration site |
+| Validation Report | Fit, independent validation, sensitivity tests, review (3.5) | 1 in the body, 2 in the appendix | Official; Draft before release | Validation Report (released or before release) |
+| Change-impact report | How results moved from the previous version (4.3) | 1 and 2 | Official | Process Report and related |
+| Calibration site | Per-run calibration reports | 2 and 3 | Working material | Calibration site |
+| Run records site | Records and outputs of model runs | 3 | Working material | Model runs site |
+| Scenario summaries and maps | Published results for official scenarios | 1 | Official | Published scenario summaries and maps |
+| Output downloads | Link-, segment-, and TAZ-level results from official runs | 3 | Official run, working detail | Downloads |
+| Forecast memo | One forecast for one plan, project, or study (5.2) | 2 | Official, Draft, or Third-party | Project traffic forecasts, or Third-party runs |
+| Forecast look-back summaries | Past forecasts compared with what happened (5.4) | 1 and 2 | Official | Process Report and related |
+| Restricted data package | Data shared only on its owner's terms | 4 | Restricted | Restricted data package |
+
+#### Rules
+
+1. **A document never holds a lower level than its row allows.** Level 4 data appears only in the restricted package or at its owner; other documents carry aggregates of it that meet the minimum group sizes (3.2 rule 3).
+2. **Information moves up a level only through a gate.** Working material (Level 3) enters an official document only from the adopted run, in the standard groupings, with comparison labels (3.5).
+3. **Each level links down to the next,** so readers can trace a headline to its supporting detail and its working record: README to reports, reports to the calibration site and run records.
+4. **The disclaimer matches the level and status,** not the audience: anyone may read any document except the restricted package.
+
+#### Notes
+
 - **Terms of use replace the release letter.** They keep its substance and are public: users are responsible for how they apply and interpret results; changes to the model are disclosed, and results from a modified model are labeled (1.4); results do not imply WFRC/MAG review or endorsement; the model is provided without warranty; users consult staff before the uses listed in 5.1 rule 6.
 - **The Model Users Group is a community, not an access tier.** Anyone may join. Members get release and errata notices, onboarding, the annual meeting, and review of drafts (3.7). Registration is optional and encouraged, so users hear about corrections.
 - **Rights first.** An input is published only after its owner's terms are confirmed in the rights inventory (6.3).
+- **Future-year SE forecasts below county level** are Level 3 working material until adopted.
 - **Results are published even when they miss targets,** with an explanation.
 
 ### 1.3 About the model (model-use notes)
@@ -149,10 +157,11 @@ Anyone can land on any page from a search result or a forwarded link, without th
 | Document | Status | Disclaimer (banner text) |
 |---|---|---|
 | **Model README and release package** | Official, public | "WF-TDM v[X.Y.Z], released [date] by WFRC and MAG. Use is subject to the WF-TDM terms of use. Results are modeled estimates, not observations; results from a modified model must say so. Read 'About the model' before applying results. Contact: [address]." |
+| **Development repository** | Working material, public | "WORKING MATERIAL. This repository holds ongoing development of WF-TDM. Branches other than `main` are unreleased and may change or be wrong. The latest official release is tag [vX.Y.Z]; use it for any applied work. Terms of use: [link]." |
 | **Restricted data package** | Restricted | "Restricted data for use with WF-TDM v[X.Y.Z], shared under [owner]'s terms. Do not redistribute. Owner: [name and link]." |
 | **Validation Report** (released) | Official, public | "Validation of WF-TDM v[X.Y.Z], base year [2023]. Most comparisons use observed data that were also used to calibrate the model; they show fit, not independent accuracy. Sections labeled 'Independent validation' use data held out from calibration. Model results are estimates with known limits; see 'Appropriate use.'" |
 | **Validation Report** (before release) | Draft, public | "DRAFT. Preliminary results from calibration run [C##], [date]. Numbers will change before WF-TDM v[X.Y] is released. Not for citation or decision use." |
-| **Process Report, What's New, Data Dictionary, estimation reports** | Official, public | "Documents WF-TDM v[X.Y.Z], released [date]. The current version is [link]." |
+| **Process Report and related** (What's New, Data Dictionary, estimation reports, parameter register, calibration log, change-impact report, look-back summaries) | Official, public | "Documents WF-TDM v[X.Y.Z], released [date]. The current version is [link]." |
 | **Any page for a superseded version** | Superseded, public | "SUPERSEDED. This page documents WF-TDM v[X.Y], replaced by v[A.B] on [date]. Kept for reference. Use [link] for current work." |
 | **Calibration site** | Working material, public | "WORKING MATERIAL. This site records the calibration of WF-TDM v[X] while it is being built. It shows intermediate model runs; results change from run to run and most runs are not adopted. Observed targets were used to adjust the model, so agreement shows fit, not independent accuracy. Not an official WFRC/MAG product and not for citation. Official results: [Validation Report link]. Questions: [address]." |
 | **Model runs site** | Working material, public | "WORKING RECORD of model runs by WFRC/MAG staff. Listing a run here does not make it official or reviewed. Runs may use draft inputs or draft model versions. Official scenario results are published in [plan or documentation link]." |
@@ -327,15 +336,15 @@ Rules:
 2. **Match openness to the scale the model claims.** The model claims reliability at regional, county, and major-corridor scales. Those are the headline results. Finer groupings are supporting evidence, not claims.
 3. **Set a minimum size per group.** Report a group statistic (percent difference, %RMSE) only when the group has enough observations. Suggested minimums: 10 count stations, 5 screenline crossings, 50 unweighted survey records, 3 transit routes. Below that, show the individual points with no summary statistic, or merge the group into its parent. *These are suggestions, not FHWA thresholds; check against the FHWA manual before citing.*
 4. **Show error against volume.** Percent error on low-volume roads is high by nature. Group by volume band (e.g. under 5k, 5k to 10k, 10k to 25k, 25k to 50k, over 50k) and show a scatter or %RMSE by band, so local misfit is seen at its scale.
-5. **Single breakdowns are open; combined breakdowns are on request.** County alone or functional class alone: open. County × class × period × vehicle class: on request or internal, unless every cell meets rule 3.
+5. **Single breakdowns are Level 2; combined breakdowns are Level 3.** County alone or functional class alone: Level 2. County × class × period × vehicle class: Level 3 working material, unless every cell meets rule 3.
 6. **Explain outliers; don't hide them.** List any station, screenline, or route that misses widely, with a one-line reason: count problem, network coding, known model limit, or unexplained. "Unexplained" is acceptable.
-7. **State a target for each Tier 1 metric** before results are known (e.g. %RMSE by volume band, regional VMT within a stated percent), and report whether it was met.
+7. **State a target for each Level 1 metric** before results are known (e.g. %RMSE by volume band, regional VMT within a stated percent), and report whether it was met.
 
-#### Tiers
+#### Levels by topic
 
-**Tier 1** is the headline, open, in the Validation Report. **Tier 2** is open supporting detail, interactive or in an appendix. **Tier 3** is on request or internal.
+Levels as defined in 1.2: **Level 1** goes in the body of the Validation Report; **Level 2** in its appendix or interactive views; **Level 3** stays in working material.
 
-| Topic | Tier 1 | Tier 2 | Tier 3 |
+| Topic | Level 1 | Level 2 | Level 3 |
 |---|---|---|---|
 | Highway volumes (count stations) | Region and functional class: count, percent difference, %RMSE; %RMSE by volume band; scatter | County; area type; period; vehicle class (one at a time); station table (3.3) with calibration flag | Combined breakdowns; hourly profiles; parallel-corridor tuning |
 | Time of day | Regional share of daily volume by period | Period by facility class | Hourly profiles |
@@ -348,7 +357,7 @@ Rules:
 | Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips; access mode shares | Boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
 | Calibration history | Final run, plus summary of rounds (target, change, result) | Calibration site as a labeled archive | Abandoned or hidden runs, run configs |
-| Observed data | Aggregates only | Aggregated survey tables meeting 3.2 rule 3 | Record-level survey data: never in git; shared only under the owner's terms |
+| Observed data | Aggregates only | Aggregated survey tables meeting 3.2 rule 3 | Aggregates below the minimum group size; record-level data is Level 4 and stays in the restricted package |
 
 ### 3.3 Continuous count stations
 
@@ -364,7 +373,7 @@ Continuous count stations (CCS) are UDOT's permanent recorders of volume, classi
 | Station-to-segment matching | **Publish** the rule and the crosswalk. | Reproducible and checkable. |
 | Observed vs. modeled by station | **Publish** for the base year, using the fields below. | Core evidence. |
 | Station-level error | **Publish** percent and absolute difference by station, grouped per 3.2. Flag outliers with notes. | Aggregates alone hide local misfit. |
-| Raw hourly or 5-minute data | **Link** to UDOT. Derived hourly profiles on request. | Not ours to republish. |
+| Raw hourly or 5-minute data | **Link** to UDOT. Derived hourly profiles are Level 3. | Not ours to republish. |
 | Counts from cities or consultants | **On request**, with the owner's permission. | Rights unknown. |
 
 #### Station table fields
@@ -379,13 +388,13 @@ Continuous count stations (CCS) are UDOT's permanent recorders of volume, classi
 
 ### 3.4 The calibration site
 
-A public calibration site, with its per-run reports, shows the process, and that openness supports trust. It can include Tier 2 and some Tier 3 detail if it meets these conditions:
+A public calibration site, with its per-run reports, shows the process, and that openness supports trust. It holds Level 2 and Level 3 detail and meets these conditions:
 
 1. **No record-level or licensed data.** Load survey records and licensed data from a secure share; commit only aggregates that meet the minimum group sizes, or extracts stripped to the fields the reports use (zone, district, county; never coordinates or addresses).
 2. **No record-level views.** Anything sent to the browser is aggregated first (e.g. access distance in bins, not one row per respondent).
 3. **Working-material disclaimer on every page** (1.5).
 4. **Standard groupings available,** including volume bands (3.2 rule 4) and a `used_in_calibration` flag on stations and screenlines.
-5. **Same groupings as the Validation Report.** The adopted run's Tier 1 and Tier 2 views become the Validation Report (3.5), so the working site and the official report match.
+5. **Same groupings as the Validation Report.** The adopted run's Level 1 and Level 2 views become the Validation Report (3.5), so the working site and the official report match.
 
 ### 3.5 What moves from calibration into the Validation Report
 
@@ -396,30 +405,30 @@ The calibration site is the lab notebook; the Validation Report is the published
 A result moves into the Validation Report only when all of these hold:
 
 1. It comes from the **adopted run** for a tagged release (e.g. `v10.0.0`), not an intermediate calibration run. The report is labeled by release version; the calibration run ID appears once, as provenance.
-2. Its grouping is on the Tier 1 or Tier 2 list (3.2) and every reported group meets the minimum size.
+2. Its grouping is on the Level 1 or Level 2 list (3.2) and every reported group meets the minimum size.
 3. It carries a comparison label (3.1).
 4. Its observed data source, year, and any exclusions are documented.
 
 #### Contents of the Validation Report
 
-| Report section | Content | Source tier |
+| Report section | Content | Level |
 |---|---|---|
-| 1. Summary | One page: what was compared, headline fit at region and functional-class level, targets met or missed, main limitations | Tier 1 |
+| 1. Summary | One page: what was compared, headline fit at region and functional-class level, targets met or missed, main limitations | Level 1 |
 | 2. Data and method | Observed sources and years, day type, exclusions, matching rules, which data were used in calibration vs. held out, metrics and targets used; link to the parameter register (2.2) | — |
 | 3. Calibration summary | Table of calibration rounds grouped by stage: target, change made, result. Final constants and every adjustment factor (2.3, rule 4). Not one page per run. | Summary of calibration log |
-| 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Tier 1 charts in the body, Tier 2 tables in an appendix or interactive view | Tier 1, Tier 2 |
-| 5. Independent validation | Results against data not used in calibration (other count years, held-out stations, speeds, route ridership, backcast). If none exist, say so. | Tier 1, Tier 2 |
-| 6. Known misfits | Outlier list with one-line reasons (3.2 rule 6) | Tier 2 |
-| 7. Sensitivity tests | Results of the standard test set (3.6) | Tier 1 |
+| 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts in the body, Level 2 tables in an appendix or interactive view | Levels 1 and 2 |
+| 5. Independent validation | Results against data not used in calibration (other count years, held-out stations, speeds, route ridership, backcast). If none exist, say so. | Levels 1 and 2 |
+| 6. Known misfits | Outlier list with one-line reasons (3.2 rule 6) | Level 2 |
+| 7. Sensitivity tests | Results of the standard test set (3.6) | Level 1 |
 | 8. Review | Peer and partner review findings and responses (3.7) | — |
 | 9. Appropriate use | Model-use notes (1.3) | — |
-| Appendix | Station table, screenline table, data dictionary for the tables | Tier 2 |
+| Appendix | Station table, screenline table, data dictionary for the tables | Level 2 |
 
 #### What stays on the calibration site only
 
 - Intermediate and abandoned runs, run-to-run comparisons, and the run selector.
 - Tuning views (parallel-corridor calibration, single-station hourly profiles, county-by-class-by-period combinations).
-- Tier 3 detail generally, and anything that fails the minimum group size.
+- Level 3 detail generally, and anything that fails the minimum group size.
 - Debug output and working notes.
 
 #### Before release
@@ -557,7 +566,7 @@ The only direct evidence of forecast accuracy is comparing past forecasts with w
 
 ## 6. Governance
 
-Roles, approvals, rights, privacy, openness, support, and access.
+Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 ### 6.1 Roles
 
@@ -607,12 +616,19 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 ### 6.5 Openness by default
 
-- **Set by policy, not by repository.** Whether material is public follows the table in 1.2, whoever creates the repository or site.
-- **Open:** official releases, documentation, estimation and calibration records, validation evidence, and official run outputs.
-- **Open as working material:** development branches, calibration sites, and run records, each with the working-material disclaimer.
+- **Set by policy, not by repository.** What a repository or site may hold follows the levels and document map in 1.2.
+- **Open:** every document in 1.2 except the restricted data package, each with its disclaimer.
 - **Restricted:** only data WFRC/MAG may not redistribute, shared on the owner's terms.
-- **Check before publishing** any repository or site: rights inventory, privacy rules, disclaimer.
 - **Outside contributions** come by fork and pull request, are reviewed like staff changes (2.4), and are credited in release notes.
+
+#### Before a repository is made public
+
+1. **History is clean.** The full git history, not only the current files, holds no Level 4 data, credentials, or personal information. Anything found is purged from history before the switch; once public, a repository can be copied and cached.
+2. **Restricted data loads from outside the repository,** from a secure share or the owner's site.
+3. **The disclaimer is in place:** README banner, GitHub "About" text, and a NOTICE file (1.5).
+4. **Official is easy to find.** `main` holds the latest official release, releases are tags, and the README names the current version.
+5. **Branch protection** is on for `main` and release tags (GitHub provides it for public repositories).
+6. **Contribution guide and issue templates** say how outside reports and changes are handled, and what support to expect (6.6).
 
 ### 6.6 Support
 
@@ -626,7 +642,7 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 - **Branding.** Only official runs may use WFRC/MAG branding or be called official. Runs that break the terms of use are not reviewed or endorsed, and WFRC/MAG may say so publicly.
 - **Restricted data** access ends when its owner's terms are breached.
-- **Branch protection** on the main branch and release tags before outside contributions are accepted (requires a GitHub plan that enforces it).
+- **Branch protection** on `main` and release tags (6.5).
 - **Official releases are tags.** Development branches are working material and are labeled as such wherever they are visible.
 
 ### 6.8 Rollout sequence
