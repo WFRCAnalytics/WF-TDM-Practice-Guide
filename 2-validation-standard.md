@@ -104,7 +104,7 @@ A public calibration site, with its per-run reports, shows the process, and that
 
 1. **No record-level or licensed data.** Load survey records and licensed data from a secure share; commit only aggregates that meet the minimum group sizes, or extracts stripped to the fields the reports use (zone, district, county; never coordinates or addresses).
 2. **No record-level views.** Anything sent to the browser is aggregated first (e.g. access distance in bins, not one row per respondent).
-3. **Working-material disclaimer on every page** ([policy, section 5](2-sharing-policy.md)).
+3. **Working-material disclaimer on every page** ([policy, section 5](1-sharing-policy.md)).
 4. **Standard groupings available,** including volume bands (rule 4) and a `used_in_calibration` flag on stations and screenlines.
 5. **Same groupings as the Validation Report.** The adopted run's Tier 1 and Tier 2 views become the Validation Report (section 5), so the working site and the official report match.
 
@@ -134,7 +134,7 @@ A result moves into the Validation Report only when all of these hold:
 | 5. Independent validation | Results against data not used in calibration (other count years, held-out stations, speeds, route ridership). If none exist, say so. | Tier 1, Tier 2 |
 | 6. Known misfits | Outlier list with one-line reasons (rule 6) | Tier 2 |
 | 7. Sensitivity tests | Response to fuel cost, transit service, growth, and similar tests, with expected direction and size | Tier 1 |
-| 8. Appropriate use | Model-use notes ([policy, section 3](2-sharing-policy.md)) | — |
+| 8. Appropriate use | Model-use notes ([policy, section 3](1-sharing-policy.md)) | — |
 | Appendix | Station table, screenline table, data dictionary for the tables | Tier 2 |
 
 ### What stays on the calibration site only

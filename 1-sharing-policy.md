@@ -5,7 +5,7 @@ subtitle: "WF-TDM sharing guidance, draft for review"
 
 > **DRAFT for review**, 2026-12-02. Not adopted WFRC/MAG policy. Comments are welcome as [GitHub issues](https://github.com/WFRCAnalytics/WF-TDM-Sharing-Policy/issues).
 
-Written to be pasted into the model README and Model Users Group materials once leadership confirms the decisions in [Decisions for Leadership](1-leadership-memo.md).
+Who gets what, how the model is described, and what every output carries. Sections 1 to 4 are written to be reused in the model README and Model Users Group materials; section 5 is guidance for staff. Roles, rights, and versioning practices are in [Governance](3-governance.md).
 
 ---
 
@@ -34,7 +34,7 @@ Written to be pasted into the model README and Model Users Group materials once 
 | Calibration targets and adjustments | Full | O: targets, calibration log, calibration site; R: final constants | O: targets, calibration log, calibration site | S: "calibrated to survey and counts," with link |
 | Calibration working site (per-run reports) | Full | O: labeled working archive | O: labeled working archive | O: labeled working archive |
 | Validation and sensitivity testing | Full | R: validation workbooks, test scripts | O: Validation Report, sensitivity summary | S: key results and limitations |
-| Count-station comparisons | Full | O/L per [validation standard](3-validation-standard.md) | O/L per validation standard | S: summary statistics |
+| Count-station comparisons | Full | O/L per [validation standard](2-validation-standard.md) | O/L per validation standard | S: summary statistics |
 | Model outputs: base year | Full | R: link-, segment-, and TAZ-level outputs | S: region, county, corridor, screenline summaries | S: published maps and summaries |
 | Model outputs: future scenarios | Full | R: with labels (section 4) | S: published scenario summaries | S: official, labeled summaries only |
 | Survey data (household travel, UTA on-board) | Full, from a secure share, not git | L/R: per survey owner's terms | S: published survey reports and aggregates | S: published reports only |
@@ -95,7 +95,7 @@ Required on each item, or in a metadata block one click away:
 | Year | Observed year or model year |
 | Geography and unit | Segment, link, TAZ, county, district; AADT vs. average weekday; units |
 | Key assumptions | SE data version, network and project list, pricing and transit year |
-| Comparison label | Calibration check / Independent validation / Reasonableness check / Forecast ([validation standard](3-validation-standard.md)) |
+| Comparison label | Calibration check / Independent validation / Reasonableness check / Forecast ([validation standard](2-validation-standard.md)) |
 | Source of observed data | Owner, dataset, year, link |
 | Limits | Link to the model-use notes |
 | Contact and date | Who to ask, and when the item was made |

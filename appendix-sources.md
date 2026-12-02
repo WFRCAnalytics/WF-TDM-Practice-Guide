@@ -5,7 +5,7 @@ subtitle: "WF-TDM sharing guidance, draft for review"
 
 > **DRAFT for review**, 2026-12-02. Not adopted WFRC/MAG policy. Comments are welcome as [GitHub issues](https://github.com/WFRCAnalytics/WF-TDM-Sharing-Policy/issues).
 
-Sources consulted for [Decisions for Leadership](1-leadership-memo.md), [Sharing Policy](2-sharing-policy.md), and [Validation Sharing Standard](3-validation-standard.md).
+Sources consulted for the [Sharing Policy](1-sharing-policy.md), [Validation Sharing Standard](2-validation-standard.md), and [Governance](3-governance.md).
 
 WFRC and UDOT:
 

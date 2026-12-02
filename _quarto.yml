@@ -4,9 +4,9 @@ project:
   brand: _extensions/WFRCAnalytics/wfrc-brand/brand.yml
   render:
     - index.md
-    - 1-leadership-memo.md
-    - 2-sharing-policy.md
-    - 3-validation-standard.md
+    - 1-sharing-policy.md
+    - 2-validation-standard.md
+    - 3-governance.md
     - appendix-sources.md
 
 # Org-wide WFRC settings (navbar menus, footer, theme), then this site's own settings.
@@ -25,12 +25,12 @@ website:
     contents:
       - text: "Overview"
         href: index.md
-      - text: "1. Decisions for leadership"
-        href: 1-leadership-memo.md
-      - text: "2. Sharing policy"
-        href: 2-sharing-policy.md
-      - text: "3. Validation sharing standard"
-        href: 3-validation-standard.md
+      - text: "1. Sharing policy"
+        href: 1-sharing-policy.md
+      - text: "2. Validation sharing standard"
+        href: 2-validation-standard.md
+      - text: "3. Governance"
+        href: 3-governance.md
       - text: "Appendix: Sources"
         href: appendix-sources.md
 
