@@ -1,10 +1,10 @@
 ---
-title: "WF-TDM Development and Sharing Guidance"
+title: "WF-TDM Practice Guide"
 subtitle: "Recommended practice for developing, validating, releasing, applying, and sharing the Wasatch Front Travel Demand Model"
 date: 2026-12-02
 ---
 
-> **DRAFT for review.** Not adopted WFRC/MAG policy. Comments are welcome as [GitHub issues](https://github.com/WFRCAnalytics/WF-TDM-Sharing-Policy/issues).
+> **DRAFT for review.** Not adopted WFRC/MAG policy. Comments are welcome as [GitHub issues](https://github.com/WFRCAnalytics/WF-TDM-Practice-Guide/issues).
 
 ## 0. Scope and lifecycle
 
