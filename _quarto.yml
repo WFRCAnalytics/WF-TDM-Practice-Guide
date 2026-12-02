@@ -4,6 +4,14 @@ project:
   brand: _extensions/WFRCAnalytics/wfrc-brand/brand.yml
   render:
     - index.md
+    - sharing.md
+    - development.md
+    - validation.md
+    - release.md
+    - application.md
+    - governance.md
+    - glossary.md
+    - sources.md
 
 # Org-wide WFRC settings (navbar menus, footer, theme), then this site's own settings.
 metadata-files:
@@ -14,10 +22,24 @@ website:
   site-url: "https://wfrcanalytics.github.io/WF-TDM-Practice-Guide/"
   repo-url: https://github.com/WFRCAnalytics/WF-TDM-Practice-Guide
   repo-actions: [issue]
+  page-navigation: true
+  sidebar:
+    style: docked
+    contents:
+      - text: "Executive summary"
+        href: index.md
+      - sharing.md
+      - development.md
+      - validation.md
+      - release.md
+      - application.md
+      - governance.md
+      - glossary.md
+      - sources.md
 
 format:
   html:
     toc: true
-    toc-location: left
+    toc-location: right
     toc-depth: 3
     toc-expand: 1

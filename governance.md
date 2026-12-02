@@ -1,0 +1,104 @@
+---
+title: "6. Governance"
+---
+
+{{< include _banner.md >}}
+
+Roles, approvals, rights, privacy, openness, support, and repository controls.
+
+## 6.1 Roles {#s6-1}
+
+| Role | Responsible for |
+|---|---|
+| **Release owner** | README, terms of use, version table, contact line, release package |
+| **Modeling lead** | Model structure, estimation, calibration plan and log, Validation Report |
+| **Data steward** | Rights inventory, observed data handling, privacy rules |
+| **Land-use lead** | SE data versions and approval |
+| **Network lead** | Master network and project coding |
+| **Reviewer** | Second check before release ([2.4](development.md#s2-4), rule 5) |
+
+Each role has a named person and a back-up, at WFRC and at MAG where both maintain the material.
+
+## 6.2 Ownership and approvals {#s6-2}
+
+- **One owner per release** ([6.1](#s6-1)).
+- **Joint sign-off.** WFRC and MAG both sign off on an official release.
+- **One front door.** One contact address (`analytics@wfrc.utah.gov`) and one version table, linked from every page that mentions the model.
+- **Approval levels.**
+
+  | What is published | Approved by |
+  |---|---|
+  | Model release | Technical committee or equivalent, plus WFRC and MAG directors |
+  | Validation Report and change-impact report | Modeling lead, plus release owner |
+  | SE data version | Land-use lead |
+  | Scenario summary | Modeling lead, plus program manager |
+  | Working material (calibration site, run records) | Modeling lead; carries the working-material disclaimer |
+
+- **Exceptions in writing.** Access to restricted data outside its owner's standard terms is granted in writing by a named director, with the owner's agreement, and logged.
+
+## 6.3 Data rights {#s6-3}
+
+- **Rights inventory.** Keep a file-by-file list of every input and observed dataset with its owner and redistribution terms. Check it before anything goes into a public repository or site.
+- **Owners first.** Survey data, commercial data (e.g. LOCUS), partner networks, and count data are shared on their owners' terms. When terms are unclear, link to the owner or share on request.
+- **Coordinate with data owners** before publishing detailed comparisons against their data, e.g. station-level comparisons against UDOT counts, route-level comparisons against UTA ridership.
+- **Licensing.** Each repository carries a LICENSE or NOTICE file. Documentation and evidence follow WFRC's CC BY 4.0 terms. Model code and redistributable inputs carry an open license and the terms of use, both reviewed by counsel before the first public release, including no-warranty and limitation-of-liability language.
+- **Funding terms.** Check grant and funding agreements (including federal planning funds) for access or data-sharing requirements.
+
+## 6.4 Privacy {#s6-4}
+
+- **Aggregates only** from person-level sources such as household and on-board surveys.
+- **Record-level data stays out of repositories.** Load it from a secure share or database. Commit only aggregates, or extracts stripped to zone, district, or county with no coordinates or addresses.
+- **Minimum group sizes** apply to every published table and chart ([3.2](validation.md#s3-2) rule 3).
+- **Nothing record-level reaches the browser.** Interactive pages receive aggregated data only.
+- **Public records.** Model inputs and outputs held by WFRC and MAG may be requested under GRAMA (Utah Code 63G-2). Classify them with counsel, and keep the sharing policy consistent with what would be released on request. Presuming openness matches GRAMA's default.
+
+## 6.5 Openness by default {#s6-5}
+
+- **Set by policy, not by repository.** What a repository or site may hold follows the levels and document map in [1.2](sharing.md#s1-2).
+- **Open:** every document in [1.2](sharing.md#s1-2) except the restricted data package, each with its disclaimer.
+- **Restricted:** only data WFRC/MAG may not redistribute, shared on the owner's terms.
+- **Outside contributions** come by fork and pull request, are reviewed like staff changes ([2.4](development.md#s2-4)), and are credited in release notes.
+
+### Before a repository is made public
+
+1. **History is clean.** The full git history, not only the current files, holds no Level 4 data, credentials, or personal information. Anything found is purged from history before the switch; once public, a repository can be copied and cached.
+2. **Restricted data loads from outside the repository,** from a secure share or the owner's site.
+3. **The disclaimer is in place:** README banner, GitHub "About" text, and a NOTICE file ([1.5](sharing.md#s1-5)).
+4. **Official is easy to find.** `main` holds the latest official release, releases are tags, and the README names the current version.
+5. **Branch protection** is on for `main` and release tags (GitHub provides it for public repositories).
+6. **Contribution guide and issue templates** say how outside reports and changes are handled, and what support to expect ([6.6](#s6-6)).
+
+## 6.6 Support {#s6-6}
+
+- **Three tiers:** self-serve documentation (everyone); onboarding and community support through the Model Users Group (anyone who joins); scheduled technical help (limited, by arrangement).
+- **No obligation beyond the tiers.** Public access does not create a duty to support every user.
+- **Published response time** for restricted-data requests and support questions (e.g. 10 business days).
+- **Annual Model Users Group meeting** to review releases, errata, look-back results, and requests.
+- **Training** for new users with each major release.
+
+## 6.7 Use, branding, and repository controls {#s6-7}
+
+- **Branding.** Only official runs may use WFRC/MAG branding or be called official. Runs that break the terms of use are not reviewed or endorsed, and WFRC/MAG may say so publicly.
+- **Restricted data** access ends when its owner's terms are breached.
+- **Branch protection** on `main` and release tags ([6.5](#s6-5)).
+- **Official releases are tags.** Development branches are working material and are labeled as such wherever they are visible.
+
+## 6.8 Rollout sequence {#s6-8}
+
+A sequence that fits current staffing:
+
+1. **Roles named** ([6.1](#s6-1)).
+2. **One version table** for each release's documentation, linked from every page.
+3. **Model README (1 to 2 pages):** what the model is, how to get it, terms-of-use summary, version table, contact, model-use notes, and labels.
+4. **Terms of use, LICENSE, and NOTICE,** reviewed by counsel, in each repository.
+5. **Status disclaimers** on every public site and document.
+6. **Parameter register** for the current version.
+7. **Calibration plan and single calibration log** for the current calibration.
+8. **Run records** for official runs through the run-management framework.
+9. **Validation Report** built to [part 3](validation.md), with the sensitivity test set, Process Report (including coefficient tables), and errata page.
+10. **Change-impact report** for the next release.
+11. **Count-station package.**
+12. **Forecast archive** started with the current plan scenarios.
+13. **Public release repository** for official releases, with restricted inputs packaged separately.
+14. **Hold until confirmed:** any input without confirmed rights.
+15. **Review after six months:** requests, support hours, errors found; adjust the guidance.

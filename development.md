@@ -1,0 +1,127 @@
+---
+title: "2. Development"
+---
+
+{{< include _banner.md >}}
+
+How inputs are prepared, parameters are set, the model is calibrated, and runs are checked and recorded.
+
+## 2.1 Input data {#s2-1}
+
+Inputs drive forecasts as much as model code does. Each input has an owner, a version, and a record of where it came from.
+
+| Input | Source and owner | Practice |
+|---|---|---|
+| **Socioeconomic (SE) data** | WFRC and MAG land-use modeling (REMM and MAG equivalents), county control totals | Versioned and dated as a set; control totals documented; only the adopted version, approved by the land-use lead, is used in an official run; changes between versions summarized by county and city |
+| **Highway networks** | Master network, coded from the adopted RTP, TIP, and amendments | One master network with project attributes (project ID, plan, phase, year); each scenario network built from it by script, not by hand; project list published with each scenario |
+| **Transit networks** | UTA service plans and RTP transit projects | Base-year service matched to a stated UTA service period; future service tied to plan projects |
+| **TAZ system and districts** | WFRC/MAG | Versioned; crosswalks to Census geography and to the previous TAZ system kept with each release |
+| **External trips** | Count data at cordon stations, statewide model | Source, year, and growth method documented |
+| **Observed data for estimation, calibration, and validation** | Survey sponsors, UDOT, UTA, commercial providers | Listed in the rights inventory ([6.3](governance.md#s6-3)) with year, owner, terms, and processing steps |
+
+Rules:
+
+1. **Every input file has a source note:** owner, date, version, and the script or workbook that produced it. Source workbooks (`_source - ...`) stay next to the files they produce.
+2. **Scripts, not hand edits,** produce model-ready inputs from source data, so they can be rerun when the source changes.
+3. **Input QA checks before an official run:** SE totals match control totals; network connectivity and attribute ranges pass; every plan project appears in the right scenario year; transit lines are connected to the network.
+4. **Scenario definitions are fixed and named.** Each official scenario (e.g. Base 2023, Needs 2036/2046/2055) has a one-page definition: SE version, network version, project list, pricing, and transit assumptions. Folder names follow the definition, not the other way around.
+5. **Draft inputs make draft runs.** A run that uses a draft input, such as an SE forecast still under review by the land-use program, is a Draft run ([1.4](sharing.md#s1-4)) and names the draft version.
+
+## 2.2 Model estimation {#s2-2}
+
+Estimation sets the model's parameters from data. Readers need to know which parameters came from data, which were borrowed or judged, and which were tuned in calibration.
+
+### Parameter register
+
+The register is a single table covering every parameter file and parameter block in the model. It is published with each release.
+
+| Field | Example |
+|---|---|
+| Component and file | Mode choice, `MC_Coefficients_HBW.txt` |
+| Origin | **Estimated** / **Borrowed** / **Asserted** / **Calibrated** (see below) |
+| Data source and year | 2023 Utah household travel survey; LOCUS 2023 |
+| Sample size | Unweighted records behind the estimate |
+| Method and tool | Multinomial logit (Larch); cross-classification; regression |
+| Date, model version, author | When the value was set, and in which version |
+| Changed in calibration | No / Yes, with original and calibrated values |
+| Report | Link to the estimation report or source note |
+
+**Origin categories**
+
+- **Estimated:** fitted to data with a stated method.
+- **Borrowed:** taken from another model or published source, which is named.
+- **Asserted:** set by professional judgment, with the reason recorded.
+- **Calibrated:** adjusted so model results match observed targets ([2.3](#s2-3)).
+
+An estimated coefficient that is changed during calibration becomes **asserted**, and the register records both values.
+
+### Estimation data
+
+1. **Survey processing is versioned code:** weighting, expansion, trip linking, cleaning, and geocoding to zones.
+2. **Each estimate names the exact dataset version** it used.
+3. **Record-level estimation data stays out of repositories** and follows the owner's terms ([6.4](governance.md#s6-4)).
+
+### Estimation report for each component
+
+1. Specification, with the alternatives tried and the reasons for the one chosen.
+2. Coefficients with standard errors or t-statistics, sample size, and goodness of fit.
+3. Implied behavior: value of time, ratio of out-of-vehicle to in-vehicle time, elasticities, compared with accepted ranges and with peer models.
+4. Comparison with the previous model version.
+5. Constraints imposed on any coefficient, and why.
+
+### Reasonableness rules
+
+- Coefficient signs and ratios fall within stated bounds; values outside them are explained.
+- Borrowed parameters name the source model, its region and year, and why they transfer.
+- Asserted parameters state the judgment and who made it.
+
+### Re-estimation cycle
+
+- A new household travel survey triggers re-estimation of the components it informs; the register shows which parameters were re-estimated and which carried over.
+- The register shows each parameter's age, so values from older surveys are visible.
+
+### Reproducibility
+
+- Estimation scripts live in a repository.
+- Scripts write the parameter files the model reads, with no hand copying between estimation output and model input.
+- Parameters set inside model scripts carry a register entry, not only a code comment.
+
+### Activity-based model (v11)
+
+The same register and report standard apply when estimating ActivitySim components, including its estimation mode.
+
+## 2.3 Calibration practice {#s2-3}
+
+Calibration adjusts a limited set of constants and factors so the base-year model matches observed targets. Section [3.1](validation.md#s3-1) covers how calibration results are labeled; this section covers how calibration is done.
+
+1. **Write a calibration plan before calibrating.** It lists, for each model step: targets, their sources and years, tolerances, and which parameters may be adjusted.
+2. **Set targets and tolerances in advance.** Changing a target or tolerance during calibration is logged with the reason.
+3. **Adjust constants and factors, not estimated coefficients.** Mode-specific constants, friction factors, time-of-day factors, and similar factors are calibration parameters. Changing an estimated coefficient needs a logged reason and a register update ([2.2](#s2-2)).
+4. **Disclose every adjustment factor.** District-to-district factors (k-factors), special-generator adjustments, and scaling factors are listed in the register and in the Validation Report with their size and reason. Prefer fixing the cause over adding a factor.
+5. **Use one calibration log** with a standard entry: round, date, commit, change, target, result. The log records which observed data (stations, screenlines, survey targets) entered each round, so [3.1](validation.md#s3-1) can separate calibration checks from independent validation.
+6. **Stopping rule.** Calibration of a step ends when its targets are within tolerance, or when further change gives no clear improvement; the log says which.
+7. **Hold out data for validation** where possible: a set of count stations, another count year, or route-level ridership not used as a target.
+
+## 2.4 Quality assurance and testing {#s2-4}
+
+1. **Changes go through pull requests** with a description of what changed and what was run to confirm it.
+2. **Regression run for model changes.** A change to scripts or parameters is run against the current reference scenario, and the PR reports the change in key outputs: regional VMT, vehicle hours, mode shares, transit boardings, and screenline totals. Unexplained differences block the merge.
+3. **Input QA** ([2.1](#s2-1), rule 3) runs before every official run.
+4. **Output checks** after every official run: convergence reached, no negative or missing values, totals balance across steps (productions to attractions, trips to assignment).
+5. **Review before release:** a second staff member checks the calibration log, the register, and the Validation Report against the adopted run.
+
+## 2.5 Reproducibility and run records {#s2-5}
+
+Every official run can be reproduced and traced.
+
+| Recorded for every run | Example |
+|---|---|
+| Model version | Tag or commit, and whether the working copy had uncommitted changes |
+| Inputs | SE version, network version, scenario definition, and checksums of input files |
+| Software | Cube/Voyager version, Python environment, operating system |
+| Settings | Control Center file, overrides applied |
+| Convergence | Final assignment gap and iterations for each period |
+| Run time and machine | Start and end time, computer |
+| Status | Official / Draft / Sensitivity test / Third-party |
+
+Official runs are made through a run-management framework that records these fields automatically, or record them by hand. Third-party runs submitted for review provide the same record.
