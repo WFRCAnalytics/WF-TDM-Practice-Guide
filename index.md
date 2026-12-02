@@ -26,56 +26,55 @@ Terms such as *calibration*, *validation*, *official*, and *adjustment factor* h
 
 ## 1. Sharing
 
-Who gets what, how the model is described, and what every output carries. Sections 1.1 to 1.4 can be reused in the model README and Model Users Group materials.
+What is open and what is restricted, how the model is described, and what every output carries. Sections 1.1 to 1.4 can be reused in the model README and Model Users Group materials.
 
 ### 1.1 Principles
 
-1. **Open documentation and evidence; request-based model and licensed data.** Reading how the model works and how well it fits needs no permission. Running it needs a conversation.
+1. **Open by default.** Documentation, evidence, and official model releases are public. Material is restricted only when WFRC/MAG lack the right to redistribute it, or when it is a draft not yet labeled as working material.
 2. **Share evidence with its limits.** Every published number carries its vintage, source, and status (observed, base-year modeled, forecast).
 3. **Publish aggregates freely; never publish anything that could identify a person or breach a data license.** Record-level survey data is never committed to a repository.
 4. **One front door.** One README section, one contact address, one version table.
-5. **The official model is distinguishable from everything else.** Only WFRC/MAG-approved tagged releases are "official."
-6. **Show where numbers come from.** Every parameter, target, and forecast can be traced to its data, method, and version.
+5. **Disclaim, don't gate.** Labels and disclaimers, not access lists, tell readers what a result is and how far to trust it.
+6. **The official model is distinguishable from everything else.** Only WFRC/MAG-approved tagged releases are "official."
+7. **Show where numbers come from.** Every parameter, target, and forecast can be traced to its data, method, and version.
 
-### 1.2 Who gets what
+### 1.2 What is open and what is restricted
 
-**Key.** **O** = openly published, no request. **S** = summary or aggregate openly published; detail on request. **R** = on request, under the release letter. **L** = link to the owning source instead of republishing. **Full** = full access.
+Access depends on the material, not on who asks. Anyone can get open material; restricted material is shared only on its owner's terms.
 
-**Audiences.** **Staff** = WFRC/MAG. **MUG** = Model Users Group members (consultants, UDOT, UTA, cities, counties, researchers who have signed the release letter). **Community** = other transportation professionals and academics without a release letter. **Public** = general public.
+**Key.** **O** = open: published, no request. **W** = open working material: published with the working-material disclaimer (1.5). **S** = summary open; detail is staff-only until adopted. **L** = link to the owning source instead of republishing. **R** = restricted: on request, under the data owner's terms.
 
-| Material | Staff | MUG | Community | Public |
-|---|---|---|---|---|
-| Repository and release access | Full (write, branches, issues) | R: read access to tagged official releases | S: release notes, version table, how to request | S: what the model is, how to request access |
-| Model process and run instructions | Full | R: run guide, control-center scripts, required software | O: process report and flow diagram | O: plain-language overview |
-| Inputs and scenario assumptions | Full | R: input files, subject to rights | S: assumption tables (SE control totals, network year, project lists, key parameters) | S: one-page summary per published scenario |
-| Parameter register (2.2) | Full | O | O | S: description only |
-| Estimation reports and coefficient tables | Full | O | O | S: description only |
-| Estimation code | Full | O | O | — |
-| Estimation datasets | Full, from a secure share | L/R: per data owner's terms | L | L |
-| Calibration plan, targets, and log | Full | O | O | S: "calibrated to survey and counts," with link |
-| Calibration working site (per-run reports) | Full | O: labeled working archive | O: labeled working archive | O: labeled working archive |
-| Validation Report and sensitivity tests | Full | O, plus R: validation workbooks and test scripts | O | S: key results and limitations |
-| Count-station comparisons | Full | O/L per 3.3 | O/L per 3.3 | S: summary statistics |
-| Change-impact report (4.3) | Full | O | O | S: summary |
-| Model outputs: base year | Full | R: link-, segment-, and TAZ-level outputs | S: region, county, corridor, screenline summaries | S: published maps and summaries |
-| Model outputs: future scenarios | Full | R: with labels (1.4) | S: published scenario summaries | S: official, labeled summaries only |
-| Survey data (household travel, UTA on-board) | Full, from a secure share, not git | L/R: per survey owner's terms | S: published survey reports and aggregates | S: published reports only |
-| Land use and SE data (REMM, parcel-based) | Full | R | S: TAZ control totals | S: county summaries |
-| Traffic forecasts for projects | Full | R | S: with disclaimer | S: with disclaimer |
-| Forecast archive (5.4) | Full | R | S: look-back summaries | S: look-back summaries |
-| Run records and metadata (2.5) | Full | O for official runs | O for official runs | — |
-| Release letter, license, disclaimer text | Full | O | O | O |
-| Version history, errata, corrections | Full | O | O | O |
-| Data dictionary and field definitions | Full | O | O | S |
-| Registry of third-party and draft runs | Full | O | S | S |
-| Staff support and training | Full | Defined support tier | Docs only | Contact form |
+| Material | Access | Notes |
+|---|---|---|
+| Official releases: scripts, control files, and inputs WFRC/MAG may redistribute | O | Tagged releases in a public repository, under the terms of use |
+| Restricted inputs: licensed, survey-derived, or partner data | R | Separate package, or a link to the owner; never bundled with the public release |
+| Development branches and working material | W | Calibration sites, run records, development branches |
+| Model process, run guide, software requirements | O | |
+| Scenario definitions and assumptions | O | One-page definition per official scenario (2.1) |
+| Future-year SE forecasts below county level | S | Open once adopted; county summaries open while in draft |
+| Parcel-level land-use data | R | |
+| Parameter register, estimation reports, coefficients, estimation code | O | |
+| Estimation datasets | L/R | Per the data owner's terms |
+| Calibration plan, targets, and log | O | |
+| Validation Report, sensitivity tests, validation workbooks | O | |
+| Count-station comparisons | O/L | Per 3.3 |
+| Change-impact report | O | |
+| Model outputs from official runs, base and future | O | With the labels in 1.4; draft scenario outputs are W |
+| Survey data | L/R | Aggregates meeting 3.2 rule 3 are O |
+| Traffic forecasts for projects | O | With the forecast disclaimer and forecast memo (5.2) |
+| Forecast archive and look-back summaries | O | |
+| Run records for official runs | O | |
+| Terms of use, license, disclaimers | O | |
+| Version history, errata, data dictionary | O | |
+| Registry of third-party runs | O | |
+| Support | Tiered | Per 6.6 |
 
 **Notes**
 
-- **Releases.** MUG members get tagged releases (e.g. `v10.0.0`). Development branches (`v10x`, `calib/*`, `feature/*`) stay with staff. A LICENSE or NOTICE file states that model code and inputs are shared under the release letter.
-- **Why the runnable model stays on request.** It needs Cube/Voyager and other licensed software, and support cost grows with each user.
-- **Rights first.** Any input moves to a more open column only after its owner's terms are confirmed.
-- **Estimation and calibration are open.** Publishing how parameters were set is low risk and is what reviewers need most.
+- **Why the model can be open.** Running it requires Cube/Voyager, a licensed product, so the practical barrier stays with serious users. Labels, disclaimers, and the third-party rules (5.3) carry the limits. Model files held by WFRC and MAG are generally public records under GRAMA (6.4).
+- **Terms of use replace the release letter.** They keep its substance and are public: users are responsible for how they apply and interpret results; changes to the model are disclosed, and results from a modified model are labeled (1.4); results do not imply WFRC/MAG review or endorsement; the model is provided without warranty; users consult staff before the uses listed in 5.1 rule 6.
+- **The Model Users Group is a community, not an access tier.** Anyone may join. Members get release and errata notices, onboarding, the annual meeting, and review of drafts (3.7). Registration is optional and encouraged, so users hear about corrections.
+- **Rights first.** An input is published only after its owner's terms are confirmed in the rights inventory (6.3).
 - **Results are published even when they miss targets,** with an explanation.
 
 ### 1.3 About the model (model-use notes)
@@ -149,7 +148,8 @@ Anyone can land on any page from a search result or a forwarded link, without th
 
 | Document | Status | Disclaimer (banner text) |
 |---|---|---|
-| **Model README and release package** (private repo, MUG) | Official, restricted | "WF-TDM v[X.Y.Z], released [date] by WFRC and MAG. Shared under the WF-TDM release letter; do not redistribute. Results are modeled estimates, not observations. Read 'About the model' before applying results. Contact: [address]." |
+| **Model README and release package** | Official, public | "WF-TDM v[X.Y.Z], released [date] by WFRC and MAG. Use is subject to the WF-TDM terms of use. Results are modeled estimates, not observations; results from a modified model must say so. Read 'About the model' before applying results. Contact: [address]." |
+| **Restricted data package** | Restricted | "Restricted data for use with WF-TDM v[X.Y.Z], shared under [owner]'s terms. Do not redistribute. Owner: [name and link]." |
 | **Validation Report** (released) | Official, public | "Validation of WF-TDM v[X.Y.Z], base year [2023]. Most comparisons use observed data that were also used to calibrate the model; they show fit, not independent accuracy. Sections labeled 'Independent validation' use data held out from calibration. Model results are estimates with known limits; see 'Appropriate use.'" |
 | **Validation Report** (before release) | Draft, public | "DRAFT. Preliminary results from calibration run [C##], [date]. Numbers will change before WF-TDM v[X.Y] is released. Not for citation or decision use." |
 | **Process Report, What's New, Data Dictionary, estimation reports** | Official, public | "Documents WF-TDM v[X.Y.Z], released [date]. The current version is [link]." |
@@ -450,7 +450,7 @@ Rules:
 ### 3.7 Peer and partner review
 
 1. **Major releases** (a new model generation, or re-estimation of a major component) are reviewed before release by outside experts, such as through the FHWA TMIP peer review program or an equivalent panel. The panel's findings and the responses are published.
-2. **Model Users Group review:** a draft Validation Report and change-impact report (4.3) go to MUG members for comment before release.
+2. **Model Users Group review:** a draft Validation Report and change-impact report (4.3) go to Model Users Group members for comment before release.
 3. **Partner consistency:** regional totals and shared corridors are compared with UDOT's statewide model and neighboring regional models; differences are explained.
 
 ## 4. Release
@@ -466,7 +466,7 @@ Each tagged release contains:
 3. Software requirements: Cube/Voyager version, Python environment definition, hardware and run time.
 4. A run guide and an input QA checklist.
 5. Release notes: what changed, known issues, and compatibility with previous versions' inputs.
-6. The release letter and LICENSE/NOTICE.
+6. The terms of use and LICENSE/NOTICE. Restricted inputs are packaged separately (1.2).
 
 ### 4.2 Documentation set
 
@@ -563,7 +563,7 @@ Roles, approvals, rights, privacy, openness, support, and access.
 
 | Role | Responsible for |
 |---|---|
-| **Release owner** | README, release letter, version table, contact line, release package |
+| **Release owner** | README, terms of use, version table, contact line, release package |
 | **Modeling lead** | Model structure, estimation, calibration plan and log, Validation Report |
 | **Data steward** | Rights inventory, observed data handling, privacy rules |
 | **Land-use lead** | SE data versions and approval |
@@ -587,14 +587,14 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
   | Scenario summary | Modeling lead, plus program manager |
   | Working material (calibration site, run records) | Modeling lead; carries the working-material disclaimer |
 
-- **Exceptions in writing.** Access outside the standard path (news outlets, disputes, legal matters) is granted in writing by a named director and logged.
+- **Exceptions in writing.** Access to restricted data outside its owner's standard terms is granted in writing by a named director, with the owner's agreement, and logged.
 
 ### 6.3 Data rights
 
 - **Rights inventory.** Keep a file-by-file list of every input and observed dataset with its owner and redistribution terms. Check it before anything goes into a public repository or site.
 - **Owners first.** Survey data, commercial data (e.g. LOCUS), partner networks, and count data are shared on their owners' terms. When terms are unclear, link to the owner or share on request.
 - **Coordinate with data owners** before publishing detailed comparisons against their data, e.g. station-level comparisons against UDOT counts, route-level comparisons against UTA ridership.
-- **Licensing.** Each repository carries a LICENSE or NOTICE file. Documentation and evidence follow WFRC's CC BY 4.0 terms; model code and inputs are shared under the release letter unless counsel approves an open license.
+- **Licensing.** Each repository carries a LICENSE or NOTICE file. Documentation and evidence follow WFRC's CC BY 4.0 terms. Model code and redistributable inputs carry an open license and the terms of use, both reviewed by counsel before the first public release, including no-warranty and limitation-of-liability language.
 - **Funding terms.** Check grant and funding agreements (including federal planning funds) for access or data-sharing requirements.
 
 ### 6.4 Privacy
@@ -607,24 +607,27 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 ### 6.5 Openness by default
 
-- **Set by policy, not by repository.** Whether material is public follows the matrix in 1.2, whoever creates the repository or site.
-- **Open:** documentation, estimation and calibration records, validation evidence, working calibration sites and run records (with disclaimers).
-- **On request:** the runnable model and raw inputs, under the release letter.
-- **Check before creating** any public repository or site: rights inventory, privacy rules, disclaimer.
+- **Set by policy, not by repository.** Whether material is public follows the table in 1.2, whoever creates the repository or site.
+- **Open:** official releases, documentation, estimation and calibration records, validation evidence, and official run outputs.
+- **Open as working material:** development branches, calibration sites, and run records, each with the working-material disclaimer.
+- **Restricted:** only data WFRC/MAG may not redistribute, shared on the owner's terms.
+- **Check before publishing** any repository or site: rights inventory, privacy rules, disclaimer.
 - **Outside contributions** come by fork and pull request, are reviewed like staff changes (2.4), and are credited in release notes.
 
 ### 6.6 Support
 
-- **Three tiers:** self-serve documentation (everyone); request-based access with one-time onboarding (Model Users Group); scheduled technical help (limited).
-- **Published response time** for access requests (e.g. 10 business days).
+- **Three tiers:** self-serve documentation (everyone); onboarding and community support through the Model Users Group (anyone who joins); scheduled technical help (limited, by arrangement).
+- **No obligation beyond the tiers.** Public access does not create a duty to support every user.
+- **Published response time** for restricted-data requests and support questions (e.g. 10 business days).
 - **Annual Model Users Group meeting** to review releases, errata, look-back results, and requests.
 - **Training** for new users with each major release.
 
-### 6.7 Access control
+### 6.7 Use, branding, and repository controls
 
-- **Revocation triggers** are stated in the release letter: passing the model on, presenting third-party runs as official, misusing branding. A named role decides.
-- **Branch protection** on release branches before access widens beyond staff (requires a GitHub plan that enforces it).
-- **Development branches** (`v10x`, `calib/*`, `feature/*`) stay with staff; users get tagged releases.
+- **Branding.** Only official runs may use WFRC/MAG branding or be called official. Runs that break the terms of use are not reviewed or endorsed, and WFRC/MAG may say so publicly.
+- **Restricted data** access ends when its owner's terms are breached.
+- **Branch protection** on the main branch and release tags before outside contributions are accepted (requires a GitHub plan that enforces it).
+- **Official releases are tags.** Development branches are working material and are labeled as such wherever they are visible.
 
 ### 6.8 Rollout sequence
 
@@ -632,8 +635,8 @@ A sequence that fits current staffing:
 
 1. **Roles named** (6.1).
 2. **One version table** for each release's documentation, linked from every page.
-3. **Model README (1 to 2 pages):** what the model is, how to get it, release-letter summary, version table, contact, model-use notes, and labels.
-4. **LICENSE/NOTICE and a Terms link** in each repository.
+3. **Model README (1 to 2 pages):** what the model is, how to get it, terms-of-use summary, version table, contact, model-use notes, and labels.
+4. **Terms of use, LICENSE, and NOTICE,** reviewed by counsel, in each repository.
 5. **Status disclaimers** on every public site and document.
 6. **Parameter register** for the current version.
 7. **Calibration plan and single calibration log** for the current calibration.
@@ -642,8 +645,8 @@ A sequence that fits current staffing:
 10. **Change-impact report** for the next release.
 11. **Count-station package.**
 12. **Forecast archive** started with the current plan scenarios.
-13. **Keep on request:** the runnable package and raw inputs.
-14. **Hold for now:** link- and TAZ-level future-scenario outputs, parcel-level data, anything without confirmed rights.
+13. **Public release repository** for official releases, with restricted inputs packaged separately.
+14. **Hold until confirmed:** any input without confirmed rights, and future-year SE forecasts below county level until adopted.
 15. **Review after six months:** requests, support hours, errors found; adjust the guidance.
 
 ## Glossary
@@ -658,12 +661,16 @@ A sequence that fits current staffing:
 | **Estimation** | Setting parameters by fitting them to data with a stated method |
 | **Forecast** | A model result for a future year under stated assumptions |
 | **Independent validation** | A comparison against data not used in estimation or calibration |
+| **Model Users Group** | The community of model users: open to anyone, with release notices, onboarding, and an annual meeting |
 | **Official** | A run or result from a tagged release, approved per 6.2 |
 | **Reasonableness check** | A comparison with other models, rates, or expectations, where no observed data exists |
+| **Restricted data** | Data WFRC/MAG may not redistribute; shared only on its owner's terms |
 | **Run** | One execution of the model for one scenario, with its run record |
 | **Scenario** | A defined set of inputs: SE data, networks, projects, and policy assumptions for one year |
+| **Terms of use** | The public conditions for using the model; they replace the release letter |
 | **Sensitivity test** | A run that changes one input to check the direction and size of the model's response |
 | **Validation** | Checking how well the model reproduces observed travel and responds to change; includes independent validation, sensitivity tests, and reasonableness checks |
+| **Working material** | Published draft and development material, such as calibration sites and run records, carrying the working-material disclaimer |
 
 ## Sources
 
@@ -672,7 +679,7 @@ A sequence that fits current staffing:
 - WFRC, [WF-TDM documentation](https://wfrc.utah.gov/wftdm-docs) and [v10.0 documentation](https://wfrc.utah.gov/wftdm-docs/v10x/v1000/index.html)
 - WFRC, [Models and Forecasting](https://wfrc.utah.gov/?p=21753)
 - WFRC Analytics, [Get the model](https://wfrcanalytics.github.io/models/get-the-model.html), [Terms](https://wfrcanalytics.github.io/terms/), [Contact](https://wfrcanalytics.github.io/contact/)
-- WF-TDM repositories and the WF-TDM release letter
+- WF-TDM repositories and the WF-TDM release letter (basis for the terms of use)
 - UDOT, [Traffic Statistics](https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/) and the [AADT_Unrounded service](https://maps.udot.utah.gov/central/rest/services/AADT/AADT_Unrounded/)
 
 ### Guidance
