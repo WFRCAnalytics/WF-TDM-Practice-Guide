@@ -1,0 +1,47 @@
+/* Site-only reading spacing for the WF-TDM Practice Guide.
+   The org-wide WFRC theme stays untouched; these rules apply to page body text only. */
+
+/* Paragraphs: a clear gap between blocks of text. */
+main.content p {
+  margin-bottom: 1.1rem;
+}
+
+/* Lists: most rules are one-sentence-plus items with a bold lead, so give each item room. */
+main.content ul > li,
+main.content ol > li {
+  margin-bottom: 0.6rem;
+}
+main.content li > p {
+  margin-bottom: 0.4rem;
+}
+main.content ul,
+main.content ol {
+  margin-bottom: 1.25rem;
+}
+/* Nested lists and tables inside list items sit closer to their parent item. */
+main.content li > ul,
+main.content li > ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Headings: more air above a new section than below its title. */
+main.content h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+}
+main.content h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Tables: separate from surrounding text, and a little more room per row. */
+main.content table {
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+main.content table td,
+main.content table th {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
