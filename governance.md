@@ -23,7 +23,7 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 - **One owner per release** ([6.1](#s6-1)).
 - **Joint sign-off.** WFRC and MAG both sign off on an official release.
-- **One front door.** One model home page, one contact address (`analytics@wfrc.utah.gov`), and one version table, linked from every page that mentions the model ([1.1](sharing.md#s1-1) principle 4).
+- **One front door.** One shared model home page and one version table, with an official contact at each agency for its own area, linked from every page that mentions the model ([1.1](sharing.md#s1-1) principle 4). WFRC: `analytics@wfrc.utah.gov`. MAG: [MAG address].
 - **Approval levels.**
 
   | What is published | Approved by |
@@ -89,7 +89,7 @@ A sequence that fits current staffing:
 
 1. **Roles named** ([6.1](#s6-1)).
 2. **One version table** for each release's documentation, linked from every page.
-3. **Model home page (1 to 2 pages):** what the model is, how to get it, terms-of-use summary, version table, contact, model-use notes, and labels.
+3. **Model home page (1 to 2 pages):** what the model is, how to get it, terms-of-use summary, version table, each agency's contact, model-use notes, and labels.
 4. **Terms of use, LICENSE, and NOTICE,** reviewed by counsel, in each repository.
 5. **Status disclaimers** on every public site and document.
 6. **Parameter register** for the current version.
