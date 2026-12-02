@@ -154,8 +154,8 @@ Anyone can land on any page from a search result or a forwarded link, without th
 | **Validation Report** (before release) | Draft, public | "DRAFT. Preliminary results from calibration run [C##], [date]. Numbers will change before WF-TDM v[X.Y] is released. Not for citation or decision use." |
 | **Process Report, What's New, Data Dictionary, estimation reports** | Official, public | "Documents WF-TDM v[X.Y.Z], released [date]. The current version is [link]." |
 | **Any page for a superseded version** | Superseded, public | "SUPERSEDED. This page documents WF-TDM v[X.Y], replaced by v[A.B] on [date]. Kept for reference. Use [link] for current work." |
-| **Calibration site** (`WF-TDM-Calibration`) | Working material, public | "WORKING MATERIAL. This site records the calibration of WF-TDM v[X] while it is being built. It shows intermediate model runs; results change from run to run and most runs are not adopted. Observed targets were used to adjust the model, so agreement shows fit, not independent accuracy. Not an official WFRC/MAG product and not for citation. Official results: [Validation Report link]. Questions: [address]." |
-| **Model runs site** (`WF-TDM-Runs`) | Working material, public | "WORKING RECORD of model runs by WFRC/MAG staff. Listing a run here does not make it official or reviewed. Runs may use draft inputs or draft model versions. Official scenario results are published in [plan or documentation link]." |
+| **Calibration site** | Working material, public | "WORKING MATERIAL. This site records the calibration of WF-TDM v[X] while it is being built. It shows intermediate model runs; results change from run to run and most runs are not adopted. Observed targets were used to adjust the model, so agreement shows fit, not independent accuracy. Not an official WFRC/MAG product and not for citation. Official results: [Validation Report link]. Questions: [address]." |
+| **Model runs site** | Working material, public | "WORKING RECORD of model runs by WFRC/MAG staff. Listing a run here does not make it official or reviewed. Runs may use draft inputs or draft model versions. Official scenario results are published in [plan or documentation link]." |
 | **Published scenario summaries and maps** | Official, public | Short form from 1.3, plus the run status from 1.4. |
 | **Project traffic forecasts** | Official, public | Existing WFRC text, kept: margin of error of 10 to 20 percent on a single segment; for environmental studies or alternatives analysis, use the model directly. |
 | **Downloads (tables, GIS layers)** | As labeled | Header or `metadata.json` with the 1.4 fields; first line: "Modeled estimate from WF-TDM v[X.Y.Z], [scenario], run [ID], status [Official/Draft]. See [link] for limits." |
@@ -214,7 +214,7 @@ The register is a single table covering every parameter file and parameter block
 - **Asserted:** set by professional judgment, with the reason recorded.
 - **Calibrated:** adjusted so model results match observed targets (2.3).
 
-An estimated coefficient that is changed during calibration becomes **asserted**, and the register records both values. A starter register built from the current input folders is in Appendix A.
+An estimated coefficient that is changed during calibration becomes **asserted**, and the register records both values.
 
 #### Estimation data
 
@@ -245,7 +245,7 @@ An estimated coefficient that is changed during calibration becomes **asserted**
 
 - Estimation scripts live in a repository.
 - Scripts write the parameter files the model reads, with no hand copying between estimation output and model input.
-- Parameters set inside script blocks (e.g. trip rates in `GeneralParameters.block`) carry their register entry, not only a code comment.
+- Parameters set inside model scripts carry a register entry, not only a code comment.
 
 #### Activity-based model (v11)
 
@@ -285,7 +285,7 @@ Every official run can be reproduced and traced.
 | Run time and machine | Start and end time, computer |
 | Status | Official / Draft / Sensitivity test / Third-party |
 
-The run-management framework (`WF-TDM-Runs`) records most of these fields today. Official runs are made through it, or record the same fields by hand. Third-party runs submitted for review provide the same record.
+Official runs are made through a run-management framework that records these fields automatically, or record them by hand. Third-party runs submitted for review provide the same record.
 
 ## 3. Validation
 
@@ -374,8 +374,8 @@ Continuous count stations (CCS) are UDOT's permanent recorders of volume, classi
 #### Keep in mind
 
 - Stations are not random. They sit on state routes and major roads, mostly in urban areas. Say so wherever station results are summarized.
-- Calibration targets use a weekday window (2023, September 1 to November 15, Tuesday to Thursday; 10 stations use 2024). State the day type and any conversion between AADT and average weekday.
-- Confirm the matching rule (nearest feature within 3 m, with manual overrides) and exclusion lists are current before publishing.
+- State the count period, day type, and any conversion between AADT and average weekday, and note any station that uses a different year.
+- Publish the station-matching rule and exclusion list used for the release.
 
 ### 3.4 The calibration site
 
@@ -635,7 +635,7 @@ A sequence that fits current staffing:
 3. **Model README (1 to 2 pages):** what the model is, how to get it, release-letter summary, version table, contact, model-use notes, and labels.
 4. **LICENSE/NOTICE and a Terms link** in each repository.
 5. **Status disclaimers** on every public site and document.
-6. **Parameter register** completed from the starter in Appendix A.
+6. **Parameter register** for the current version.
 7. **Calibration plan and single calibration log** for the current calibration.
 8. **Run records** for official runs through the run-management framework.
 9. **Validation Report** built to part 3, with the sensitivity test set, Process Report (including coefficient tables), and errata page.
@@ -665,35 +665,6 @@ A sequence that fits current staffing:
 | **Sensitivity test** | A run that changes one input to check the direction and size of the model's response |
 | **Validation** | Checking how well the model reproduces observed travel and responds to change; includes independent validation, sensitivity tests, and reasonableness checks |
 
-## Appendix A. Starter parameter register
-
-Built from the files in `1_Inputs/0_GlobalData` and `GeneralParameters.block`. The **origin** column is a first reading of the evidence in the repository and needs confirmation; blank fields are to be completed.
-
-| Component | File or block | Proposed origin | Evidence in repository | Data source and year | To complete |
-|---|---|---|---|---|---|
-| Household disaggregation | `Lookup - HH Size*.csv`, `Lookup - Income.csv`, `Lookup - Worker.csv`, `Lookup - BYTAZAgePct - AllCo.csv` | Estimated (confirm) | None beside the files | | Source data, method, date |
-| Trip generation: production rates | `GeneralParameters.block` (rates by purpose, household size, life cycle, workers) | Estimated (confirm) | Inline values; some v9 values kept as code comments | | Survey year, method, sample |
-| Trip generation: attraction rates and scale factors | `GeneralParameters.block` (`HBScha_*`, `scaleFac_attr_*`) | Calibrated | v10 values with v9 values in comments | | Calibration log entry |
-| Trip generation: rates by household size and vehicles (for mode choice) | `GeneralParameters.block` | Estimated (confirm) | Inline values | | Source, method |
-| Commercial vehicles | `2_TripGen/CV TG Rates.csv` | Estimated, then calibrated | LOCUS-based rates; calibration adjustment by purpose documented on the calibration site | LOCUS (UDOT license) | Base and calibrated values |
-| E-commerce | `2_TripGen/eCommerce.csv`, `6_ExternalForces/E_Commerce.csv` | Asserted or borrowed (confirm) | Source workbooks dated 2021-03-15 | | Source and reasoning |
-| Trip tables | `0_TripTables/BaseDistribution.csv`, `College_Factors.csv`, `TripTableControlTotal.csv` | To confirm | Prep workbooks (`_baseDistributionPrep.xlsx`, `_airportForecastPrep.xlsx`) | | Sources |
-| Distribution | `3_Distribute/FricFactor_AllPurp.csv` | Calibrated (confirm) | Trip-length targets in calibration reports | 2023 household travel survey | Calibration log entry |
-| Mode choice: coefficients | `4_ModeChoice/coeffs/MC_Coefficients_*.txt` | Estimated or borrowed (confirm) | None beside the files | | Source model or survey, method, implied value of time |
-| Mode choice: constants | `4_ModeChoice/coeffs/MC_Constants_*.txt`, `calib_const/` | Calibrated | Constant calibration folders, trend charts, IVT-equivalent tables | Mode share targets in `calib_modeshare_targets/` | Final values, target sources |
-| Mode choice: nesting | `4_ModeChoice/coeffs/_Nesting_Constants.txt` | To confirm | | | Source |
-| Mode choice: bus speeds, external work share | `bus_speed_ratios.csv`, `xiwrkpercent.dbf` | To confirm | Source workbooks beside files | | Source and date |
-| Intrazonal and door-to-door | `imz_model_params.csv`, `imz_d2d_share.csv` | To confirm | | | Source |
-| Speed and capacity | `0_SpeedCap/Lookup_Speed_Capacity.csv` | Estimated or asserted (confirm) | Source workbook 2022-12-19; speed research report 2024-12-05; ClearGuide adjustments | | Method and data |
-| Connected and automated vehicles | `0_SpeedCap/CAV CapFac by MPR*.csv`, `6_ExternalForces/CAV_CapFac_by_MPR.csv` | Borrowed or asserted (confirm) | Source workbook 2021-03-15 | | Source |
-| Volume-delay functions | `5_Assignment/VDF.csv` | To confirm | | | Source, calibration changes |
-| Time of day | `5_Assignment/Time Of Day Factors.csv` | Estimated or calibrated (confirm) | Source workbook for commercial vehicles 2025-10-04 | | Source by purpose |
-| Travel-time reliability | `5_Assignment/BTI_Lookup.csv` | To confirm | Source workbook beside file | | Source |
-| Ramp penalties | `MM_Ramp_Penalty_Lookup.csv`, `MM_Max_Ramp_Penalty.csv` | Asserted or calibrated (confirm) | | | Reason and values |
-| Decay curves | `5_Assignment/DecayCurves_Time.csv` | To confirm | Source text file beside file | | Source |
-| Accessibility weights | `7_ATO/ATO_Weight.csv` | Asserted (confirm) | Source workbook; Unified Plan workplace accessibility update (March 2025) | | Source |
-| General parameters | `GeneralParameters.block` (other settings) | Mixed | Inline values and comments | | One register row per parameter group |
-
 ## Sources
 
 ### WFRC and UDOT
@@ -701,7 +672,7 @@ Built from the files in `1_Inputs/0_GlobalData` and `GeneralParameters.block`. T
 - WFRC, [WF-TDM documentation](https://wfrc.utah.gov/wftdm-docs) and [v10.0 documentation](https://wfrc.utah.gov/wftdm-docs/v10x/v1000/index.html)
 - WFRC, [Models and Forecasting](https://wfrc.utah.gov/?p=21753)
 - WFRC Analytics, [Get the model](https://wfrcanalytics.github.io/models/get-the-model.html), [Terms](https://wfrcanalytics.github.io/terms/), [Contact](https://wfrcanalytics.github.io/contact/)
-- WF-TDM repositories: development (`CONTRIBUTING.md`, `1_Inputs/0_GlobalData`), calibration (`report/*.qmd`), runs, documentation, official releases (release letter)
+- WF-TDM repositories and the WF-TDM release letter
 - UDOT, [Traffic Statistics](https://connect.udot.utah.gov/business/traffic-data/traffic-statistics/) and the [AADT_Unrounded service](https://maps.udot.utah.gov/central/rest/services/AADT/AADT_Unrounded/)
 
 ### Guidance
