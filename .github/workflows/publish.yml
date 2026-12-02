@@ -34,6 +34,12 @@ jobs:
         with:
           path: _site
 
+      # deploy-pages looks up the artifact through an API that can lag the
+      # upload by up to a minute; without a pause it intermittently fails with
+      # "No artifacts named github-pages were found".
+      - name: Wait for artifact metadata to propagate
+        run: sleep 30
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
