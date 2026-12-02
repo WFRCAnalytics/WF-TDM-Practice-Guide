@@ -65,8 +65,6 @@ Every piece of model information sits at one of four levels. Each document holds
 | Calibration site | Per-run calibration reports | 2 and 3 | Working material | Calibration site |
 | Run records site | Records and outputs of model runs | 3 | Working material | Model runs site |
 | Scenario summaries and maps | Published results for official scenarios | 1 | Official | Published scenario summaries and maps |
-| SE forecast review release | Draft TAZ-level household, population, and employment forecasts released for comment | 1 for county and city summaries, 3 for TAZ detail | Draft for review | SE forecast review release |
-| Adopted SE forecast | The SE forecast used in official runs | 1 for county and city summaries, 3 for TAZ detail | Official | SE forecast (adopted) |
 | Output downloads | Link-, segment-, and TAZ-level results from official runs | 3 | Official run, working detail | Downloads |
 | Forecast memo | One forecast for one plan, project, or study (5.2) | 2 | Official, Draft, or Third-party | Project traffic forecasts, or Third-party runs |
 | Forecast look-back summaries | Past forecasts compared with what happened (5.4) | 1 and 2 | Official | Process Report and related |
@@ -84,7 +82,7 @@ Every piece of model information sits at one of four levels. Each document holds
 - **Terms of use replace the release letter.** They keep its substance and are public: users are responsible for how they apply and interpret results; changes to the model are disclosed, and results from a modified model are labeled (1.4); results do not imply WFRC/MAG review or endorsement; the model is provided without warranty; users consult staff before the uses listed in 5.1 rule 6.
 - **The Model Users Group is a community, not an access tier.** Anyone may join. Members get release and errata notices, onboarding, the annual meeting, and review of drafts (3.7). Registration is optional and encouraged, so users hear about corrections.
 - **Rights first.** An input is published only after its owner's terms are confirmed in the rights inventory (6.3).
-- **Draft SE forecasts are released for review at the TAZ level** (2.1, SE forecast review). The review release is labeled as a draft for review, and the adopted version replaces it.
+- **SE forecasts are published and disclaimed by the land-use program.** This guide covers them only as model inputs (2.1).
 - **Results are published even when they miss targets,** with an explanation.
 
 ### 1.3 About the model (model-use notes)
@@ -165,8 +163,6 @@ Anyone can land on any page from a search result or a forwarded link, without th
 | **Validation Report** (before release) | Draft, public | "DRAFT. Preliminary results from calibration run [C##], [date]. Numbers will change before WF-TDM v[X.Y] is released. Not for citation or decision use." |
 | **Process Report and related** (What's New, Data Dictionary, estimation reports, parameter register, calibration log, change-impact report, look-back summaries) | Official, public | "Documents WF-TDM v[X.Y.Z], released [date]. The current version is [link]." |
 | **Any page for a superseded version** | Superseded, public | "SUPERSEDED. This page documents WF-TDM v[X.Y], replaced by v[A.B] on [date]. Kept for reference. Use [link] for current work." |
-| **SE forecast review release** | Draft for review, public | "DRAFT FOR REVIEW. Draft [year] TAZ-level forecasts of households, population, and employment, released [date] for comment by [deadline]. Totals are controlled to [county control totals, version]; allocation to TAZs will change in response to comments and new information. Not adopted; not for use in official model runs or applied work. Adopted version: [link when available]. Comments: [address]." |
-| **SE forecast** (adopted) | Official, public | "Adopted [year] SE forecast, version [X], approved [date]. TAZ values are model allocations of county control totals, reliable in aggregate (district, city, county) more than for a single TAZ. Replaces the review draft of [date]; changes from the draft are listed in [link]." |
 | **Calibration site** | Working material, public | "WORKING MATERIAL. This site records the calibration of WF-TDM v[X] while it is being built. It shows intermediate model runs; results change from run to run and most runs are not adopted. Observed targets were used to adjust the model, so agreement shows fit, not independent accuracy. Not an official WFRC/MAG product and not for citation. Official results: [Validation Report link]. Questions: [address]." |
 | **Model runs site** | Working material, public | "WORKING RECORD of model runs by WFRC/MAG staff. Listing a run here does not make it official or reviewed. Runs may use draft inputs or draft model versions. Official scenario results are published in [plan or documentation link]." |
 | **Published scenario summaries and maps** | Official, public | Short form from 1.3, plus the run status from 1.4. |
@@ -187,7 +183,7 @@ Inputs drive forecasts as much as model code does. Each input has an owner, a ve
 
 | Input | Source and owner | Practice |
 |---|---|---|
-| **Socioeconomic (SE) data** | WFRC and MAG land-use modeling (REMM and MAG equivalents), county control totals | Versioned and dated as a set; control totals documented; released for review as a draft, then adopted (see below); approved by the land-use lead before use in an official run; changes between versions summarized by county and city |
+| **Socioeconomic (SE) data** | WFRC and MAG land-use modeling (REMM and MAG equivalents), county control totals | Versioned and dated as a set; control totals documented; only the adopted version, approved by the land-use lead, is used in an official run; changes between versions summarized by county and city |
 | **Highway networks** | Master network, coded from the adopted RTP, TIP, and amendments | One master network with project attributes (project ID, plan, phase, year); each scenario network built from it by script, not by hand; project list published with each scenario |
 | **Transit networks** | UTA service plans and RTP transit projects | Base-year service matched to a stated UTA service period; future service tied to plan projects |
 | **TAZ system and districts** | WFRC/MAG | Versioned; crosswalks to Census geography and to the previous TAZ system kept with each release |
@@ -200,16 +196,7 @@ Rules:
 2. **Scripts, not hand edits,** produce model-ready inputs from source data, so they can be rerun when the source changes.
 3. **Input QA checks before an official run:** SE totals match control totals; network connectivity and attribute ranges pass; every plan project appears in the right scenario year; transit lines are connected to the network.
 4. **Scenario definitions are fixed and named.** Each official scenario (e.g. Base 2023, Needs 2036/2046/2055) has a one-page definition: SE version, network version, project list, pricing, and transit assumptions. Folder names follow the definition, not the other way around.
-
-#### SE forecast review
-
-Draft SE forecasts are released at the TAZ level so cities, counties, and partners can check the allocation before adoption.
-
-1. **Review release.** Publish the draft with its version, date, comment deadline, control totals, and the method used to allocate them to TAZs. Include county and city summaries alongside the TAZ file, so reviewers see the scale the forecast is most reliable at.
-2. **Draft disclaimer** on the release and every file in it (1.5, SE forecast review release).
-3. **Comment log.** Record each comment, the response, and any change made.
-4. **Adoption.** The adopted version gets a new version number and the adopted disclaimer, lists what changed from the draft, and replaces the draft everywhere it is linked. The draft stays available only as superseded material.
-5. **Only adopted forecasts feed official runs.** Runs that use a review draft are Draft runs (1.4).
+5. **Draft inputs make draft runs.** A run that uses a draft input, such as an SE forecast still under review by the land-use program, is a Draft run (1.4) and names the draft version.
 
 ### 2.2 Model estimation
 
@@ -688,7 +675,6 @@ A sequence that fits current staffing:
 | **Borrowed** | A parameter taken from another model or published source |
 | **Calibration** | Adjusting constants and factors so the base-year model matches observed targets |
 | **Calibration check** | A comparison against data that were used in calibration; it shows fit, not independent accuracy |
-| **Draft for review** | Material released for comment before adoption, such as a TAZ-level SE forecast; labeled as a draft and replaced by the adopted version |
 | **Estimation** | Setting parameters by fitting them to data with a stated method |
 | **Forecast** | A model result for a future year under stated assumptions |
 | **Independent validation** | A comparison against data not used in estimation or calibration |
