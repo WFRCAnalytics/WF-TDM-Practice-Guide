@@ -38,9 +38,9 @@ Every piece of model information sits at one of four levels. Each document holds
 | Process Report | Model structure and methods, coefficient and rate tables | 2 | Official | Process Report and related |
 | Estimation reports and parameter register | Where each parameter came from ([2.2](development.md#s2-2)) | 2 | Official | Process Report and related |
 | Calibration plan and log | Targets, tolerances, changes, results ([2.3](development.md#s2-3)) | 2 | Official at release; working before | Process Report and related, or Calibration site |
-| Validation Report | Fit, independent validation, sensitivity tests, review ([3.5](validation.md#s3-5)) | 1 in the body, 2 in the appendix | Official; Draft before release | Validation Report (released or before release) |
+| Validation Report | Fit, independent validation, sensitivity tests, review ([3.5](validation.md#s3-5)); generated from the calibration site's data and published as a fixed snapshot per version | 1 in the body, 2 in the appendix | Official; Draft before release | Validation Report (released or before release) |
 | Change-impact report | How results moved from the previous version ([4.3](release.md#s4-3)) | 1 and 2 | Official | Process Report and related |
-| Calibration site | Per-run calibration reports | 2 and 3 | Working material | Calibration site |
+| Calibration site | Per-run calibration reports and checks against targets; the source the Validation Report is generated from | 2 and 3 | Working material | Calibration site |
 | Run records site | Records and outputs of model runs | 3 | Working material | Model runs site |
 | Scenario summaries and maps | Published results for official scenarios | 1 | Official | Published scenario summaries and maps |
 | Output downloads | Link-, segment-, and TAZ-level results from official runs | 3 | Official run, working detail | Downloads |
