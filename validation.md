@@ -58,7 +58,7 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Screenlines | All screenlines, total and each one | By vehicle class | By period |
 | Speeds and travel time | Region by period and facility class | Corridor travel-time comparisons | Google API origin-destination samples (check terms) |
 | Household model and auto ownership | Region and county distributions | PUMA; large district | Small district, city, TAZ |
-| Trip generation and distribution | Trips per household by purpose; average trip length by purpose; trip-length curves | County productions and attractions; intrazonal share; district flows | District-to-district matrices; home-based work by income × autos |
+| Trip generation and distribution | Trips per household by purpose (region); trips per household, all purposes (county); average trip length by purpose; trip-length curves | County productions and attractions; intrazonal share; district flows | District-to-district matrices; home-based work by income × autos |
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
 | Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips; access mode shares | Boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
@@ -114,6 +114,14 @@ A result moves into the Validation Report only when all of these hold:
 2. Its grouping is on the Level 1 or Level 2 list ([3.2](#s3-2)) and every reported group meets the minimum size.
 3. It carries a comparison label ([3.1](#s3-1)).
 4. Its observed data source, year, and any exclusions are documented.
+5. **The tagged release reproduces it.** The adopted run's calibrated values (parameters, constants, adjustment factors, network edits) are in the tagged release, and a run of the release itself, with no calibration overrides, gives the same results. Until that is shown, the report describes a calibration run, not the released model.
+
+### Producing the report
+
+1. **Generate it; don't assemble it by hand.** Build the report from the same data and comparison code as the calibration site, so the site and the report cannot disagree ([3.4](#s3-4) rule 5). Copying charts or code into a separate document lets them drift apart.
+2. **Set targets and tolerances first.** Each check's target, tolerance, and the source of that tolerance (a published guideline, or local judgment where none exists) are recorded and committed before results are judged against them ([2.3](development.md#s2-3), rules 1 and 2). The version history of that record is the log of any later change.
+3. **Record misfits where they are found.** An explanation for a check outside tolerance is recorded with the check during calibration, not written afterward. The Known misfits section ([3.2](#s3-2) rule 6) is drawn from that record. A gap still under investigation is reported as such.
+4. **Publish a fixed snapshot per version.** The released report is a static copy, labeled with the release version, stored with the documentation set ([4.2](release.md#s4-2)). The calibration site keeps changing as runs are added; the released report does not. Corrections are published as errata or in a new version, never by editing the released copy ([4.5](release.md#s4-5)).
 
 ### Contents of the Validation Report
 
