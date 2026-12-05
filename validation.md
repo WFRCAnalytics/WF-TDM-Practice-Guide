@@ -58,7 +58,7 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Screenlines | All screenlines, total and each one | By vehicle class | By period |
 | Speeds and travel time | Region by period and facility class | Corridor travel-time comparisons | Google API origin-destination samples (check terms) |
 | Household model and auto ownership | Region and county distributions | PUMA; large district | Small district, city, TAZ |
-| Trip generation and distribution | Trips per household by purpose; average trip length by purpose; trip-length curves | County productions and attractions; intrazonal share; district flows | District-to-district matrices; home-based work by income × autos |
+| Trip generation and distribution | Trips per household by purpose (region); trips per household, all purposes (county); average trip length by purpose; trip-length curves | County productions and attractions; intrazonal share; district flows | District-to-district matrices; home-based work by income × autos |
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
 | Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips; access mode shares | Boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
