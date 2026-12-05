@@ -40,7 +40,7 @@ Rules:
 
 1. **Fix the groupings in advance and keep them across releases.** Choose them before results are known and publish the list. Stable groupings make misfit read as honest; changing them reads as selection. Any change needs a version note.
 2. **Match openness to the scale the model claims.** The model claims reliability at regional, county, and major-corridor scales. Those are the headline results. Finer groupings are supporting evidence, not claims.
-3. **Set a minimum size per group.** Report a group statistic (percent difference, %RMSE) only when the group has enough observations. Suggested minimums: 10 count stations, 5 screenline crossings, 50 unweighted survey records, 3 transit routes. Below that, show the individual points with no summary statistic, or merge the group into its parent. *These are suggestions, not FHWA thresholds; check against the FHWA manual before citing.*
+3. **Set a minimum size per group.** Report a group statistic (percent difference, %RMSE) only when the group has enough observations. Suggested minimums: 10 count stations (15 for %RMSE, which one station can swing on a small group), 5 screenline crossings, 50 unweighted survey records, 3 transit routes. Below that, show the individual points with no summary statistic, or merge the group into its parent. *These are suggestions, not FHWA thresholds; check against the FHWA manual before citing.*
 4. **Show error against volume.** Percent error on low-volume roads is high by nature. Group by volume band (e.g. under 5k, 5k to 10k, 10k to 25k, 25k to 50k, over 50k) and show a scatter or %RMSE by band, so local misfit is seen at its scale.
 5. **Single breakdowns are Level 2; combined breakdowns are Level 3.** County alone or functional class alone: Level 2. County × class × period × vehicle class: Level 3 working material, unless every cell meets rule 3.
 6. **Explain outliers; don't hide them.** List any station, screenline, or route that misses widely, with a one-line reason: count problem, network coding, known model limit, or unexplained. "Unexplained" is acceptable.
@@ -52,9 +52,9 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 
 | Topic | Level 1 | Level 2 | Level 3 |
 |---|---|---|---|
-| Highway volumes (count stations) | Region and functional class: count, percent difference, %RMSE; %RMSE by volume band; scatter | County; area type; period; vehicle class (one at a time); station table ([3.3](#s3-3)) with calibration flag | Combined breakdowns; hourly profiles; parallel-corridor tuning |
+| Highway volumes (count stations) | Region and functional class: count, percent difference, %RMSE; %RMSE by volume band; peak and off-peak volume; scatter | County; area type; period; vehicle class (one at a time); station table ([3.3](#s3-3)) with calibration flag | Combined breakdowns; hourly profiles; parallel-corridor tuning |
 | Time of day | Regional share of daily volume by period | Period by facility class | Hourly profiles |
-| VMT | Region; county | County × roadway class; vehicle class | Super district × facility type targets |
+| VMT | Region; county; region freeway and non-freeway, with HPMS reconciliation factors. Local roads are excluded where HPMS has no local target. | County × roadway class; vehicle class | Super district × facility type targets |
 | Screenlines | All screenlines, total and each one | By vehicle class | By period |
 | Speeds and travel time | Region by period and facility class | Corridor travel-time comparisons | Google API origin-destination samples (check terms) |
 | Household model and auto ownership | Region and county distributions | PUMA; large district | Small district, city, TAZ |
@@ -62,6 +62,7 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
 | Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips; access mode shares | Boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
+| Model convergence | Feedback loop, final iteration: share of trip-table cells and of links converged, daily and by period (emissions use period volumes and speeds) | Per-iteration detail | Per-link convergence |
 | Calibration history | Final run, plus summary of rounds (target, change, result) | Calibration site as a labeled archive | Abandoned or hidden runs, run configs |
 | Observed data | Aggregates only | Aggregated survey tables meeting [3.2](#s3-2) rule 3 | Aggregates below the minimum group size; record-level data is Level 4 and stays in the restricted package |
 
@@ -134,8 +135,9 @@ A result moves into the Validation Report only when all of these hold:
 | 5. Independent validation | Results against data not used in calibration (other count years, held-out stations, speeds, route ridership, backcast). If none exist, say so. | Levels 1 and 2 |
 | 6. Known misfits | Outlier list with one-line reasons ([3.2](#s3-2) rule 6) | Level 2 |
 | 7. Sensitivity tests | Results of the standard test set ([3.6](#s3-6)) | Level 1 |
-| 8. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
-| 9. Appropriate use | Model-use notes ([1.3](sharing.md#s1-3)) | — |
+| 8. Air quality conformity | Each 40 CFR 93.122(b) travel model requirement, where the report shows it is met, and forecast reasonableness ([3.8](#s3-8)) | Level 1 |
+| 9. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
+| 10. Appropriate use | Model-use notes ([1.3](sharing.md#s1-3)) | — |
 | Appendix | Station table, screenline table, data dictionary for the tables | Level 2 |
 
 ### What stays on the calibration site only
@@ -175,3 +177,25 @@ Rules:
 1. **Major releases** (a new model generation, or re-estimation of a major component) are reviewed before release by outside experts, such as through the FHWA TMIP peer review program or an equivalent panel. The panel's findings and the responses are published.
 2. **Model Users Group review:** a draft Validation Report and change-impact report ([4.3](release.md#s4-3)) go to Model Users Group members for comment before release.
 3. **Partner consistency:** regional totals and shared corridors are compared with UDOT's statewide model and neighboring regional models; differences are explained.
+
+## 3.8 Air quality conformity {#s3-8}
+
+Regional emissions analysis for transportation conformity uses the model's VMT and speeds, and 40 CFR 93.122(b) sets requirements for the travel model behind it. They bind serious-or-worse ozone and serious carbon monoxide areas; 93.122(d) also holds an area to them when its MPO has used network models before, as WFRC has. The Validation Report shows that each one is met, so the interagency consultation on conformity can rely on it.
+
+| Requirement (40 CFR 93.122) | Shown by |
+|---|---|
+| (b)(1)(i) Validated against counts, peak and off-peak, for a base year no more than 10 years before the conformity determination | Count-station checks daily and by period, peak and off-peak ([3.2](#s3-2)); the base year, stated with the latest determination it supports |
+| (b)(1)(i) Forecasts reasonable against historical trends, and documented | Forecast reasonableness, below |
+| (b)(1)(ii)–(iii) Land use, population, and employment assumptions | The land use model's documentation, referenced, not repeated |
+| (b)(1)(iv) Capacity-sensitive assignment; peak and off-peak volumes and speeds from the final assignment | Model design ([3.5](#s3-5) section 2); speed checks by period |
+| (b)(1)(v) Distribution times agree with final assignment times | Feedback loop convergence at the final iteration, daily and by period ([3.2](#s3-2)) |
+| (b)(1)(vi) Sensitive to time, cost, and other factors | Sensitivity tests ([3.6](#s3-6)) |
+| (b)(2) Speeds sensitive to segment volume | Model design; speed checks |
+| (b)(3) HPMS VMT is the primary measure; base-year reconciliation | VMT against HPMS by county and freeway / non-freeway, and the reconciliation factors (HPMS ÷ model) for conformity analysts to apply to forecasts |
+
+Rules:
+
+1. **Track the requirements during calibration.** The calibration site lists each requirement with its status (met, partly, not yet, or outside the model) and the checks that show it, so gaps are found before the report is built.
+2. **Run a forecast with the release.** The release's tagged model is run for the plan's forecast year with that scenario's land use and network. Compare base and forecast growth in VMT, VHT, trips, population, and employment; place forecast VMT on the historical HPMS VMT series; and compare speeds, congestion, mode shares, and trip lengths between years, explaining the direction of change. Label these results as forecasts ([3.1](#s3-1)).
+3. **Publish the reconciliation factors** for the adopted run, with the roadway groups and the AADT basis they use, so the conformity analysis applies the same factors the report shows.
+4. **Confirm the area's status.** State the region's current nonattainment and maintenance classifications, as confirmed with the state air agency, and which requirements bind as a result.
