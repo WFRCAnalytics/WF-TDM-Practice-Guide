@@ -62,7 +62,7 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
 | Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips; access mode shares | Boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
-| Model convergence | Feedback loop, final iteration: share of trip-table cells and links converged | Links converged by period | Per-iteration detail |
+| Model convergence | Feedback loop, final iteration: share of trip-table cells and of links converged, daily and by period (emissions use period volumes and speeds) | Per-iteration detail | Per-link convergence |
 | Calibration history | Final run, plus summary of rounds (target, change, result) | Calibration site as a labeled archive | Abandoned or hidden runs, run configs |
 | Observed data | Aggregates only | Aggregated survey tables meeting [3.2](#s3-2) rule 3 | Aggregates below the minimum group size; record-level data is Level 4 and stays in the restricted package |
 
@@ -188,7 +188,7 @@ Regional emissions analysis for transportation conformity uses the model's VMT a
 | (b)(1)(i) Forecasts reasonable against historical trends, and documented | Forecast reasonableness, below |
 | (b)(1)(ii)–(iii) Land use, population, and employment assumptions | The land use model's documentation, referenced, not repeated |
 | (b)(1)(iv) Capacity-sensitive assignment; peak and off-peak volumes and speeds from the final assignment | Model design ([3.5](#s3-5) section 2); speed checks by period |
-| (b)(1)(v) Distribution times agree with final assignment times | Feedback loop convergence at the final iteration ([3.2](#s3-2)) |
+| (b)(1)(v) Distribution times agree with final assignment times | Feedback loop convergence at the final iteration, daily and by period ([3.2](#s3-2)) |
 | (b)(1)(vi) Sensitive to time, cost, and other factors | Sensitivity tests ([3.6](#s3-6)) |
 | (b)(2) Speeds sensitive to segment volume | Model design; speed checks |
 | (b)(3) HPMS VMT is the primary measure; base-year reconciliation | VMT against HPMS by county and freeway / non-freeway, and the reconciliation factors (HPMS ÷ model) for conformity analysts to apply to forecasts |
