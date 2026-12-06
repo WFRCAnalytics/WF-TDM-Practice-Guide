@@ -135,7 +135,7 @@ A result moves into the Validation Report only when all of these hold:
 | 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts in the body, Level 2 tables in an appendix or interactive view | Levels 1 and 2 |
 | 5. Independent validation | Results against data not used in calibration (other count years, held-out stations, speeds, route ridership, backcast). If none exist, say so. | Levels 1 and 2 |
 | 6. Known misfits | Outlier list with one-line reasons ([3.2](#s3-2) rule 6) | Level 2 |
-| 7. Sensitivity tests | Results of the standard test set ([3.6](#s3-6)) | Level 1 |
+| 7. Sensitivity tests and forecast reasonableness | Results of the standard test set and the forecast-year checks, each against its stated range ([3.6](#s3-6)) | Level 1 |
 | 8. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
 | 9. Appropriate use | Model-use notes ([1.3](sharing.md#s1-3)) | — |
 | Appendix | Station table, screenline table, data dictionary for the tables | Level 2 |
@@ -153,24 +153,62 @@ Until a release is tagged, any public validation page is a **draft**: it names t
 
 ## 3.6 Sensitivity and reasonableness testing {#s3-6}
 
-Matching the base year does not show that the model responds correctly to change, and forecasting depends on that response. Each release runs a standard test set and publishes the results.
+Matching the base year does not show that the model responds correctly to change, and forecasting depends on that response. Each release runs a standard set of sensitivity tests on its adopted run, checks a forecast year for reasonableness, and publishes both. Together they answer two conformity requirements in 40 CFR 93.122(b): that the model is reasonably sensitive to time, cost, and other factors affecting travel choices ((b)(1)(vi)), and that forecasts are analyzed for reasonableness against historical trends and documented ((b)(1)(i)).
 
-| Test | Change | Expected response |
-|---|---|---|
-| Auto operating cost | +25% and −25% | VMT falls with higher cost; transit and walk share rise; elasticity within accepted range |
-| Transit service | Headways halved on a major corridor | Ridership rises on that corridor; small regional mode shift |
-| Transit fare | +25% | Ridership falls; elasticity within accepted range |
-| Highway capacity | Added lanes on a major corridor | Volume rises on the corridor; parallel routes lose volume; some new trips |
-| Growth | +10% households and jobs in one district | Trips and VMT rise in and around that district, roughly in proportion |
-| Pricing | Toll or managed-lane price change | Managed-lane volume moves opposite to price |
-| Telework | Higher work-at-home share | Fewer home-based work trips; peak VMT falls more than off-peak |
+### Sensitivity tests
+
+Each test changes one input from the adopted run and compares the result with that run. An elasticity is the percent change in the response divided by the percent change in the input.
+
+| Test | Change | Expected response | Expected range | Source |
+|---|---|---|---|---|
+| Auto operating cost | +25% and −25% | Regional VMT falls with higher cost and rises with lower; transit and walk shares rise with higher cost | VMT elasticity −0.1 to −0.3 | Fuel price elasticities of vehicle travel are about −0.1 to −0.3 short run and about −0.3 or more long run (Litman 2012; Circella, Handy, and Boarnet 2014). A trip-based model holds auto ownership and land use fixed, so it should fall near the short-run end. |
+| Transit service | Headways halved on a major corridor | Ridership on that corridor rises; regional mode shift is small | Corridor ridership elasticity to service frequency +0.3 to +0.6 | TCRP Report 95, chapter 9 (frequency elasticities average about +0.5) |
+| Transit fare | +25% | Ridership falls; bus falls more than rail; off-peak falls more than peak | Ridership elasticity −0.2 to −0.5 | TCRP Report 95, chapter 12; the Simpson-Curtin rule of about −0.3 |
+| Highway capacity | Added lanes on a major corridor | Corridor volume rises; parallel routes lose volume; regional VMT rises a little | Regional VMT elasticity to lane-miles positive, at or below 0.3 | Observed short-run elasticities are 0.28 to 0.76, and long-run close to 1.0 (Volker 2025). A model with fixed land use and fixed trip generation captures only route, destination, and mode responses, so it should fall at or below the low end; report it beside the observed range. |
+| Growth | +10% households and jobs in one district | Trips produced and attracted in the district, and VMT in and around it, rise roughly in proportion | Trips in the district +8% to +12% | WFRC judgment |
+| Pricing | Managed-lane price +25% | Managed-lane volume falls; the parallel general-purpose lanes gain | Managed-lane volume elasticity 0 to −0.5 | WFRC judgment. Observed elasticities on dynamically priced lanes are small, and can be positive where price signals congestion (Janson and Levinson 2014). |
+| Telework | Work-at-home share up 5 percentage points | Home-based work trips fall; peak VMT falls more than off-peak; regional VMT falls less than work trips | Home-based work trips fall 4% to 6%; regional VMT falls less | WFRC judgment |
 
 Rules:
 
-1. **State the expected direction and range before running.** Ranges come from literature, peer models, or past versions; cite the source.
-2. **Report the result against the expectation,** including tests that fall outside the range, with an explanation.
-3. **Keep the test set stable across releases** so responses can be compared between versions.
-4. **Reasonableness checks** without observed data (e.g. trip rates per person, average speeds, vehicle occupancy) are compared with peer regions and national sources and labeled as reasonableness checks ([3.1](#s3-1)).
+1. **State the expected direction and range before running.** Ranges come from literature, peer models, or past versions; cite the source. "WFRC judgment" is a source, and says the range is ours.
+2. **Rate each result on the scorecard's scale:** **Good** inside the expected range, **Watch** right direction but outside the range, **Off** wrong direction.
+3. **Report the result against the expectation,** including tests that fall outside the range, with an explanation.
+4. **Keep the test set stable across releases** so responses can be compared between versions.
+5. **Reasonableness checks** without observed data (e.g. trip rates per person, average speeds, vehicle occupancy) are compared with peer regions and national sources and labeled as reasonableness checks ([3.1](#s3-1)).
+
+### Forecast reasonableness
+
+Each release runs its adopted run for at least one forecast year and compares it with the base year. The goal is not a close match, but differences and trends that are reasonable and explained (FHWA 2010, 9.1.7). Forecast years use the plan's networks and the adopted socioeconomic forecast; until the plan scenarios are set up, the Needs networks stand in.
+
+| Check | Compared with | Reasonable range | Source |
+|---|---|---|---|
+| Regional VMT growth per year | HPMS VMT trend for the region, about 2000 to the base year | Within 1 percentage point a year of the historical rate, unless plan policies explain the difference | WFRC judgment |
+| VMT per person | Base-year model | Within ±10% of the base year; a small rise is plausible in a congested region (longer, more circuitous travel) | FHWA 2010, 9.1.7; range WFRC judgment |
+| VMT per person and per household, level | National ranges for large urban areas | 17 to 24 miles a day per person; 40 to 60 miles a day per household | FHWA 2010, 9.1.5 |
+| VMT growth against household and job growth | Base-year model | VMT grows roughly with households and jobs; a gap over 10 percentage points needs an explanation | WFRC judgment |
+| Trips per person | Base-year model | Within ±5%; a small rise is plausible | FHWA 2010, 5.1.7 (trips per person have risen over time, at a decreasing rate); range WFRC judgment |
+| Trip purpose shares | Base-year model | Each within ±3 percentage points; non-home-based share stable or rising | FHWA 2010, 5.1.7; range WFRC judgment |
+| Average trip length by purpose | Base-year model | Within ±10%, with changes explained by where growth occurs | WFRC judgment |
+| Congested speeds by facility class | Base-year model | Fall with growth unless capacity is added; vehicle hours of delay grow faster than VMT | FHWA 2010, 9.1.7 |
+| Mode shares | Base-year model | Shifts explained by network, service, or pricing changes in the plan | WFRC judgment |
+| Transit boardings per linked trip, and passenger miles per linked trip | Base-year model | About constant, unless the transit network changes in ways that affect them (e.g. new rail lines) | FHWA 2010, 9.2.7 |
+| Screenline and corridor volumes | Base-year model | Rise with growth, except where base-year congestion or new capacity elsewhere limits them | FHWA 2010, 9.1.7 |
+
+Rules:
+
+1. **Compare with the base-year model, not with observed data.** These are reasonableness checks, labeled "Forecast" or "Reasonableness check" ([3.1](#s3-1)), never validation.
+2. **Explain every result outside its range** in one line: an input forecast, a plan project or policy, or a model limit. "Unexplained" is acceptable, but must be stated.
+3. **Show the historical comparison alongside the forecast:** regional VMT, population, households, and jobs over the HPMS trend years and the forecast years, on one chart.
+
+### Sources
+
+- Circella, G., S. Handy, and M. G. Boarnet (2014). *Impacts of Gas Price on Passenger Vehicle Use and Greenhouse Gas Emissions: Technical Background Document.* California Air Resources Board.
+- FHWA (2010). *Travel Model Validation and Reasonableness Checking Manual,* second edition. Travel Model Improvement Program.
+- Janson, M., and D. Levinson (2014). "HOT or not: Driver elasticity to price on the MnPASS HOT lanes." *Research in Transportation Economics* 44: 21–32.
+- Litman, T. (2012). *Changing Vehicle Travel Price Sensitivities: The Rebounding Rebound Effect.* Victoria Transport Policy Institute.
+- TCRP Report 95 (2004). *Traveler Response to Transportation System Changes,* chapter 9 (Transit Scheduling and Frequency) and chapter 12 (Transit Pricing and Fares). Transportation Research Board.
+- Volker, J. M. B. (2025). *Roadway Capacity and Induced Travel: Policy Brief.* California Air Resources Board.
 
 ## 3.7 Peer and partner review {#s3-7}
 
