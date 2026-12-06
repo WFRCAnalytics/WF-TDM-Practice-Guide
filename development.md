@@ -107,7 +107,7 @@ Calibration adjusts a limited set of constants and factors so the base-year mode
 1. **Changes go through pull requests** with a description of what changed and what was run to confirm it.
 2. **Regression run for model changes.** A change to scripts or parameters is run against the current reference scenario, and the PR reports the change in key outputs: regional VMT, vehicle hours, mode shares, transit boardings, and screenline totals. Unexplained differences block the merge.
 3. **Input QA** ([2.1](#s2-1), rule 3) runs before every official run.
-4. **Output checks** after every official run: convergence reached, no negative or missing values, totals balance across steps (productions to attractions, trips to assignment).
+4. **Output checks** after every official run: convergence reached (the feedback loop's own stopping test, at least 95% of trip-table cells and of daily links converged at the final iteration, and the final assignment's relative gap target in every period), no negative or missing values, totals balance across steps (productions to attractions, trips to assignment). Convergence is a gate on the run, not a validation check: it compares the model with itself, so it's reported ahead of validation results, and a run that misses it is flagged wherever its results are shown.
 5. **Review before release:** a second staff member checks the calibration log, the register, and the Validation Report against the adopted run.
 
 ## 2.5 Reproducibility and run records {#s2-5}
@@ -120,7 +120,7 @@ Every official run can be reproduced and traced.
 | Inputs | SE version, network version, scenario definition, and checksums of input files |
 | Software | Cube/Voyager version, Python environment, operating system |
 | Settings | Control Center file, overrides applied |
-| Convergence | Final assignment gap and iterations for each period |
+| Convergence | Feedback loop convergence at the final iteration; final assignment gap and iterations for each period |
 | Run time and machine | Start and end time, computer |
 | Status | Official / Draft / Sensitivity test / Third-party |
 

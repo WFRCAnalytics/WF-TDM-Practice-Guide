@@ -105,7 +105,7 @@ Required on each item, or in a metadata block one click away:
 | Geography and unit | Segment, link, TAZ, county, district; AADT vs. average weekday; units |
 | Key assumptions | SE data version, network and project list, pricing and transit year |
 | Comparison label | Calibration check / Independent validation / Reasonableness check / Forecast ([3.1](validation.md#s3-1)) |
-| Convergence | Final assignment gap for the run ([2.5](development.md#s2-5)) |
+| Convergence | Feedback loop convergence and final assignment gap for the run ([2.5](development.md#s2-5)) |
 | Source of observed data | Owner, dataset, year, link |
 | Limits | Link to the model-use notes |
 | Contact and date | Who to ask, and when the item was made |
