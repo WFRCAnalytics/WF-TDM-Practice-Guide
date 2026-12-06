@@ -55,15 +55,17 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Highway volumes (count stations) | Region and functional class: count, percent difference, %RMSE; %RMSE by volume band; scatter | County; area type; period; vehicle class (one at a time); station table ([3.3](#s3-3)) with calibration flag | Combined breakdowns; hourly profiles; parallel-corridor tuning |
 | Time of day | Regional share of daily volume by period | Period by facility class | Hourly profiles |
 | VMT | Region; county | County × roadway class; vehicle class | Super district × facility type targets |
-| Screenlines | All screenlines, total and each one | By vehicle class | By period |
+| Screenlines | TDM screenlines, total and each one | By vehicle class; special-purpose cordons (e.g. university) | By period |
 | Speeds and travel time | Region by period and facility class | Corridor travel-time comparisons | Google API origin-destination samples (check terms) |
 | Household model and auto ownership | Region and county distributions | PUMA; large district | Small district, city, TAZ |
 | Trip generation and distribution | Trips per household by purpose (region); trips per household, all purposes (county); average trip length by purpose; trip-length curves | County productions and attractions; intrazonal share; district flows | District-to-district matrices; home-based work by income × autos |
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
-| Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips; access mode shares | Boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
+| Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips | Access mode shares; boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
 | Calibration history | Final run, plus summary of rounds (target, change, result) | Calibration site as a labeled archive | Abandoned or hidden runs, run configs |
 | Observed data | Aggregates only | Aggregated survey tables meeting [3.2](#s3-2) rule 3 | Aggregates below the minimum group size; record-level data is Level 4 and stays in the restricted package |
+
+*Version note (2026-12-06), per rule 1:* Screenlines at Level 1 are the TDM's own regional screenlines; special-purpose cordons, such as the university cordons added in calibration, are Level 2. Transit access mode shares moved from Level 1 to Level 2: boardings by mode and linked trips carry the regional transit claim, and access mode is supporting detail. A Level 1 topic with no observed data yet stays Level 1 and is reported as not available, with what it would take, rather than moved down.
 
 ## 3.3 Continuous count stations {#s3-3}
 
