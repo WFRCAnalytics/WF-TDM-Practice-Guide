@@ -85,6 +85,7 @@ Also: [Glossary](glossary.md) and [Sources](sources.md).
 | Making a chart, map, or table from model output | [1.4 Labels](sharing.md#s1-4), [1.5 Disclaimers](sharing.md#s1-5) |
 | Explaining the model to a partner or the public | [1.3 About the model](sharing.md#s1-3) |
 | Preparing networks or SE inputs | [2.1 Input data](development.md#s2-1) |
+| Creating or sharing a model repository | [1.6 Repositories](sharing.md#s1-6) |
 | Changing model scripts or parameters | [2.4 Quality assurance](development.md#s2-4), [2.2 Parameter register](development.md#s2-2) |
 | Calibrating, or reporting calibration results | [2.3](development.md#s2-3), then [part 3](validation.md) |
 | Running the model for a project forecast | [5.1](application.md#s5-1), [5.2 Forecast memo](application.md#s5-2) |

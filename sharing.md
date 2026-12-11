@@ -4,7 +4,7 @@ title: "1. Sharing"
 
 {{< include _banner.md >}}
 
-Which document holds which level of information, how the model is described, what every output carries, and how each document is disclaimed. Sections [1.1](#s1-1) to [1.4](#s1-4) can be reused on the model home page and in Model Users Group materials.
+Which document holds which level of information, how the model is described, what every output carries, how each document is disclaimed, and which repositories are public. Sections [1.1](#s1-1) to [1.4](#s1-4) can be reused on the model home page and in Model Users Group materials.
 
 ## 1.1 Principles {#s1-1}
 
@@ -150,3 +150,26 @@ Anyone can land on any page from a search result or a forwarded link, without th
 | **This guidance (drafts)** | Draft for review, public | "DRAFT for review, [date]. Not adopted WFRC/MAG policy. Comments welcome." |
 
 Keep the wording plain and short. A banner over three lines stops being read; link to the model-use notes for the rest.
+
+## 1.6 Repositories {#s1-6}
+
+The model's own GitHub repositories are named `WF-TDM-…`. Each one is the source of a document in the map ([1.2](#s1-2)) and is shared at that document's level. The development repository is the hub: its input provenance record ties every model input to the supporting repository that produced it.
+
+| Repository | What it holds | Level | Visibility and disclaimer ([1.5](#s1-5)) |
+|---|---|---|---|
+| `WF-TDM-Development` | Model scripts and control files under development, and the input provenance record | 3 | Public; development repository |
+| `WF-TDM-Official-Releases` | Tagged official releases and redistributable inputs ([4.1](release.md#s4-1)) | 2 and 3 | Public; model home page and release package |
+| `WF-TDM-Documentation` | Sources of What's New, the inputs documentation and the Validation Report ([4.2](release.md#s4-2)) | 1 and 2 | Public; Process Report and related, or Validation Report |
+| `WF-TDM-Calibration` | The calibration site and its curated run data ([2.3](development.md#s2-3)) | 2 and 3 | Public; calibration site |
+| `WF-TDM-Runs` | Run records and outputs ([2.5](development.md#s2-5)) | 3 | Public; model runs site |
+| `WF-TDM-Practice-Guide` | This guide | — | Public; this guidance |
+
+### Supporting repositories
+
+Inputs are prepared, parameters estimated, components calibrated and results checked in many smaller repositories (`TDM-INP-`, `TDM-GEO-`, `TDM-EST-`, `TDM-CAL-`, `TDM-VAL-`, `DATA-` and others). They are not listed here. They are reached through the development repository:
+
+1. **The input provenance record is the list.** For each model input it names the supporting repository and the commit or tag that produced it, with the source note fields of [2.1](development.md#s2-1) rule 1. A supporting repository that feeds no input in the record is not part of the model.
+2. **An official release depends only on public repositories and the restricted data package.** Every repository named in the record for a release is public by the time the release is tagged ([6.5](governance.md#s6-5) checklist).
+3. **Code public, restricted data outside.** A repository whose scripts read record-level or licensed data keeps the scripts public and loads the data from a secure share or database ([6.4](governance.md#s6-4)). Where the restricted step cannot be separated, it stays in a private repository that passes only aggregates on, and the record names that step as restricted.
+4. **Each supporting repository points back.** The first lines of its README say what it produces and link to the development repository's provenance record; while it is working material it carries the development repository disclaimer.
+5. **Retired repositories are archived, not deleted,** with a README line naming what replaced them, so provenance links from past releases still resolve.

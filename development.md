@@ -21,7 +21,7 @@ Inputs drive forecasts as much as model code does. Each input has an owner, a ve
 
 Rules:
 
-1. **Every input file has a source note:** owner, date, version, and the script or workbook that produced it. Source workbooks (`_source - ...`) stay next to the files they produce. Data read from a database at run or report time (e.g. survey tables in a data warehouse) has no file to version: record the table names and, each time it is read, a row count and checksum, so a change in the table shows.
+1. **Every input file has a source note:** owner, date, version, and the script or workbook that produced it. Notes for all inputs are gathered in the development repository's input provenance record, which also names the supporting repository and commit that produced each file ([1.6](sharing.md#s1-6)). Source workbooks (`_source - ...`) stay next to the files they produce. Data read from a database at run or report time (e.g. survey tables in a data warehouse) has no file to version: record the table names and, each time it is read, a row count and checksum, so a change in the table shows.
 2. **Scripts, not hand edits,** produce model-ready inputs from source data, so they can be rerun when the source changes.
 3. **Input QA checks before an official run:** SE totals match control totals; network connectivity and attribute ranges pass; every plan project appears in the right scenario year; transit lines are connected to the network.
 4. **Scenario definitions are fixed and named.** Each official scenario (e.g. Base 2023, Needs 2036/2046/2055) has a one-page definition: SE version, network version, project list, pricing, and transit assumptions. Folder names follow the definition, not the other way around.
