@@ -10,7 +10,7 @@ Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. The one limit is the reviewer, who does not review work they produced. Each role has a named person and a back-up; the current holders are listed on the model home page, not in this guide.
 
-**Which agency.** Four roles are held at both WFRC and MAG, because each agency maintains its own material: land-use lead, model network, application and scenario management, and data steward (marked *both agencies* below). Every other role is held at one agency and serves the model for both; the other agency names a contact for it.
+**Which agency.** Five roles are held at both WFRC and MAG, because each agency maintains its own material: land-use lead, model network, model zones, application and scenario management, and data steward (marked *both agencies* below). Every other role is held at one agency and serves the model for both; the other agency names a contact for it.
 
 ### Model development team
 
@@ -27,7 +27,7 @@ Two leads share direction: the product lead sets **strategy** (what the model sh
 |---|---|
 | **Code and repository** | Model scripts, the development repository, branch protection, and the input provenance record ([1.6](sharing.md#s1-6), [2.4](development.md#s2-4), [6.7](#s6-7)) |
 | **Model network** (both agencies) | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
-| **Model zones (TAZ and MAZ)** | Zone system, districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
+| **Model zones** (both agencies) | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
 | **Application and scenario management** (both agencies) | Scenario definitions, official runs, and forecast support ([2.1](development.md#s2-1) rule 4, [part 5](application.md)) |
 | **Validation and post-processing** | Validation Report, comparisons with observed data, and output summaries ([part 3](validation.md)) |
 | **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
