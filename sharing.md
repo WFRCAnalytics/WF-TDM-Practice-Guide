@@ -27,6 +27,8 @@ Every piece of model information sits at one of four levels. Each document holds
 | **3. Working** | Intermediate and abandoned runs, combined breakdowns, tuning views, link- and TAZ-level outputs, draft scenarios, code in development | How the work is being done; not for citation |
 | **4. Restricted** | Record-level survey data, licensed data, partner data WFRC/MAG may not redistribute | Not published; held only in a restricted package or at its owner |
 
+: {tbl-colwidths="[20,50,30]"}
+
 ### Document map
 
 | Document | Purpose | Level | Status | Disclaimer ([1.5](#s1-5)) |
