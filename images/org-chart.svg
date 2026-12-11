@@ -59,7 +59,7 @@
   </g>
 
   <!-- focus areas -->
-  <text x="480" y="324" font-size="18" fill="#385D90" font-weight="600" text-anchor="middle">Focus-area leads (ongoing)</text>
+  <text x="480" y="324" font-size="18" fill="#385D90" font-weight="600" text-anchor="middle">Focus-area leads</text>
   <rect x="30" y="336" width="900" height="218" rx="12" fill="#FFFFFF" stroke="#B8C6D6"/>
 
   <g fill="#E8F5FA" stroke="#0093C5" stroke-width="1.3">
