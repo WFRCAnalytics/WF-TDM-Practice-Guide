@@ -33,6 +33,7 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
   | SE data version | Land-use lead |
   | Scenario summary | Modeling lead, plus program manager |
   | Working material (calibration site, run records) | Modeling lead; carries the working-material disclaimer |
+  | Making a repository public | Modeling lead, plus data steward, after the checklist in [6.5](#s6-5) |
 
 - **Exceptions in writing.** Access to restricted data outside its owner's standard terms is granted in writing by a named director, with the owner's agreement, and logged.
 
@@ -61,12 +62,23 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 ### Before a repository is made public
 
-1. **History is clean.** The full git history, not only the current files, holds no Level 4 data, credentials, or personal information. Anything found is purged from history before the switch; once public, a repository can be copied and cached.
-2. **Restricted data loads from outside the repository,** from a secure share or the owner's site.
-3. **The disclaimer is in place:** a banner at the top of the model home page (the README), the GitHub "About" text, and a NOTICE file ([1.5](sharing.md#s1-5)).
-4. **Official is easy to find.** `main` holds the latest official release, releases are tags, and the model home page names the current version.
-5. **Branch protection** is on for `main` and release tags (GitHub provides it for public repositories).
-6. **Contribution guide and issue templates** say how outside reports and changes are handled, and what support to expect ([6.6](#s6-6)).
+A public repository can be copied and cached within minutes, and the switch cannot be taken back. Every item below is met first.
+
+1. **History is clean.** The full git history, not only the current files, holds no Level 4 data, credentials, or personal information.
+   - List every file ever committed, on every branch, and check each data file against the rights inventory ([6.3](#s6-3)).
+   - Scan the history for credentials (passwords, keys, tokens, connection strings) with a tool such as `gitleaks`.
+   - Purge anything found by rewriting history (e.g. `git filter-repo`), then have everyone re-clone; an old clone still holds the purged files.
+   - Replace (rotate) any credential that was ever committed. Purging does not help once a copy exists.
+2. **Restricted data loads from outside the repository,** from a secure share, database, or the owner's site ([6.4](#s6-4)). Its location is a setting, not a path written into scripts, and `.gitignore` keeps local copies out of commits.
+3. **The disclaimer is in place:** a banner at the top of the model home page (the README), the GitHub "About" text, and a NOTICE file ([1.5](sharing.md#s1-5)). The NOTICE file gives the copyright holders (WFRC and MAG), the license, attribution for third-party data, and a link to the terms of use.
+4. **License and terms of use** are in the repository, reviewed by counsel ([6.3](#s6-3)).
+5. **Official is easy to find.** `main` holds the latest official release, releases are tags, and the model home page names the current version.
+6. **Branch protection** is on for `main` and release tags ([6.7](#s6-7)).
+7. **Contribution guide and issue templates** say how outside reports and changes are handled, and what support to expect.
+   - `CONTRIBUTING.md`: how to report a problem, the fork-and-pull-request route, the review every change goes through ([2.4](development.md#s2-4)), and the support tiers, with no promised response beyond them ([6.6](#s6-6)).
+   - A bug-report template asks for the model version, run ID, and scenario, so the problem can be reproduced.
+   - Questions go to GitHub Discussions or the Model Users Group, not to issues.
+8. **The switch is approved** ([6.2](#s6-2)), with this checklist attached as the record.
 
 ## 6.6 Support {#s6-6}
 
@@ -80,7 +92,11 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 - **Branding.** Only official runs may use WFRC/MAG branding or be called official. Runs that break the terms of use are not reviewed or endorsed, and WFRC/MAG may say so publicly.
 - **Restricted data** access ends when its owner's terms are breached.
-- **Branch protection** on `main` and release tags ([6.5](#s6-5)).
+- **Branch protection** on `main` and release tags. These GitHub rules apply to everyone with write access, staff included:
+  - Changes reach `main` only by pull request, with one approving review from someone other than the author ([2.4](development.md#s2-4)).
+  - `main` cannot be force-pushed (its history rewritten) or deleted.
+  - Release tags cannot be moved or deleted, so each version stays tied to its exact code.
+  - Set in the repository's Settings, under Rules. On GitHub's free plan they are available only for public repositories.
 - **Official releases are tags.** Development branches are working material and are labeled as such wherever they are visible.
 
 ## 6.8 Rollout sequence {#s6-8}

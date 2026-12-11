@@ -8,6 +8,7 @@ title: "Glossary"
 |---|---|
 | **Adjustment factor** | Any factor added to make results match observed data that is not part of the estimated model, e.g. k-factors, special-generator adjustments, scaling factors |
 | **Asserted** | A parameter set by professional judgment, with the reason recorded |
+| **Branch protection** | GitHub rules that keep `main` and release tags from being changed except by reviewed pull request ([6.7](governance.md#s6-7)) |
 | **Borrowed** | A parameter taken from another model or published source |
 | **Calibration** | Adjusting constants and factors so the base-year model matches observed targets |
 | **Calibration check** | A comparison against data that were used in calibration; it shows fit, not independent accuracy |
