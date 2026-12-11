@@ -126,3 +126,17 @@ Every official run can be reproduced and traced.
 | Status | Official / Draft / Sensitivity test / Third-party |
 
 Official runs are made through a run-management framework that records these fields automatically, or record them by hand. Third-party runs submitted for review provide the same record.
+
+### What is kept, and where
+
+Run records are small and kept for every run. Full model outputs are large, so they are kept only where a later step needs them:
+
+| Run | Kept | Where |
+|---|---|---|
+| A release's official runs (the base year and each official scenario, run from the tag) | Run record and full outputs, for as long as the version is in use and through its retirement ([4.4](release.md#s4-4)) | The model team's shared Google Drive release archive, one folder per release version, linked from the version table ([4.2](release.md#s4-2)) |
+| Official forecasts ([5.4](application.md#s5-4)) | Run record, forecast memo, and full outputs | The same Google Drive archive, one folder per forecast |
+| Calibration and investigation runs | Run record for every attempt; the curated data the calibration site reports from, for the latest attempt | The calibration repository; full outputs only while working |
+| A release's adopted calibration run | As other calibration runs, plus its frozen validation snapshot ([3.5](validation.md#s3-5)) | The calibration repository. Its full outputs are not needed: the tagged release reproduces them. |
+| Draft, abandoned, and test runs | Run record | Where the run was made |
+
+The archive holds model outputs, not restricted inputs: anything Level 4 ([1.2](sharing.md#s1-2)) stays in the restricted data package. Each archive folder carries the run record, so a folder can be matched to its tag, inputs, and settings without the run-management framework.
