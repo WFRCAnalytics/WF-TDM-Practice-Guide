@@ -166,6 +166,8 @@ The model's own GitHub repositories are named `WF-TDM-…`. Each one is the sour
 | `WF-TDM-Runs` | Run records and outputs ([2.5](development.md#s2-5)) | 3 | Public; model runs site |
 | `WF-TDM-Practice-Guide` | This guide | — | Public; this guidance |
 
+A repository is made public only after the checklist in [6.5](governance.md#s6-5) is met and the switch is approved ([6.2](governance.md#s6-2)).
+
 ### Supporting repositories
 
 Inputs are prepared, parameters estimated, components calibrated and results checked in many smaller repositories (`TDM-INP-`, `TDM-GEO-`, `TDM-EST-`, `TDM-CAL-`, `TDM-VAL-`, `DATA-` and others). They are not listed here. They are reached through the development repository:
