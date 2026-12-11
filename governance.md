@@ -12,6 +12,20 @@ Roles describe responsibilities, not positions: one person may hold several, whi
 
 **Which agency.** Five roles are held at both WFRC and MAG, because each agency maintains its own material: land-use lead, model network, model zones, application and scenario management, and data steward (marked \* below). Every other role is held at one agency and serves the model for both; the other agency names a contact for it.
 
+### Sponsorship and oversight
+
+The model is directed at three levels: interagency policy, the model improvement program, and day-to-day development.
+
+| Group or role | Who | Responsible for |
+|---|---|---|
+| **Interagency Modeling Policy Committee** | Lead planners from UDOT, UTA, MAG, and WFRC | Policy direction and priorities for the model across the agencies that use it; hears the road map, progress, and risks from the project sponsor |
+| **Project sponsor** | WFRC | Owns the model improvement program, above the product and project leads; approves the road map; makes or takes forward the high-level decisions the leads bring; represents the program to the policy committee and agency management |
+| **Model improvement team** | Project sponsor, supervisor, product lead, project lead | Meets monthly, led by the product lead: defines the road map, reviews progress, assesses risks, and settles high-level issues, opportunities, and decisions |
+
+: {tbl-colwidths="[28,24,48]"}
+
+The road map sets what each version is for. The model development team below turns it into scope and tasks, and brings back anything that changes the road map, its schedule, or its risks.
+
 ### Model development team
 
 Two leads share direction. The product lead guides the team's **strategy** (what the model should be and do): the team develops it together, each focus-area lead states it for their own area, and the product lead keeps the pieces consistent. The project lead manages **tasks** (how and when the work gets done). The two agree each version's scope in a scope review. The team meets at least every two weeks; the project lead runs the meetings.
