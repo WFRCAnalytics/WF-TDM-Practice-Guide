@@ -8,17 +8,36 @@ Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 ## 6.1 Roles {#s6-1}
 
-Each role has a named person and a back-up, at WFRC and at MAG where both maintain the material. A role held at only one agency serves the model for both, and the other agency names a contact for it. Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. The one limit is the reviewer, who does not review work they produced. The current holders and back-ups are listed on the model home page, not in this guide.
+Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. The one limit is the reviewer, who does not review work they produced. Each role has a named person and a back-up, at WFRC and at MAG where both maintain the material; a role held at only one agency serves the model for both, and the other agency names a contact for it. The current holders and back-ups are listed on the model home page, not in this guide.
 
-| Role | Responsible for | In practice |
-|---|---|---|
-| **Project lead** | Each release: schedule, model home page, terms of use, version table, contact line, release package | Plans and coordinates the work for a version across WFRC and MAG, decides when a release is ready, gathers sign-off ([6.2](#s6-2)), tags it, and answers for what the public sees about it |
-| **Product lead** | The model's design and methods: model structure, specification, estimation methods, parameter register | Sets the technical direction across versions, including the activity-based model (v11); keeps the parameter register ([2.2](development.md#s2-2)) current; reviews estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)) |
-| **Modeling lead** | Calibration plan and log, target register, Validation Report | Runs calibration and validation for a version ([2.3](development.md#s2-3), [part 3](validation.md)) and adopts the calibration run |
-| **Data steward** | Rights inventory, observed data handling, privacy rules | Confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
-| **Land-use lead** | SE data versions and approval | Approves the SE version each official scenario uses, and explains changes between versions by county and city ([2.1](development.md#s2-1)) |
-| **Network lead** | Master network and project coding | Keeps the master network in step with the adopted plan and TIP, and runs the network checks before an official run ([2.1](development.md#s2-1) rule 3) |
-| **Reviewer** | Second check before release ([2.4](development.md#s2-4), rule 5) | Reviews pull requests and release material independently of their author, and records what was checked |
+### Model development team
+
+Two leads share direction: the product lead sets **strategy** (what the model should be and do), the project lead manages **tasks** (how and when the work gets done). They agree each version's scope together in a scope review. The team meets at least every two weeks; the project lead runs the meetings.
+
+| Role | Responsible for |
+|---|---|
+| **Product lead** | Strategy and high-level architecture across versions, including the activity-based model (v11); the acceptance requirements each version must meet; estimation and the parameter register ([2.2](development.md#s2-2)); review of estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)); solving problems with the model's methods |
+| **Project lead** | Planning and tracking tasks and resources across WFRC and MAG; assigning focus-area leads; staffing the technical committee; calibration, with its plan and log, the target register, and adoption of the calibration run ([2.3](development.md#s2-3)); carrying each release through sign-off ([6.2](#s6-2)) to its tag, with the model home page, terms of use, and version table |
+| **Supervisor** | Supervises and supports the team: staff time, priorities set with management, and decisions the leads escalate |
+| **Focus-area leads** | One per area below, ongoing. Each states the strategy for the area, proposes scope, leads implementation, finds and solves issues, and performs acceptance testing against the product lead's requirements |
+
+| Focus area | Covers |
+|---|---|
+| **Code and repository** | Model scripts, the development repository, branch protection, and the input provenance record ([1.6](sharing.md#s1-6), [2.4](development.md#s2-4), [6.7](#s6-7)) |
+| **Model network** | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
+| **Model zones (TAZ and MAZ)** | Zone system, districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
+| **Application and scenario management** | Scenario definitions, official runs, and forecast support ([2.1](development.md#s2-1) rule 4, [part 5](application.md)) |
+| **Validation and post-processing** | Validation Report, comparisons with observed data, and output summaries ([part 3](validation.md)) |
+| **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
+| **Visualization** | Calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
+
+### Roles outside the team
+
+| Role | Responsible for |
+|---|---|
+| **Data steward** | Rights inventory, observed data handling, and privacy: confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
+| **Land-use lead** | SE data versions: approves the version each official scenario uses and explains changes between versions by county and city ([2.1](development.md#s2-1)) |
+| **Reviewer** | Second check before release ([2.4](development.md#s2-4), rule 5): reviews pull requests and release material independently of their author, and records what was checked |
 
 ## 6.2 Ownership and approvals {#s6-2}
 
@@ -30,11 +49,11 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
   | What is published | Approved by |
   |---|---|
   | Model release | Technical committee or equivalent, plus WFRC and MAG directors |
-  | Validation Report and change-impact report | Modeling lead, plus product lead and project lead |
+  | Validation Report and change-impact report | Project lead, plus product lead |
   | SE data version | Land-use lead |
-  | Scenario summary | Modeling lead, plus program manager |
-  | Working material (calibration site, run records) | Modeling lead; carries the working-material disclaimer |
-  | Making a repository public | Modeling lead, plus data steward, after the checklist in [6.5](#s6-5) |
+  | Scenario summary | Project lead, plus program manager |
+  | Working material (calibration site, run records) | Project lead; carries the working-material disclaimer |
+  | Making a repository public | Project lead, plus data steward, after the checklist in [6.5](#s6-5) |
 
 - **Exceptions in writing.** Access to restricted data outside its owner's standard terms is granted in writing by a named director, with the owner's agreement, and logged.
 
