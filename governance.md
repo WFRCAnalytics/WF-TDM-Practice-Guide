@@ -14,14 +14,14 @@ Roles describe responsibilities, not positions: one person may hold several, whi
 
 ### Model development team
 
-Two leads share direction: the product lead sets **strategy** (what the model should be and do), the project lead manages **tasks** (how and when the work gets done). They agree each version's scope together in a scope review. The team meets at least every two weeks; the project lead runs the meetings.
+Two leads share direction. The product lead guides the team's **strategy** (what the model should be and do): the team develops it together, each focus-area lead states it for their own area, and the product lead keeps the pieces consistent. The project lead manages **tasks** (how and when the work gets done). The two agree each version's scope in a scope review. The team meets at least every two weeks; the project lead runs the meetings.
 
 | Role | Responsible for |
 |---|---|
-| **Product lead** | Strategy and high-level architecture across versions, including the activity-based model (v11); the acceptance requirements each version must meet; estimation and the parameter register ([2.2](development.md#s2-2)); review of estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)); solving problems with the model's methods |
+| **Product lead** | Guiding the team's strategy and the model's high-level architecture across versions, including the activity-based model (v11); proposing the acceptance requirements each version must meet, agreed in the scope review; estimation and the parameter register ([2.2](development.md#s2-2)); review of estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)); solving problems with the model's methods |
 | **Project lead** | Planning and tracking tasks and resources across WFRC and MAG; assigning focus-area leads; staffing the technical committee; calibration, with its plan and log, the target register, and adoption of the calibration run ([2.3](development.md#s2-3)); carrying each release through sign-off ([6.2](#s6-2)) to its tag, with the model home page, terms of use, and version table |
 | **Supervisor** | Supervises and supports the team: staff time, priorities set with management, and decisions the leads escalate |
-| **Focus-area leads** | One per area below, ongoing. Each states the strategy for the area, proposes scope, leads implementation, finds and solves issues, and performs acceptance testing against the product lead's requirements |
+| **Focus-area leads** | One per area below, ongoing. Each states the strategy for the area, proposes scope, leads implementation, finds and solves issues, and performs acceptance testing against the agreed requirements |
 
 | Focus area | Covers |
 |---|---|
