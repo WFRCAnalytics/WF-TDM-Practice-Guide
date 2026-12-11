@@ -16,7 +16,7 @@
 
   <!-- strategy | tasks -->
   <text x="205" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Strategy</text>
-  <text x="655" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Tasks</text>
+  <text x="655" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Delivery</text>
   <line x1="430" y1="84" x2="430" y2="300" stroke="#9FB3C8" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
 
   <!-- leads -->
@@ -26,7 +26,7 @@
 
   <rect x="520" y="118" width="270" height="72" rx="10" fill="#385D90"/>
   <text x="655" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Project lead</text>
-  <text x="655" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Manages tasks</text>
+  <text x="655" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Guides the team's delivery</text>
 
   <!-- scope review -->
   <line x1="340" y1="154" x2="520" y2="154" stroke="#5B6B80" stroke-width="2"/>
