@@ -28,7 +28,7 @@ The road map sets what each version is for. The model development team below tur
 
 Two leads share direction. The product lead guides the model's **design** (what the model should be and do, and how it works): the team develops it together, each focus-area lead states it for their own area, and the product lead keeps the pieces consistent. The project lead guides the team's **delivery** (how and when the work gets done). Together they agree each version's scope and priorities. The team meets at least every two weeks; the project lead runs the meetings.
 
-![Model development team](images/org-chart.svg){fig-alt="The model development team. The product lead guides the model's design and the project lead guides the team's delivery; they agree scope and priorities together, and a supervisor supports the team. Seven focus-area leads work under both. The data steward and land-use lead sit outside the team. Roles marked with an asterisk have one person at each agency." width=100%}
+![Model development team](images/org-chart.svg){fig-alt="The model development team. The product lead guides the model's design and the project lead guides the team's delivery; they agree scope and priorities together, and a supervisor supports the team. Seven focus-area leads work under both. Roles marked with an asterisk have one person at each agency." width=100%}
 
 | Role | Responsible for |
 |---|---|
