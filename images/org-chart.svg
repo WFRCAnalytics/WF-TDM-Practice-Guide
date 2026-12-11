@@ -44,7 +44,7 @@
   <line x1="655" y1="196" x2="655" y2="296" stroke="#5B6B80" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 
   <g font-size="12.5" fill="#4A5A6E" text-anchor="end">
-    <text x="192" y="218">Road map</text>
+    <text x="192" y="218">Model specification</text>
     <text x="192" y="236">High-level architecture</text>
     <text x="192" y="254">Acceptance requirements</text>
     <text x="192" y="272">Estimation and parameters</text>

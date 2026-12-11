@@ -17,7 +17,7 @@ The model is directed at three levels: interagency policy, the model improvement
 | Group or role | Who | Responsible for |
 |---|---|---|
 | **Interagency Modeling Policy Committee** | Lead planners from UDOT, UTA, MAG, and WFRC | Policy direction and priorities for the model across the agencies that use it; hears the road map, progress, and risks from the project sponsor |
-| **Project sponsor** | One at WFRC and one at MAG | Owns the model improvement program, above the product and project leads; approves the road map; makes or takes forward the high-level decisions the leads bring; represents the program to the policy committee and to management at each agency |
+| **Project sponsor** | One at WFRC and one at MAG | Owns the model improvement program, above the product and project leads; approves the road map and the resources to deliver it; makes or takes forward the high-level decisions the leads bring; represents the program to the policy committee and to management at each agency |
 | **Model improvement team** | Project sponsor, supervisor, product lead, project lead | Defines the road map, reviews progress, assesses risks, and settles high-level issues, opportunities, and decisions |
 
 : {tbl-colwidths="[28,24,48]"}
