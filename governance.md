@@ -8,12 +8,13 @@ Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 ## 6.1 Roles {#s6-1}
 
-Each role has a named person and a back-up, at WFRC and at MAG where both maintain the material. Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. The one limit is the reviewer, who does not review work they produced.
+Each role has a named person and a back-up, at WFRC and at MAG where both maintain the material. A role held at only one agency serves the model for both, and the other agency names a contact for it. Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. The one limit is the reviewer, who does not review work they produced. The current holders and back-ups are listed on the model home page, not in this guide.
 
 | Role | Responsible for | In practice |
 |---|---|---|
-| **Release owner** | Model home page, terms of use, version table, contact line, release package | Decides when a release is ready, gathers sign-off ([6.2](#s6-2)), tags it, and answers for what the public sees about it |
-| **Modeling lead** | Model structure, estimation, calibration plan and log, Validation Report | Sets the technical direction, keeps the parameter register ([2.2](development.md#s2-2)) and target register current, and adopts the calibration run |
+| **Project lead** | Each release: schedule, model home page, terms of use, version table, contact line, release package | Plans and coordinates the work for a version across WFRC and MAG, decides when a release is ready, gathers sign-off ([6.2](#s6-2)), tags it, and answers for what the public sees about it |
+| **Product lead** | The model's design and methods: model structure, specification, estimation methods, parameter register | Sets the technical direction across versions, including the activity-based model (v11); keeps the parameter register ([2.2](development.md#s2-2)) current; reviews estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)) |
+| **Modeling lead** | Calibration plan and log, target register, Validation Report | Runs calibration and validation for a version ([2.3](development.md#s2-3), [part 3](validation.md)) and adopts the calibration run |
 | **Data steward** | Rights inventory, observed data handling, privacy rules | Confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
 | **Land-use lead** | SE data versions and approval | Approves the SE version each official scenario uses, and explains changes between versions by county and city ([2.1](development.md#s2-1)) |
 | **Network lead** | Master network and project coding | Keeps the master network in step with the adopted plan and TIP, and runs the network checks before an official run ([2.1](development.md#s2-1) rule 3) |
@@ -21,7 +22,7 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
 
 ## 6.2 Ownership and approvals {#s6-2}
 
-- **One owner per release** ([6.1](#s6-1)).
+- **One owner per release:** the project lead ([6.1](#s6-1)).
 - **Joint sign-off.** WFRC and MAG both sign off on an official release.
 - **One front door.** One shared model home page and one version table, with an official contact at each agency for its own area, linked from every page that mentions the model ([1.1](sharing.md#s1-1) principle 4). WFRC: `analytics@wfrc.utah.gov`. MAG: [MAG address].
 - **Approval levels.**
@@ -29,7 +30,7 @@ Each role has a named person and a back-up, at WFRC and at MAG where both mainta
   | What is published | Approved by |
   |---|---|
   | Model release | Technical committee or equivalent, plus WFRC and MAG directors |
-  | Validation Report and change-impact report | Modeling lead, plus release owner |
+  | Validation Report and change-impact report | Modeling lead, plus product lead and project lead |
   | SE data version | Land-use lead |
   | Scenario summary | Modeling lead, plus program manager |
   | Working material (calibration site, run records) | Modeling lead; carries the working-material disclaimer |
