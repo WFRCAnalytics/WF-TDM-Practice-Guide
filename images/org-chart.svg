@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="t d" font-family="Inter, Poppins, 'Segoe UI', Arial, sans-serif">
+  <title id="t">WF-TDM model development team</title>
+  <desc id="d">The product lead guides strategy and the project lead manages tasks; they agree scope in a scope review. A supervisor supports the team. Seven focus-area leads work under both. The data steward and land-use lead sit outside the team. Roles marked with an asterisk have one person at each agency.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B6B80"/>
+    </marker>
+  </defs>
+
+  <!-- panel: self-contained light background so the chart reads the same in light and dark mode -->
+  <rect x="1" y="1" width="958" height="638" rx="14" fill="#F5F8FB" stroke="#D5DEE8"/>
+
+  <!-- header -->
+  <text x="32" y="44" font-size="21" font-weight="700" fill="#385D90">Model development team</text>
+  <text x="32" y="66" font-size="13" fill="#4A5A6E">Meets at least every two weeks, run by the project lead</text>
+
+  <!-- strategy | tasks -->
+  <text x="205" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Strategy</text>
+  <text x="655" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Tasks</text>
+  <line x1="430" y1="84" x2="430" y2="300" stroke="#9FB3C8" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+  <!-- leads -->
+  <rect x="70" y="118" width="270" height="72" rx="10" fill="#385D90"/>
+  <text x="205" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Product lead</text>
+  <text x="205" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Guides the team's strategy</text>
+
+  <rect x="520" y="118" width="270" height="72" rx="10" fill="#385D90"/>
+  <text x="655" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Project lead</text>
+  <text x="655" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Manages tasks</text>
+
+  <!-- scope review -->
+  <line x1="340" y1="154" x2="520" y2="154" stroke="#5B6B80" stroke-width="2"/>
+  <rect x="383" y="160" width="94" height="22" fill="#F5F8FB"/>
+  <text x="430" y="176" font-size="13" fill="#4A5A6E" text-anchor="middle">Scope review</text>
+
+  <!-- supervisor -->
+  <ellipse cx="878" cy="154" rx="66" ry="40" fill="#FFFFFF" stroke="#385D90" stroke-width="1.5"/>
+  <text x="878" y="150" font-size="15" font-weight="700" fill="#385D90" text-anchor="middle">Supervisor</text>
+  <text x="878" y="168" font-size="11.5" fill="#4A5A6E" text-anchor="middle">Supervises, supports</text>
+
+  <!-- arrows to focus areas -->
+  <line x1="205" y1="196" x2="205" y2="296" stroke="#5B6B80" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="655" y1="196" x2="655" y2="296" stroke="#5B6B80" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <g font-size="12.5" fill="#4A5A6E" text-anchor="end">
+    <text x="192" y="218">Strategy</text>
+    <text x="192" y="236">High-level architecture</text>
+    <text x="192" y="254">Acceptance requirements</text>
+    <text x="192" y="272">Estimation and parameters</text>
+    <text x="192" y="290">Problem solving</text>
+  </g>
+  <g font-size="12.5" fill="#4A5A6E">
+    <text x="668" y="218">Technical committee staffing</text>
+    <text x="668" y="236">Lead assignment, scope</text>
+    <text x="668" y="254">Task and resource tracking</text>
+    <text x="668" y="272">Calibration</text>
+    <text x="668" y="290">Releases</text>
+  </g>
+
+  <!-- focus areas -->
+  <text x="480" y="324" font-size="18" fill="#385D90" font-weight="600" text-anchor="middle">Focus-area leads (ongoing)</text>
+  <rect x="30" y="336" width="900" height="218" rx="12" fill="#FFFFFF" stroke="#B8C6D6"/>
+
+  <g fill="#E8F5FA" stroke="#0093C5" stroke-width="1.3">
+    <rect x="50"  y="354" width="200" height="64" rx="32"/>
+    <rect x="270" y="354" width="200" height="64" rx="32"/>
+    <rect x="490" y="354" width="200" height="64" rx="32"/>
+    <rect x="710" y="354" width="200" height="64" rx="32"/>
+    <rect x="160" y="432" width="200" height="64" rx="32"/>
+    <rect x="380" y="432" width="200" height="64" rx="32"/>
+    <rect x="600" y="432" width="200" height="64" rx="32"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#1F3A5F" text-anchor="middle">
+    <text x="150" y="391">Code and repository</text>
+    <text x="370" y="391">Model network*</text>
+    <text x="590" y="383">Model zones*</text>
+    <text x="590" y="401" font-size="12" font-weight="400" fill="#4A5A6E">TAZ and MAZ</text>
+    <text x="810" y="382">Application and</text>
+    <text x="810" y="400">scenario management*</text>
+    <text x="260" y="460">Validation and</text>
+    <text x="260" y="478">post-processing</text>
+    <text x="480" y="460">Standards and</text>
+    <text x="480" y="478">documentation</text>
+    <text x="700" y="469">Visualization</text>
+  </g>
+  <text x="480" y="532" font-size="12.5" fill="#4A5A6E" text-anchor="middle">Each lead states the area's strategy, proposes scope, leads implementation, solves issues, and tests against agreed requirements</text>
+
+  <!-- outside the team -->
+  <text x="32" y="598" font-size="14" font-weight="700" fill="#385D90">Outside the team</text>
+  <g fill="#FFFFFF" stroke="#385D90" stroke-width="1.3">
+    <rect x="170" y="574" width="150" height="40" rx="20"/>
+    <rect x="336" y="574" width="150" height="40" rx="20"/>
+  </g>
+  <g font-size="14" font-weight="600" fill="#1F3A5F" text-anchor="middle">
+    <text x="245" y="599">Data steward*</text>
+    <text x="411" y="599">Land-use lead*</text>
+  </g>
+  <text x="928" y="599" font-size="12.5" fill="#4A5A6E" text-anchor="end">* One person at each agency, WFRC and MAG</text>
+</svg>

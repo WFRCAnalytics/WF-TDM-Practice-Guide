@@ -8,13 +8,15 @@ Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 ## 6.1 Roles {#s6-1}
 
-Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. The one limit is the reviewer, who does not review work they produced. Each role has a named person and a back-up; the current holders are listed on the model home page, not in this guide.
+Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. No one reviews their own work: every pull request and release document is checked by someone other than its author ([2.4](development.md#s2-4), [6.7](#s6-7)). Each role has a named person and a back-up; the current holders are listed on the model home page, not in this guide.
 
 **Which agency.** Five roles are held at both WFRC and MAG, because each agency maintains its own material: land-use lead, model network, model zones, application and scenario management, and data steward (marked \* below). Every other role is held at one agency and serves the model for both; the other agency names a contact for it.
 
 ### Model development team
 
 Two leads share direction. The product lead guides the team's **strategy** (what the model should be and do): the team develops it together, each focus-area lead states it for their own area, and the product lead keeps the pieces consistent. The project lead manages **tasks** (how and when the work gets done). The two agree each version's scope in a scope review. The team meets at least every two weeks; the project lead runs the meetings.
+
+![Model development team](images/org-chart.svg){fig-alt="The model development team. The product lead guides strategy and the project lead manages tasks; they agree scope in a scope review, and a supervisor supports the team. Seven focus-area leads work under both. The data steward and land-use lead sit outside the team. Roles marked with an asterisk have one person at each agency." width=100%}
 
 | Role | Responsible for |
 |---|---|
@@ -45,7 +47,6 @@ Two leads share direction. The product lead guides the team's **strategy** (what
 |---|---|
 | **Data steward**\* | Rights inventory, observed data handling, and privacy: confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
 | **Land-use lead**\* | SE data versions: approves the version each official scenario uses and explains changes between versions by county and city ([2.1](development.md#s2-1)) |
-| **Reviewer** | Second check before release ([2.4](development.md#s2-4), rule 5): reviews pull requests and release material independently of their author, and records what was checked |
 
 : {tbl-colwidths="[28,72]"}
 
