@@ -24,6 +24,10 @@ website:
   title: "WF-TDM Practice Guide"
   site-url: "https://wfrcanalytics.github.io/WF-TDM-Practice-Guide/"
   page-navigation: true
+  # The navbar logo already reads wf·tdm, so the navbar text drops it. website.title keeps the
+  # full name for browser tabs, search results and link previews.
+  navbar:
+    title: "Practice Guide"
   sidebar:
     style: docked
     # WFRC and MAG, the two MPOs behind the model, at the foot of the sidebar
