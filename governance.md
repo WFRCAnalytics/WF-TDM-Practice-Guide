@@ -8,16 +8,16 @@ Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 ## 6.1 Roles {#s6-1}
 
-| Role | Responsible for |
-|---|---|
-| **Release owner** | Model home page, terms of use, version table, contact line, release package |
-| **Modeling lead** | Model structure, estimation, calibration plan and log, Validation Report |
-| **Data steward** | Rights inventory, observed data handling, privacy rules |
-| **Land-use lead** | SE data versions and approval |
-| **Network lead** | Master network and project coding |
-| **Reviewer** | Second check before release ([2.4](development.md#s2-4), rule 5) |
+Each role has a named person and a back-up, at WFRC and at MAG where both maintain the material. Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. The one limit is the reviewer, who does not review work they produced.
 
-Each role has a named person and a back-up, at WFRC and at MAG where both maintain the material.
+| Role | Responsible for | In practice |
+|---|---|---|
+| **Release owner** | Model home page, terms of use, version table, contact line, release package | Decides when a release is ready, gathers sign-off ([6.2](#s6-2)), tags it, and answers for what the public sees about it |
+| **Modeling lead** | Model structure, estimation, calibration plan and log, Validation Report | Sets the technical direction, keeps the parameter register ([2.2](development.md#s2-2)) and target register current, and adopts the calibration run |
+| **Data steward** | Rights inventory, observed data handling, privacy rules | Confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
+| **Land-use lead** | SE data versions and approval | Approves the SE version each official scenario uses, and explains changes between versions by county and city ([2.1](development.md#s2-1)) |
+| **Network lead** | Master network and project coding | Keeps the master network in step with the adopted plan and TIP, and runs the network checks before an official run ([2.1](development.md#s2-1) rule 3) |
+| **Reviewer** | Second check before release ([2.4](development.md#s2-4), rule 5) | Reviews pull requests and release material independently of their author, and records what was checked |
 
 ## 6.2 Ownership and approvals {#s6-2}
 
