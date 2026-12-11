@@ -26,7 +26,7 @@ Each release publishes, under one version table:
 | What's New | Changes since the previous version, in plain language |
 | Process Report | Model structure and each step's method; coefficient and rate tables |
 | Estimation reports | One per re-estimated component ([2.2](development.md#s2-2)) |
-| Validation Report | Per [3.5](validation.md#s3-5) |
+| Validation Report | Per [3.5](validation.md#s3-5): a static copy rendered from the release's validation snapshot on the calibration site |
 | Change-impact report | Per [4.3](#s4-3) |
 | Data Dictionary | Input and output fields |
 | User guide | Running the model, coding projects, reading outputs |

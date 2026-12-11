@@ -21,7 +21,7 @@ Inputs drive forecasts as much as model code does. Each input has an owner, a ve
 
 Rules:
 
-1. **Every input file has a source note:** owner, date, version, and the script or workbook that produced it. Source workbooks (`_source - ...`) stay next to the files they produce.
+1. **Every input file has a source note:** owner, date, version, and the script or workbook that produced it. Source workbooks (`_source - ...`) stay next to the files they produce. Data read from a database at run or report time (e.g. survey tables in a data warehouse) has no file to version: record the table names and, each time it is read, a row count and checksum, so a change in the table shows.
 2. **Scripts, not hand edits,** produce model-ready inputs from source data, so they can be rerun when the source changes.
 3. **Input QA checks before an official run:** SE totals match control totals; network connectivity and attribute ranges pass; every plan project appears in the right scenario year; transit lines are connected to the network.
 4. **Scenario definitions are fixed and named.** Each official scenario (e.g. Base 2023, Needs 2036/2046/2055) has a one-page definition: SE version, network version, project list, pricing, and transit assumptions. Folder names follow the definition, not the other way around.
@@ -95,7 +95,7 @@ The same register and report standard apply when estimating ActivitySim componen
 Calibration adjusts a limited set of constants and factors so the base-year model matches observed targets. Section [3.1](validation.md#s3-1) covers how calibration results are labeled; this section covers how calibration is done.
 
 1. **Write a calibration plan before calibrating.** It lists, for each model step: targets, their sources and years, tolerances, and which parameters may be adjusted.
-2. **Set targets and tolerances in advance.** Changing a target or tolerance during calibration is logged with the reason.
+2. **Set targets and tolerances in advance.** Changing a target or tolerance during calibration is logged with the reason. Targets are versioned in a **target register**: for each observed dataset, every version with its date, source commit, what changed (the data, or the code that computes a target from it, such as station matching or vehicle-class splits), and why. A target change is committed with its register entry. The calibration site scores every run against the current targets, so runs stay comparable, and marks when each check's targets last changed; a released Validation Report keeps the versions in force on its release date ([3.5](validation.md#s3-5)).
 3. **Adjust constants and factors, not estimated coefficients.** Mode-specific constants, friction factors, time-of-day factors, and similar factors are calibration parameters. Changing an estimated coefficient needs a logged reason and a register update ([2.2](#s2-2)).
 4. **Disclose every adjustment factor.** District-to-district factors (k-factors), special-generator adjustments, and scaling factors are listed in the register and in the Validation Report with their size and reason. Prefer fixing the cause over adding a factor.
 5. **Use one calibration log** with a standard entry: round, date, commit, change, target, result. The log records which observed data (stations, screenlines, survey targets) entered each round, so [3.1](validation.md#s3-1) can separate calibration checks from independent validation.
