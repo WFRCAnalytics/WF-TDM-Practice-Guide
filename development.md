@@ -133,10 +133,13 @@ Run records are small and kept for every run. Full model outputs are large, so t
 
 | Run | Kept | Where |
 |---|---|---|
-| A release's official runs (the base year and each official scenario, run from the tag) | Run record and full outputs, for as long as the version is in use and through its retirement ([4.4](release.md#s4-4)) | The model team's shared Google Drive release archive, one folder per release version, linked from the version table ([4.2](release.md#s4-2)) |
+| A release's official runs (the base year and each official scenario, run from the tag) | Run record and full outputs, for as long as the version is in use and through its retirement ([4.4](release.md#s4-4)) | The model team's Google Drive release archive, one folder per release version, linked from the version table ([4.2](release.md#s4-2)) |
 | Official forecasts ([5.4](application.md#s5-4)) | Run record, forecast memo, and full outputs | The same Google Drive archive, one folder per forecast |
 | Calibration and investigation runs | Run record for every attempt; the curated data the calibration site reports from, for the latest attempt | The calibration repository; full outputs only while working |
 | A release's adopted calibration run | As other calibration runs, plus its frozen validation snapshot ([3.5](validation.md#s3-5)) | The calibration repository. Its full outputs are not needed: the tagged release reproduces them. |
 | Draft, abandoned, and test runs | Run record | Where the run was made |
 
-The archive holds model outputs, not restricted inputs: anything Level 4 ([1.2](sharing.md#s1-2)) stays in the restricted data package. Each archive folder carries the run record, so a folder can be matched to its tag, inputs, and settings without the run-management framework.
+**The archive is public and read-only.** The model and its runs hold no personal information, so, following [1.1](sharing.md#s1-1) (open by default; disclaim, don't gate), the Google Drive archive is shared as "anyone with the link can view," with edit access limited to the modeling leads, so the record cannot be changed or deleted by its readers. Corrections go on the errata page ([4.5](release.md#s4-5)), never into the archived folder.
+
+- **Redistribution rights still apply.** Before a folder is shared, check its files against the rights inventory ([6.3](governance.md#s6-3)). An input WFRC/MAG may not redistribute (licensed data, or partner data shared on its owner's terms) is left out of the public folder and replaced with a note pointing to its owner; anything Level 4 ([1.2](sharing.md#s1-2)) stays in the restricted data package.
+- **Each folder explains itself.** It carries the run record and a README naming the release, tag, and status, with the disclaimer for that status ([1.5](sharing.md#s1-5)), so a folder can be matched to its tag, inputs, and settings without the run-management framework.
