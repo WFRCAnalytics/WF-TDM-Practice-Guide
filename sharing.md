@@ -33,9 +33,9 @@ Every piece of model information sits at one of four levels. Each document holds
 
 | Document | Purpose | Level | Status | Disclaimer ([1.5](#s1-5)) |
 |---|---|---|---|---|
-| Model home page (on GitHub, the front page of the model's repository, its README file) | Shared front door: what the model is, how to get it, version table, terms of use, each agency's contact | 1 | Official | Model home page and release package |
-| Official release (tag and package) | The released model: scripts, control files, redistributable inputs, parameter register, run guide | 2 and 3 | Official | Model home page and release package |
-| Development repository | Ongoing model development: branches, issues, pull requests | 3 | Working material | Development repository |
+| Model home page (on GitHub, the README on `main` in the development repository) | Shared front door: what the model is, how to get it, version table, terms of use, each agency's contact | 1 | Official | Model home page and release package |
+| Official release (a tag on `main` in the development repository, and its package) | The released model: scripts, control files, redistributable inputs, parameter register, run guide | 2 and 3 | Official | Model home page and release package |
+| Development repository | Ongoing model development: branches other than `main`, issues, pull requests | 3 | Working material | Development repository |
 | What's New | Changes since the previous version | 1 | Official | Process Report and related |
 | Process Report | Model structure and methods, coefficient and rate tables | 2 | Official | Process Report and related |
 | Estimation reports and parameter register | Where each parameter came from ([2.2](development.md#s2-2)) | 2 | Official | Process Report and related |
@@ -159,8 +159,7 @@ The model's own GitHub repositories are named `WF-TDM-…`. Each one is the sour
 
 | Repository | What it holds | Level | Visibility and disclaimer ([1.5](#s1-5)) |
 |---|---|---|---|
-| `WF-TDM-Development` | Model scripts and control files under development, and the input provenance record | 3 | Public; development repository |
-| `WF-TDM-Official-Releases` | Tagged official releases and redistributable inputs ([4.1](release.md#s4-1)) | 2 and 3 | Public; model home page and release package |
+| `WF-TDM-Development` | The model: official releases as tags on `main` ([4.1](release.md#s4-1)), development on other branches, and the input provenance record | 2 and 3 | Public; model home page and release package on `main` and tags, development repository on other branches |
 | `WF-TDM-Documentation` | Sources of What's New, the inputs documentation and the Validation Report ([4.2](release.md#s4-2)) | 1 and 2 | Public; Process Report and related, or Validation Report |
 | `WF-TDM-Calibration` | The calibration site and its curated run data ([2.3](development.md#s2-3)) | 2 and 3 | Public; calibration site |
 | `WF-TDM-Runs` | Run records and outputs ([2.5](development.md#s2-5)) | 3 | Public; model runs site |

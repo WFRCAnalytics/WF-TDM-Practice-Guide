@@ -115,6 +115,6 @@ A sequence that fits current staffing:
 10. **Change-impact report** for the next release.
 11. **Count-station package.**
 12. **Forecast archive** started with the current plan scenarios.
-13. **Public release repository** for official releases, with restricted inputs packaged separately.
+13. **Development repository made public** ([6.5](#s6-5) checklist), with official releases as tags on `main` and restricted inputs packaged separately.
 14. **Hold until confirmed:** any input without confirmed rights.
 15. **Review after six months:** requests, support hours, errors found; adjust the guidance.

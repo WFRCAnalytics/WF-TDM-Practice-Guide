@@ -8,7 +8,7 @@ What a release contains, how changes are explained, and how versions coexist and
 
 ## 4.1 Release package {#s4-1}
 
-Each tagged release contains:
+Official releases are tags on `main` in the development repository ([1.6](sharing.md#s1-6)); each has a GitHub release page carrying its notes and any packaged files. Each tagged release contains:
 
 1. Model scripts and inputs for every official scenario, with control files.
 2. The parameter register ([2.2](development.md#s2-2)) and calibration log ([2.3](development.md#s2-3)).
