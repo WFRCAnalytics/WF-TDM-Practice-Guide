@@ -10,6 +10,10 @@ How inputs are prepared, parameters are set, the model is calibrated, and runs a
 
 Inputs drive forecasts as much as model code does. Each input has an owner, a version, and a record of where it came from.
 
+**Input or parameter.** A file that changes by scenario or forecast year is an **input**, covered here. A file that is fixed for a model version and the same in every scenario is a **parameter**, covered by the parameter register ([2.2](#s2-2)), whether it holds coefficients or a lookup table, curve, or factor.
+
+The table lists the types of input and the practice for each, not every file. The complete list is the input provenance record in the development repository ([1.6](sharing.md#s1-6)).
+
 | Input | Source and owner | Practice |
 |---|---|---|
 | **Socioeconomic (SE) data** | WFRC and MAG land-use modeling (REMM and MAG equivalents), county control totals | Versioned and dated as a set; control totals documented; only the adopted version, approved by the land-use lead, is used in an official run; changes between versions summarized by county and city |
@@ -17,6 +21,7 @@ Inputs drive forecasts as much as model code does. Each input has an owner, a ve
 | **Transit networks** | UTA service plans and RTP transit projects | Base-year service matched to a stated UTA service period; future service tied to plan projects |
 | **TAZ system and districts** | WFRC/MAG | Versioned; crosswalks to Census geography and to the previous TAZ system kept with each release |
 | **External trips** | Count data at cordon stations, statewide model | Source, year, and growth method documented |
+| **Technology and policy assumptions** (e.g. connected and automated vehicle capacity effects, e-commerce growth) | Research literature, peer models, staff judgment | Source and reasoning documented; named in each scenario definition (rule 4), because they change forecasts |
 | **Observed data for estimation, calibration, and validation** | Survey sponsors, UDOT, UTA, commercial providers | Listed in the rights inventory ([6.3](governance.md#s6-3)) with year, owner, terms, and processing steps |
 
 Rules:
@@ -33,7 +38,7 @@ Estimation sets the model's parameters from data. Readers need to know which par
 
 ### Parameter register
 
-The register is a single table covering every parameter file and parameter block in the model. It is published with each release.
+The register is a single table covering every parameter file and parameter block in the model. It is published with each release. Parameters include lookup tables, curves, and factors as well as coefficients and constants (for example household disaggregation curves, speed and capacity tables, volume-delay functions, time-of-day factors); for these, fields that do not apply, such as sample size, read "n/a".
 
 | Field | Example |
 |---|---|
