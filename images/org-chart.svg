@@ -73,8 +73,7 @@
   <g font-size="14" font-weight="600" fill="#1F3A5F" text-anchor="middle">
     <text x="150" y="391">Code and repository</text>
     <text x="370" y="391">Model network*</text>
-    <text x="590" y="383">Model zones*</text>
-    <text x="590" y="401" font-size="12" font-weight="400" fill="#4A5A6E">TAZ and MAZ</text>
+    <text x="590" y="391">Model zones*</text>
     <text x="810" y="382">Application and</text>
     <text x="810" y="400">scenario management*</text>
     <text x="260" y="460">Validation and</text>
