@@ -10,8 +10,6 @@ Roles, approvals, rights, privacy, openness, support, and repository controls.
 
 Roles describe responsibilities, not positions: one person may hold several, which is usual on a small team. No one reviews their own work: every pull request and release document is checked by someone other than its author ([2.4](development.md#s2-4), [6.7](#s6-7)). Each role has a named person and a back-up; the current holders are listed on the model home page, not in this guide.
 
-**Which agency.** Five roles are held at both WFRC and MAG, because each agency maintains its own material: land-use lead, model network, model zones, application and scenario management, and data steward (marked \* below). Every other role is held at one agency and serves the model for both; the other agency names a contact for it.
-
 ### Sponsorship and oversight
 
 The model is directed at three levels: interagency policy, the model improvement program, and day-to-day development.
