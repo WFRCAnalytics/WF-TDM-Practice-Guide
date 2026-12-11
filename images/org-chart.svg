@@ -36,7 +36,7 @@
 
   <!-- supervisor -->
   <ellipse cx="878" cy="154" rx="66" ry="40" fill="#FFFFFF" stroke="#385D90" stroke-width="1.5"/>
-  <text x="878" y="150" font-size="15" font-weight="700" fill="#385D90" text-anchor="middle">Supervisor</text>
+  <text x="878" y="150" font-size="15" font-weight="700" fill="#385D90" text-anchor="middle">Supervisor*</text>
   <text x="878" y="168" font-size="11.5" fill="#4A5A6E" text-anchor="middle">Supervises, supports</text>
 
   <!-- arrows to focus areas -->

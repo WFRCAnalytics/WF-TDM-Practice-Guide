@@ -17,7 +17,7 @@ The model is directed at three levels: interagency policy, the model improvement
 | Group or role | Who | Responsible for |
 |---|---|---|
 | **Interagency Modeling Policy Committee** | Lead planners from UDOT, UTA, MAG, and WFRC | Policy direction and priorities for the model across the agencies that use it; hears the road map, progress, and risks from the project sponsor |
-| **Project sponsor** | WFRC | Owns the model improvement program, above the product and project leads; approves the road map; makes or takes forward the high-level decisions the leads bring; represents the program to the policy committee and agency management |
+| **Project sponsor** | One at WFRC and one at MAG | Owns the model improvement program, above the product and project leads; approves the road map; makes or takes forward the high-level decisions the leads bring; represents the program to the policy committee and to management at each agency |
 | **Model improvement team** | Project sponsor, supervisor, product lead, project lead | Defines the road map, reviews progress, assesses risks, and settles high-level issues, opportunities, and decisions |
 
 : {tbl-colwidths="[28,24,48]"}
@@ -34,10 +34,12 @@ Two leads share direction. The product lead guides the model's **design** (what 
 |---|---|
 | **Product lead** | Guiding the model's design and high-level architecture across versions, including the activity-based model (v11); proposing the acceptance requirements each version must meet, agreed with the project lead; estimation and the parameter register ([2.2](development.md#s2-2)); review of estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)); solving problems with the model's methods |
 | **Project lead** | Planning and tracking tasks and resources across WFRC and MAG; assigning focus-area leads; running the team's meetings; calibration and validation: the calibration plan and log, the target register, adoption of the calibration run, and the Validation Report ([2.3](development.md#s2-3), [part 3](validation.md)); carrying each release through sign-off ([6.2](#s6-2)) to its tag, with the model home page, terms of use, and version table |
-| **Supervisor** | Supervises and supports the team: staff time, priorities set with management, and decisions the leads escalate |
+| **Supervisor**\* | Supervises and supports the team: staff time, priorities set with management, and decisions the leads escalate |
 | **Focus-area leads** | One per area below, ongoing. Each sets out the plan for the area, proposes scope, leads implementation, finds and solves issues, and performs acceptance testing against the agreed requirements |
 
 : {tbl-colwidths="[28,72]"}
+
+\* One person at each agency, WFRC and MAG.
 
 | Focus area | Covers |
 |---|---|
