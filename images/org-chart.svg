@@ -54,7 +54,7 @@
     <text x="668" y="218">Team meetings</text>
     <text x="668" y="236">Lead assignment, scope</text>
     <text x="668" y="254">Task and resource tracking</text>
-    <text x="668" y="272">Calibration</text>
+    <text x="668" y="272">Calibration and validation</text>
     <text x="668" y="290">Releases</text>
   </g>
 
@@ -77,7 +77,7 @@
     <text x="590" y="391">Model zones*</text>
     <text x="810" y="382">Application and</text>
     <text x="810" y="400">scenario management*</text>
-    <text x="260" y="460">Validation and</text>
+    <text x="260" y="460">Input and</text>
     <text x="260" y="478">post-processing</text>
     <text x="480" y="460">Standards and</text>
     <text x="480" y="478">documentation</text>

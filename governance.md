@@ -33,7 +33,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
 | Role | Responsible for |
 |---|---|
 | **Product lead** | Guiding the model's design and high-level architecture across versions, including the activity-based model (v11); proposing the acceptance requirements each version must meet, agreed with the project lead; estimation and the parameter register ([2.2](development.md#s2-2)); review of estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)); solving problems with the model's methods |
-| **Project lead** | Planning and tracking tasks and resources across WFRC and MAG; assigning focus-area leads; running the team's meetings; calibration, with its plan and log, the target register, and adoption of the calibration run ([2.3](development.md#s2-3)); carrying each release through sign-off ([6.2](#s6-2)) to its tag, with the model home page, terms of use, and version table |
+| **Project lead** | Planning and tracking tasks and resources across WFRC and MAG; assigning focus-area leads; running the team's meetings; calibration and validation: the calibration plan and log, the target register, adoption of the calibration run, and the Validation Report ([2.3](development.md#s2-3), [part 3](validation.md)); carrying each release through sign-off ([6.2](#s6-2)) to its tag, with the model home page, terms of use, and version table |
 | **Supervisor** | Supervises and supports the team: staff time, priorities set with management, and decisions the leads escalate |
 | **Focus-area leads** | One per area below, ongoing. Each sets out the plan for the area, proposes scope, leads implementation, finds and solves issues, and performs acceptance testing against the agreed requirements |
 
@@ -41,11 +41,11 @@ Two leads share direction. The product lead guides the model's **design** (what 
 
 | Focus area | Covers |
 |---|---|
-| **Code and repository** | Model scripts, the development repository, branch protection, and the input provenance record ([1.6](sharing.md#s1-6), [2.4](development.md#s2-4), [6.7](#s6-7)) |
+| **Code and repository** | Model scripts, the development repository, and branch protection ([2.4](development.md#s2-4), [6.7](#s6-7)) |
 | **Model network**\* | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
 | **Model zones**\* | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
 | **Application and scenario management**\* | Scenario definitions, official runs, and forecast support ([2.1](development.md#s2-1) rule 4, [part 5](application.md)) |
-| **Validation and post-processing** | Validation Report, comparisons with observed data, and output summaries ([part 3](validation.md)) |
+| **Input and post-processing** | Scripts that turn source data into model-ready inputs, the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)), and output summaries |
 | **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 | **Visualization** | Calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
 
