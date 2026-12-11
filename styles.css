@@ -1,5 +1,5 @@
 /* Site-only reading spacing for the WF-TDM Practice Guide.
-   The org-wide WFRC theme stays untouched; these rules apply to page body text only. */
+   The WF-TDM theme (wf-tdm-brand extension) stays untouched; these rules apply to page body text only. */
 
 /* Paragraphs: a clear gap between blocks of text. */
 main.content p {

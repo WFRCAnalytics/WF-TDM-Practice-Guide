@@ -1,7 +1,8 @@
 project:
   type: website
   output-dir: _site
-  brand: _extensions/WFRCAnalytics/wfrc-brand/brand.yml
+  # Required path: Quarto does not discover a brand file inside an extension.
+  brand: _extensions/WFRCAnalytics/wf-tdm-brand/brand.yml
   render:
     - index.md
     - sharing.md
@@ -13,18 +14,21 @@ project:
     - glossary.md
     - sources.md
 
-# Org-wide WFRC settings (navbar menus, footer, theme), then this site's own settings.
+# Settings shared by every WF-TDM site (theme, navbar GitHub menu, footer), then _site.yml,
+# which holds this site's differences from them (listed last, so it wins over the shared file).
 metadata-files:
-  - _extensions/WFRCAnalytics/wfrc-brand/wfrc-shared.yml
+  - _extensions/WFRCAnalytics/wf-tdm-brand/wf-tdm-shared.yml
+  - _site.yml
 
 website:
   title: "WF-TDM Practice Guide"
   site-url: "https://wfrcanalytics.github.io/WF-TDM-Practice-Guide/"
-  repo-url: https://github.com/WFRCAnalytics/WF-TDM-Practice-Guide
-  repo-actions: [issue]
   page-navigation: true
   sidebar:
     style: docked
+    # WFRC and MAG, the two MPOs behind the model, at the foot of the sidebar
+    logo: _extensions/WFRCAnalytics/wf-tdm-brand/assets/logo/partners/wfrc-mag-logos.png
+    logo-alt: "Wasatch Front Regional Council and Mountainland Association of Governments"
     contents:
       - text: "Executive summary"
         href: index.md
@@ -37,10 +41,11 @@ website:
       - glossary.md
       - sources.md
 
+# Quarto lists (navbar items, footer links) append across config levels: do not repeat the
+# GitHub menu or footer links that wf-tdm-shared.yml supplies. The GitHub menu points at this
+# repository by itself.
 format:
   html:
     css: styles.css
-    toc: true
     toc-location: right
     toc-depth: 3
-    toc-expand: 1

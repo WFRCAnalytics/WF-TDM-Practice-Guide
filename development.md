@@ -21,7 +21,7 @@ Inputs drive forecasts as much as model code does. Each input has an owner, a ve
 
 Rules:
 
-1. **Every input file has a source note:** owner, date, version, and the script or workbook that produced it. Source workbooks (`_source - ...`) stay next to the files they produce.
+1. **Every input file has a source note:** owner, date, version, and the script or workbook that produced it. Source workbooks (`_source - ...`) stay next to the files they produce. Data read from a database at run or report time (e.g. survey tables in a data warehouse) has no file to version: record the table names and, each time it is read, a row count and checksum, so a change in the table shows.
 2. **Scripts, not hand edits,** produce model-ready inputs from source data, so they can be rerun when the source changes.
 3. **Input QA checks before an official run:** SE totals match control totals; network connectivity and attribute ranges pass; every plan project appears in the right scenario year; transit lines are connected to the network.
 4. **Scenario definitions are fixed and named.** Each official scenario (e.g. Base 2023, Needs 2036/2046/2055) has a one-page definition: SE version, network version, project list, pricing, and transit assumptions. Folder names follow the definition, not the other way around.
@@ -95,7 +95,7 @@ The same register and report standard apply when estimating ActivitySim componen
 Calibration adjusts a limited set of constants and factors so the base-year model matches observed targets. Section [3.1](validation.md#s3-1) covers how calibration results are labeled; this section covers how calibration is done.
 
 1. **Write a calibration plan before calibrating.** It lists, for each model step: targets, their sources and years, tolerances, and which parameters may be adjusted.
-2. **Set targets and tolerances in advance.** Changing a target or tolerance during calibration is logged with the reason.
+2. **Set targets and tolerances in advance.** Changing a target or tolerance during calibration is logged with the reason. Targets are versioned in a **target register**: for each observed dataset, every version with its date, source commit, what changed (the data, or the code that computes a target from it, such as station matching or vehicle-class splits), and why. A target change is committed with its register entry. The calibration site scores every run against the current targets, so runs stay comparable, and marks when each check's targets last changed; a released Validation Report keeps the versions in force on its release date ([3.5](validation.md#s3-5)).
 3. **Adjust constants and factors, not estimated coefficients.** Mode-specific constants, friction factors, time-of-day factors, and similar factors are calibration parameters. Changing an estimated coefficient needs a logged reason and a register update ([2.2](#s2-2)).
 4. **Disclose every adjustment factor.** District-to-district factors (k-factors), special-generator adjustments, and scaling factors are listed in the register and in the Validation Report with their size and reason. Prefer fixing the cause over adding a factor.
 5. **Use one calibration log** with a standard entry: round, date, commit, change, target, result. The log records which observed data (stations, screenlines, survey targets) entered each round, so [3.1](validation.md#s3-1) can separate calibration checks from independent validation.
@@ -126,3 +126,20 @@ Every official run can be reproduced and traced.
 | Status | Official / Draft / Sensitivity test / Third-party |
 
 Official runs are made through a run-management framework that records these fields automatically, or record them by hand. Third-party runs submitted for review provide the same record.
+
+### What is kept, and where
+
+Run records are small and kept for every run. Full model outputs are large, so they are kept only where a later step needs them:
+
+| Run | Kept | Where |
+|---|---|---|
+| A release's official runs (the base year and each official scenario, run from the tag) | Run record and full outputs, for as long as the version is in use and through its retirement ([4.4](release.md#s4-4)) | The model team's Google Drive release archive, one folder per release version, linked from the version table ([4.2](release.md#s4-2)) |
+| Official forecasts ([5.4](application.md#s5-4)) | Run record, forecast memo, and full outputs | The same Google Drive archive, one folder per forecast |
+| Calibration and investigation runs | Run record for every attempt; the curated data the calibration site reports from, for the latest attempt | The calibration repository; full outputs only while working |
+| A release's adopted calibration run | As other calibration runs, plus its frozen validation snapshot ([3.5](validation.md#s3-5)) | The calibration repository. Its full outputs are not needed: the tagged release reproduces them. |
+| Draft, abandoned, and test runs | Run record | Where the run was made |
+
+**The archive is public and read-only.** The model and its runs hold no personal information, so, following [1.1](sharing.md#s1-1) (open by default; disclaim, don't gate), the Google Drive archive is shared as "anyone with the link can view," with edit access limited to the modeling leads, so the record cannot be changed or deleted by its readers. Corrections go on the errata page ([4.5](release.md#s4-5)), never into the archived folder.
+
+- **Redistribution rights still apply.** Before a folder is shared, check its files against the rights inventory ([6.3](governance.md#s6-3)). An input WFRC/MAG may not redistribute (licensed data, or partner data shared on its owner's terms) is left out of the public folder and replaced with a note pointing to its owner; anything Level 4 ([1.2](sharing.md#s1-2)) stays in the restricted data package.
+- **Each folder explains itself.** It carries the run record and a README naming the release, tag, and status, with the disclaimer for that status ([1.5](sharing.md#s1-5)), so a folder can be matched to its tag, inputs, and settings without the run-management framework.
