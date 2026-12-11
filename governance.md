@@ -53,6 +53,8 @@ Two leads share direction. The product lead guides the team's **strategy** (what
 
 \* One person at each agency, WFRC and MAG.
 
+**Technical committee.** The product lead, project lead, focus-area leads, and supervisor together form the technical committee, which approves each release for the model development team ([6.2](#s6-2)). The project lead staffs it: schedules its reviews and prepares what it decides on.
+
 ### Roles outside the team
 
 | Role | Responsible for |
@@ -73,7 +75,7 @@ Two leads share direction. The product lead guides the team's **strategy** (what
 
   | What is published | Approved by |
   |---|---|
-  | Model release | Technical committee or equivalent, plus WFRC and MAG directors |
+  | Model release | Technical committee ([6.1](#s6-1)), plus WFRC and MAG directors |
   | Validation Report and change-impact report | Project lead, plus product lead |
   | SE data version | Land-use lead |
   | Scenario summary | Project lead, plus program manager |
