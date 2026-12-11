@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="t d" font-family="Inter, Poppins, 'Segoe UI', Arial, sans-serif">
   <title id="t">WF-TDM model development team</title>
-  <desc id="d">The product lead guides strategy and the project lead guides the team's delivery; together they agree scope and priorities. A supervisor supports the team. Seven focus-area leads work under both. The data steward and land-use lead sit outside the team. Roles marked with an asterisk have one person at each agency.</desc>
+  <desc id="d">The product lead guides the model's design and the project lead guides the team's delivery; together they agree scope and priorities. A supervisor supports the team. Seven focus-area leads work under both. The data steward and land-use lead sit outside the team. Roles marked with an asterisk have one person at each agency.</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#5B6B80"/>
@@ -14,15 +14,15 @@
   <text x="32" y="44" font-size="21" font-weight="700" fill="#385D90">Model development team</text>
   <text x="32" y="66" font-size="13" fill="#4A5A6E">Meets at least every two weeks, run by the project lead</text>
 
-  <!-- strategy | tasks -->
-  <text x="205" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Strategy</text>
+  <!-- design | delivery -->
+  <text x="205" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Design</text>
   <text x="655" y="104" font-size="19" font-style="italic" font-weight="600" fill="#0093C5" text-anchor="middle">Delivery</text>
   <line x1="430" y1="84" x2="430" y2="300" stroke="#9FB3C8" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
 
   <!-- leads -->
   <rect x="70" y="118" width="270" height="72" rx="10" fill="#385D90"/>
   <text x="205" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Product lead</text>
-  <text x="205" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Guides the team's strategy</text>
+  <text x="205" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Guides the model's design</text>
 
   <rect x="520" y="118" width="270" height="72" rx="10" fill="#385D90"/>
   <text x="655" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Project lead</text>
@@ -44,7 +44,7 @@
   <line x1="655" y1="196" x2="655" y2="296" stroke="#5B6B80" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 
   <g font-size="12.5" fill="#4A5A6E" text-anchor="end">
-    <text x="192" y="218">Strategy</text>
+    <text x="192" y="218">Road map</text>
     <text x="192" y="236">High-level architecture</text>
     <text x="192" y="254">Acceptance requirements</text>
     <text x="192" y="272">Estimation and parameters</text>
@@ -83,7 +83,7 @@
     <text x="480" y="478">documentation</text>
     <text x="700" y="469">Visualization</text>
   </g>
-  <text x="480" y="532" font-size="12.5" fill="#4A5A6E" text-anchor="middle">Each lead states the area's strategy, proposes scope, leads implementation, solves issues, and tests against agreed requirements</text>
+  <text x="480" y="532" font-size="12.5" fill="#4A5A6E" text-anchor="middle">Each lead sets out the area's plan, proposes scope, leads implementation, solves issues, and tests against agreed requirements</text>
 
   <!-- outside the team -->
   <text x="32" y="598" font-size="14" font-weight="700" fill="#385D90">Outside the team</text>
