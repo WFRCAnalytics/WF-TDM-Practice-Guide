@@ -170,9 +170,9 @@ Each test changes one input from the adopted run and compares the result with th
 | Growth | +10% households and jobs in one district | Trips produced and attracted in the district, and VMT in and around it, rise roughly in proportion | Trips in the district +8% to +12% | WFRC judgment |
 | Pricing | Managed-lane price +25% | Trips paying the toll fall; drive-alone trips fall and shared-ride trips rise; managed-lane volume falls and the parallel general-purpose lanes gain. Where toll-free carpools are most of the managed-lane volume, that volume can barely move, so paying trips carry the price response | Paying-trip elasticity 0 to −0.5; managed-lane volume elasticity 0 to −0.5; drive-alone and shared-ride trips by direction only | WFRC judgment. Observed elasticities on dynamically priced lanes are small, and can be positive where price signals congestion (Janson and Levinson 2014). The paying-trip range is the managed-lane volume range applied to the trips the price acts on. Paying, drive-alone, and shared-ride trips were added after v10's first test (C99), where managed-lane VMT moved −0.03% while paying trips fell 9.4%. |
 | Telework | Work-at-home share up 5 percentage points | Home-based work trips fall; peak VMT falls more than off-peak; regional VMT falls less than work trips | Home-based work trips fall 4% to 6%; regional VMT falls less | WFRC judgment |
-| Parking cost | +50% and −50% in a targeted area, such as downtown | With higher cost, auto trips to the area fall, and transit, walk, and shared-ride shares to it rise; the reverse with lower cost; little change elsewhere | Direction only, until a range is set | RSG 2026 |
-| Densification | +25% households and jobs in one city, with the same number removed evenly across the rest of the region | Transit and walk shares in the city rise; VMT per person there falls; regional totals of households and jobs do not change | Direction only, until a range is set | RSG 2026 |
-| Critical link removal | One or more critical links removed, such as a freeway segment or bridge | Traffic moves to parallel routes; delay rises near the removed link; effects fade with distance | Direction only, until a range is set | RSG 2026 |
+| Parking cost | +50% and −50% in a targeted area, such as downtown, in zones that already charge for parking | With higher cost, auto trips to the area fall, and transit, walk, and shared-ride shares to it rise; the reverse with lower cost; little change elsewhere | Elasticity of vehicle trips to the priced zones: −0.1 to −0.3 for all trips, −0.1 to −0.5 for work trips | Test from RSG 2026. All trips: literature review range (Litman 2022, as cited in FHWA 2023). Work trips: −0.13 to −0.26 for driving alone, from California survey data (Khordagui 2019), and −0.45 downtown, from a San Francisco model (SFCTA 2016), both as cited in FHWA 2023. Elasticities of parked cars are higher, −0.52 for commute trips and −0.32 for other trips (Lehner and Peer 2019, as cited in Volker 2025b), but some drivers park elsewhere, so vehicle trips should respond less. The evidence is mostly from places that already charged for parking, so zones with free parking are left out. |
+| Densification | +25% households and jobs in one city, with the same number removed evenly across the rest of the region | Transit and walk shares in the city rise; VMT per person there falls; regional totals of households and jobs do not change | Elasticity of VMT per resident of the city to density −0.04 to −0.22 (a fall of about 1% to 5.5%); transit and walk shares by direction only | Test from RSG 2026. Low end: Ewing and Cervero 2010, as cited in Boarnet and Handy 2014. High end: Stevens 2017, as cited in Nelson. Both are for residential density; this test also adds jobs. |
+| Critical link removal | One or more critical links removed, such as a freeway segment or bridge, where parallel routes exist | Traffic moves to parallel routes; delay rises near the removed link; effects fade with distance | Total volume across the screenline containing the link falls 0% to 10% | Test from RSG 2026; range WFRC judgment. Trips across the Mississippi River fell 6.3% after the 2007 I-35W bridge collapse in Minneapolis (Zhu et al. 2009, as cited in Zhu and Levinson 2010). This is one event, so the range is less certain than the others. |
 
 Rules:
 
@@ -215,13 +215,20 @@ Rules:
 
 ### Sources
 
+Sources marked "as cited in" were read in the citing report, not the original.
+
+- Boarnet, M. G., and S. Handy (2014). *Impacts of Residential Density on Passenger Vehicle Use and Greenhouse Gas Emissions: Technical Background Document.* California Air Resources Board.
 - Circella, G., S. Handy, and M. G. Boarnet (2014). *Impacts of Gas Price on Passenger Vehicle Use and Greenhouse Gas Emissions: Technical Background Document.* California Air Resources Board.
 - FHWA (2010). *Travel Model Validation and Reasonableness Checking Manual,* second edition. Travel Model Improvement Program.
+- FHWA (2023). *An Assessment of the Expected Impacts of City-Level Parking Cash-Out and Commuter Benefits Ordinances,* chapter 2. [FHWA-HOP-23-023](https://ops.fhwa.dot.gov/publications/fhwahop23023/ch2.htm).
 - Janson, M., and D. Levinson (2014). "HOT or not: Driver elasticity to price on the MnPASS HOT lanes." *Research in Transportation Economics* 44: 21–32.
 - Litman, T. (2012). *Changing Vehicle Travel Price Sensitivities: The Rebounding Rebound Effect.* Victoria Transport Policy Institute.
+- Nelson, A. C. (undated). [*Compact Development Reduces VMT: Evidence and Application for Planners.*](https://ppms.trec.pdx.edu/media/project_files/Nelson_-_Compact_Development_Reduces_VMT.pdf)
 - RSG (2026). *Model Sensitivity Testing.* Memorandum to the WFRC modeling team, March 20, 2026. Unpublished.
 - TCRP Report 95 (2004). *Traveler Response to Transportation System Changes,* chapter 9 (Transit Scheduling and Frequency) and chapter 12 (Transit Pricing and Fares). Transportation Research Board.
 - Volker, J. M. B. (2025). *Roadway Capacity and Induced Travel: Policy Brief.* California Air Resources Board.
+- Volker, J. (2025b). [*Parking Pricing: Policy Brief.*](https://ww2.arb.ca.gov/sites/default/files/2025-09/Parking%20Pricing%20-%202025%20Policy%20Brief.pdf) California Air Resources Board.
+- Zhu, S., and D. Levinson (2010). [*Travels Impacts of Bridge Closures 1: Lafayette Bridge.*](https://conservancy.umn.edu/server/api/core/bitstreams/5df79741-dc7e-4ad6-83c8-eb5e02d04421/content) University of Minnesota.
 
 ## 3.7 Peer and partner review {#s3-7}
 
