@@ -83,7 +83,7 @@
     <text x="370" y="460">Standards and</text>
     <text x="370" y="478">documentation</text>
     <text x="590" y="469">Visualization</text>
-    <text x="810" y="469">TDM data steward</text>
+    <text x="810" y="469">Data steward</text>
   </g>
   <text x="480" y="532" font-size="12.5" fill="#4A5A6E" text-anchor="middle">Each lead sets out the area's plan, proposes scope, leads implementation, solves issues, and tests against agreed requirements</text>
 

@@ -50,7 +50,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
 | **Input and post-processing** | Scripts that turn source data into model-ready inputs, the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)), and output summaries |
 | **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 | **Visualization** | Calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
-| **TDM data steward** | Rights inventory for model input and observed data, data handling, and privacy: confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
+| **Data steward** | Rights inventory for model input and observed data, data handling, and privacy: confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
 
 : {tbl-colwidths="[28,72]"}
 
@@ -80,7 +80,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
   | SE data version | Land-use lead |
   | Scenario summary | Project lead, plus program manager |
   | Working material (calibration site, run records) | Project lead; carries the working-material disclaimer |
-  | Making a repository public | Project lead, plus TDM data steward, after the checklist in [6.5](#s6-5) |
+  | Making a repository public | Project lead, plus data steward, after the checklist in [6.5](#s6-5) |
 
 - **Exceptions in writing.** Access to restricted data outside its owner's standard terms is granted in writing by a named director, with the owner's agreement, and logged.
 
