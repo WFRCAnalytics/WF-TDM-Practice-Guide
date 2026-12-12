@@ -28,7 +28,7 @@ The road map sets what each version is for. The model development team below tur
 
 Two leads share direction. The product lead guides the model's **design** (what the model should be and do, and how it works): the team develops it together, each focus-area lead states it for their own area, and the product lead keeps the pieces consistent. The project lead guides the team's **delivery** (how and when the work gets done). Together they agree each version's scope and priorities. The team meets at least every two weeks; the project lead runs the meetings.
 
-![Model development team](images/org-chart.svg){fig-alt="The model development team. The product lead guides the model's design and the project lead guides the team's delivery; they agree scope and priorities together, and a supervisor supports the team. Eight focus-area leads work under both. Roles marked with an asterisk have one person at each agency." width=100%}
+![Model development team](images/org-chart.svg){fig-alt="The model development team. The product lead guides the model's design and the project lead guides the team's delivery; they agree scope and priorities together, and a supervisor supports the team. Seven focus-area leads work under both. Roles marked with an asterisk have one person at each agency." width=100%}
 
 | Role | Responsible for |
 |---|---|
@@ -43,13 +43,12 @@ Two leads share direction. The product lead guides the model's **design** (what 
 
 | Focus area | Covers |
 |---|---|
-| **Data steward** | Rights inventory for model input and observed data, data handling, and privacy: confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
+| **Data steward** | Model input and observed data from source to model: the rights inventory and privacy rules, confirming an owner's terms before data is used or published ([6.3](#s6-3), [6.4](#s6-4)); the scripts that turn source data into model-ready inputs and the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)); and the check before a repository is made public ([6.5](#s6-5)) |
 | **Model zones**\* | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
 | **Model network**\* | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
-| **Input and post-processing** | Scripts that turn source data into model-ready inputs, the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)), and output summaries |
 | **Code and repository** | Model scripts, the development repository, and branch protection ([2.4](development.md#s2-4), [6.7](#s6-7)) |
 | **Application and scenario management**\* | Scenario definitions, official runs, and forecast support ([2.1](development.md#s2-1) rule 4, [part 5](application.md)) |
-| **Visualization** | Calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
+| **Outputs and visualization** | Output summaries, the calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
 | **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 
 : {tbl-colwidths="[28,72]"}
