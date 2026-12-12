@@ -49,6 +49,7 @@
     <text x="192" y="254">Acceptance requirements</text>
     <text x="192" y="272">Estimation and parameters</text>
     <text x="192" y="290">Problem solving</text>
+    <text x="192" y="308">Research and peer exchange</text>
   </g>
   <g font-size="12.5" fill="#4A5A6E">
     <text x="668" y="218">Team meetings</text>
@@ -56,6 +57,7 @@
     <text x="668" y="254">Task and resource tracking</text>
     <text x="668" y="272">Calibration and validation</text>
     <text x="668" y="290">Releases</text>
+    <text x="668" y="308">Training</text>
   </g>
 
   <!-- focus areas -->
