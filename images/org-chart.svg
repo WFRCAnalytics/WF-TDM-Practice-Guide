@@ -44,20 +44,22 @@
   <line x1="655" y1="196" x2="655" y2="328" stroke="#5B6B80" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 
   <g font-size="12.5" fill="#4A5A6E" text-anchor="end">
-    <text x="192" y="218">Model specification</text>
-    <text x="192" y="236">High-level architecture</text>
-    <text x="192" y="254">Acceptance requirements</text>
-    <text x="192" y="272">Estimation and parameters</text>
-    <text x="192" y="290">Problem solving</text>
-    <text x="192" y="308">Research and peer exchange</text>
+    <text x="192" y="214">Model specification</text>
+    <text x="192" y="230">High-level architecture</text>
+    <text x="192" y="246">Acceptance requirements</text>
+    <text x="192" y="262">Estimation and parameters</text>
+    <text x="192" y="278">Problem solving</text>
+    <text x="192" y="294">Technical guidance</text>
+    <text x="192" y="310">Research and peer exchange</text>
   </g>
   <g font-size="12.5" fill="#4A5A6E">
-    <text x="668" y="218">Team meetings</text>
-    <text x="668" y="236">Lead assignment, scope</text>
-    <text x="668" y="254">Task and resource tracking</text>
-    <text x="668" y="272">Calibration and validation</text>
-    <text x="668" y="290">Releases</text>
-    <text x="668" y="308">Training</text>
+    <text x="668" y="214">Team meetings</text>
+    <text x="668" y="230">Lead assignment, scope</text>
+    <text x="668" y="246">Task and resource tracking</text>
+    <text x="668" y="262">Calibration and validation</text>
+    <text x="668" y="278">User needs</text>
+    <text x="668" y="294">Releases</text>
+    <text x="668" y="310">Training</text>
   </g>
 
   <!-- focus areas -->
