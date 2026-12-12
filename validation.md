@@ -163,13 +163,16 @@ Each test changes one input from the adopted run and compares the result with th
 
 | Test | Change | Expected response | Expected range | Source |
 |---|---|---|---|---|
-| Auto operating cost | +25% and −25% | Regional VMT falls with higher cost and rises with lower; transit and walk shares rise with higher cost | VMT elasticity −0.1 to −0.3 | Fuel price elasticities of vehicle travel are about −0.1 to −0.3 short run and about −0.3 or more long run (Litman 2012; Circella, Handy, and Boarnet 2014). A trip-based model holds auto ownership and land use fixed, so it should fall near the short-run end. |
+| Auto operating cost | +25% and −25% | Regional VMT falls with higher cost and rises with lower; transit and walk shares rise with higher cost | VMT elasticity −0.1 to −0.3 | Fuel price elasticities of vehicle travel are about −0.1 to −0.3 short run and about −0.3 or more long run (Litman 2012; Circella, Handy, and Boarnet 2014). A trip-based model holds auto ownership and land use fixed, so it should fall near the short-run end. **Range under review:** gas price ranges cited by RSG (2026) are lower, −0.03 to −0.10 short run and −0.13 to −0.30 long run, but gas is only part of operating cost, so the two are not directly comparable. |
 | Transit service | Headways halved on a major corridor | Ridership on that corridor rises; regional mode shift is small | Corridor ridership elasticity to service frequency +0.3 to +0.6 | TCRP Report 95, chapter 9 (frequency elasticities average about +0.5) |
 | Transit fare | +25% | Ridership falls; bus falls more than rail; off-peak falls more than peak | Ridership elasticity −0.2 to −0.5 | TCRP Report 95, chapter 12; the Simpson-Curtin rule of about −0.3 |
 | Highway capacity | Added lanes on a major corridor | Corridor volume rises; parallel routes lose volume; regional VMT rises a little | Regional VMT elasticity to lane-miles positive, at or below 0.3 | Observed short-run elasticities are 0.28 to 0.76, and long-run close to 1.0 (Volker 2025). A model with fixed land use and fixed trip generation captures only route, destination, and mode responses, so it should fall at or below the low end; report it beside the observed range. |
 | Growth | +10% households and jobs in one district | Trips produced and attracted in the district, and VMT in and around it, rise roughly in proportion | Trips in the district +8% to +12% | WFRC judgment |
 | Pricing | Managed-lane price +25% | Trips paying the toll fall; drive-alone trips fall and shared-ride trips rise; managed-lane volume falls and the parallel general-purpose lanes gain. Where toll-free carpools are most of the managed-lane volume, that volume can barely move, so paying trips carry the price response | Paying-trip elasticity 0 to −0.5; managed-lane volume elasticity 0 to −0.5; drive-alone and shared-ride trips by direction only | WFRC judgment. Observed elasticities on dynamically priced lanes are small, and can be positive where price signals congestion (Janson and Levinson 2014). The paying-trip range is the managed-lane volume range applied to the trips the price acts on. Paying, drive-alone, and shared-ride trips were added after v10's first test (C99), where managed-lane VMT moved −0.03% while paying trips fell 9.4%. |
 | Telework | Work-at-home share up 5 percentage points | Home-based work trips fall; peak VMT falls more than off-peak; regional VMT falls less than work trips | Home-based work trips fall 4% to 6%; regional VMT falls less | WFRC judgment |
+| Parking cost | +50% and −50% in a targeted area, such as downtown | With higher cost, auto trips to the area fall, and transit, walk, and shared-ride shares to it rise; the reverse with lower cost; little change elsewhere | Direction only, until a range is set | RSG 2026 |
+| Densification | +25% households and jobs in one city, with the same number removed evenly across the rest of the region | Transit and walk shares in the city rise; VMT per person there falls; regional totals of households and jobs do not change | Direction only, until a range is set | RSG 2026 |
+| Critical link removal | One or more critical links removed, such as a freeway segment or bridge | Traffic moves to parallel routes; delay rises near the removed link; effects fade with distance | Direction only, until a range is set | RSG 2026 |
 
 Rules:
 
@@ -178,6 +181,13 @@ Rules:
 3. **Report the result against the expectation,** including tests that fall outside the range, with an explanation.
 4. **Keep the test set stable across releases** so responses can be compared between versions.
 5. **Reasonableness checks** without observed data (e.g. trip rates per person, average speeds, vehicle occupancy) are compared with peer regions and national sources and labeled as reasonableness checks ([3.1](#s3-1)).
+6. **Change one input at a time,** against the same baseline run, so the response can be traced to its cause. Densification is one change: households and jobs move together.
+7. **Report at the geography the change affects,** such as the corridor, district, or city, as well as region-wide. A real local response can disappear in a regional total.
+8. **Check small or erratic results before explaining them.** If changes appear far from the input that changed, check convergence first, and run more feedback or assignment iterations if needed. If the response is too small to read, repeat the test with a larger change (e.g. 50% instead of 25%), and report both.
+9. **Expect a weaker response near the model's edges,** where external trips, which respond less, are a larger share of travel. Place corridor and district tests away from the boundary.
+10. **Do not trade sensitivity for a closer calibration fit.** A slightly looser match to base-year targets is acceptable when the closer match would come from weakening the model's response to time, cost, or land use ([2.3](development.md#s2-3)).
+
+The parking cost, densification, and link removal tests, and rules 6 to 10, draw on RSG's advice to WFRC (RSG 2026).
 
 ### Forecast reasonableness
 
@@ -209,6 +219,7 @@ Rules:
 - FHWA (2010). *Travel Model Validation and Reasonableness Checking Manual,* second edition. Travel Model Improvement Program.
 - Janson, M., and D. Levinson (2014). "HOT or not: Driver elasticity to price on the MnPASS HOT lanes." *Research in Transportation Economics* 44: 21–32.
 - Litman, T. (2012). *Changing Vehicle Travel Price Sensitivities: The Rebounding Rebound Effect.* Victoria Transport Policy Institute.
+- RSG (2026). *Model Sensitivity Testing.* Memorandum to the WFRC modeling team, March 20, 2026. Unpublished.
 - TCRP Report 95 (2004). *Traveler Response to Transportation System Changes,* chapter 9 (Transit Scheduling and Frequency) and chapter 12 (Transit Pricing and Fares). Transportation Research Board.
 - Volker, J. M. B. (2025). *Roadway Capacity and Induced Travel: Policy Brief.* California Air Resources Board.
 
