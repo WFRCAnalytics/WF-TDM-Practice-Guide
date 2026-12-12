@@ -45,18 +45,3 @@ main.content table th {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
-
-/* Draft banner (_banner.md, top of every page): light orange so it stands out; a dark tint in dark mode. */
-main.content .draft-banner blockquote {
-  background: #FDE8D3;
-  color: #16232C;
-  border-left-color: #E06A3A;
-  padding: 0.75rem 1rem;
-}
-main.content .draft-banner blockquote p {
-  margin-bottom: 0;
-}
-body.quarto-dark main.content .draft-banner blockquote {
-  background: #47291D;
-  color: #E8EEF2;
-}
