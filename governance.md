@@ -53,7 +53,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
 | **Calibration and validation** | Calibration plan and log, the target register, adoption of the calibration run ([2.3](development.md#s2-3)); the release calibration page and the Validation Report ([part 3](validation.md)); the change-impact report ([4.3](release.md#s4-3)) |
 | ***Use and sharing*** | |
 | **Application and scenario management**\* | Scenario definitions and official runs ([2.1](development.md#s2-1) rule 4); run records and the release archive ([2.5](development.md#s2-5)); the hand-off of plan and program runs for air-quality conformity; forecast support, review of third-party runs, and forecast look-backs ([part 5](application.md)) |
-| **Outputs and visualization** | Output summaries, the calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
+| **Outputs and visualization** | Output summaries, the calibration and validation site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
 | **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 
 : {tbl-colwidths="[28,72]"}
@@ -83,7 +83,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
   | Release calibration page, Validation Report, and change-impact report | Project lead, plus product lead |
   | SE data version | Land-use lead |
   | Scenario summary | Project lead, plus program manager |
-  | Working material (calibration site, run records) | Project lead; carries the working-material disclaimer |
+  | Working material (calibration and validation site, run records) | Project lead; carries the working-material disclaimer |
   | Making a repository public | Project lead, plus data steward, after the checklist in [6.5](#s6-5) |
 
 - **Exceptions in writing.** Access to restricted data outside its owner's standard terms is granted in writing by a named director, with the owner's agreement, and logged.

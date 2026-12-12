@@ -4,7 +4,7 @@ title: "3. Validation"
 
 {{< include _banner.md >}}
 
-How to label calibration and validation results, how much detail to publish, how to group it, and how the model's response to change is tested. This is the spec for the public calibration site, the calibration page frozen for each release, and the official Validation Report.
+How to label calibration and validation results, how much detail to publish, how to group it, and how the model's response to change is tested. This is the spec for the public calibration and validation site, the calibration page frozen for each release, and the official Validation Report.
 
 More detail always shows more misfit: any model looks good in aggregate and poor on single links. The goal is not less detail but **detail people read correctly**. Readers lose trust when:
 
@@ -64,7 +64,7 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
 | Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips | Access mode shares; boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
-| Calibration history | One-paragraph summary, linked to the release calibration page | Release calibration page ([3.4](#s3-4)): summary of rounds, final constants, adjustment factors | All other runs on the calibration site, abandoned or hidden runs, run configs |
+| Calibration history | One-paragraph summary, linked to the release calibration page | Release calibration page ([3.4](#s3-4)): summary of rounds, final constants, adjustment factors | All other runs on the calibration and validation site, abandoned or hidden runs, run configs |
 | Observed data | Aggregates only | Aggregated survey tables meeting [3.2](#s3-2) rule 3 | Aggregates below the minimum group size; record-level data is Level 4 and stays in the restricted package |
 
 A Level 1 topic with no observed data yet stays Level 1 and is reported as not available, with what it would take to fill, rather than moved down.
@@ -96,9 +96,9 @@ Continuous count stations (CCS) are UDOT's permanent recorders of volume, classi
 - State the count period, day type, and any conversion between AADT and average weekday, and note any station that uses a different year.
 - Publish the station-matching rule and exclusion list used for the release.
 
-## 3.4 The calibration site {#s3-4}
+## 3.4 The calibration and validation site {#s3-4}
 
-A public calibration site, with its run pages, shows the process, and that openness supports trust. It holds Level 2 and Level 3 detail and meets these conditions:
+A public calibration and validation site, with its run pages, shows the process, and that openness supports trust. Its title names both parts of its work, calibration and validation, and its menus keep them separate. The site is working material; the Validation Report is the official result. It holds Level 2 and Level 3 detail and meets these conditions:
 
 1. **No record-level or licensed data.** Load survey records and licensed data from a secure share; commit only aggregates that meet the minimum group sizes, or extracts stripped to the fields the reports use (zone, district, county; never coordinates or addresses).
 2. **No record-level views.** Anything sent to the browser is aggregated first (e.g. access distance in bins, not one row per respondent).
@@ -117,6 +117,7 @@ The site keeps changing as runs are added, so it cannot answer "what was adjuste
 | Data used | Which stations, screenlines, and survey targets were used in calibration, and which were held out |
 | Rounds | Table of calibration rounds grouped by stage: target, change made, result. Not one page per run. |
 | Final values | Final constants, and every adjustment factor with its size and reason ([2.3](development.md#s2-3), rule 4); any estimated coefficient that was changed, and why |
+| Sensitivity tests | Which test set was run on the adopted run, and any adjustment made because of a test: the test, the change, and the results before and after. The results themselves are in the Validation Report ([3.6](#s3-6)). |
 | Links | The Validation Report, the parameter register ([2.2](development.md#s2-2)), and the full calibration log |
 
 : {tbl-colwidths="[20,80]"}
@@ -125,7 +126,7 @@ Generate the page from the calibration log, target register, and parameter regis
 
 ## 3.5 What moves from calibration into the Validation Report {#s3-5}
 
-The calibration site is the lab notebook; the Validation Report is the published result. Only results that describe the **released model** move across.
+The calibration and validation site is the lab notebook; the Validation Report is the published result. Only results that describe the **released model** move across.
 
 ### How the release calibration page and the Validation Report fit together {#s3-5-fit}
 
@@ -137,7 +138,7 @@ They describe the same model and the same run, but answer different questions.
 | **Main readers** | Modelers, reviewers, staff starting the next calibration | Anyone using or relying on the model's results |
 | **Holds** | Targets, data used, rounds, final constants, adjustment factors | Comparisons with observed data, misfits, sensitivity tests, forecast checks, review, appropriate use |
 | **Does not hold** | Fit charts, or claims about accuracy | Rounds, constants, or lists of factors |
-| **Where** | Calibration site | Documentation set ([4.2](release.md#s4-2)), rendered from the snapshot on the calibration site |
+| **Where** | Calibration and validation site | Documentation set ([4.2](release.md#s4-2)), rendered from the snapshot on the calibration and validation site |
 
 : {tbl-colwidths="[16,42,42]"}
 
@@ -160,30 +161,30 @@ A result moves into the Validation Report only when all of these hold:
 
 ### Producing the report
 
-1. **Generate it; don't assemble it by hand.** Build the report from the same data and comparison code as the calibration site, so the site and the report cannot disagree ([3.4](#s3-4) rule 5). Copying charts or code into a separate document lets them drift apart.
+1. **Generate it; don't assemble it by hand.** Build the report from the same data and comparison code as the calibration and validation site, so the site and the report cannot disagree ([3.4](#s3-4) rule 5). Copying charts or code into a separate document lets them drift apart.
 2. **Set targets and tolerances first.** Each check's target, tolerance, and the source of that tolerance (a published guideline, or local judgment where none exists) are recorded and committed before results are judged against them ([2.3](development.md#s2-3), rules 1 and 2). The version history of that record is the log of any later change.
 3. **Record misfits where they are found.** An explanation for a check outside tolerance is recorded with the check during calibration, not written afterward. The Known misfits section ([3.2](#s3-2) rule 6) is drawn from that record. A gap still under investigation is reported as such.
-4. **Publish a fixed snapshot per version.** At release, freeze the adopted run's results scored against the targets and tolerances in force on the release date, with the target versions, the tolerance file, and the source commits recorded beside them. The report is generated from that snapshot: the calibration site shows it as the release's validation page, and the official Validation Report is a static copy rendered from it (HTML and PDF), labeled with the release version and stored with the documentation set ([4.2](release.md#s4-2)). Written parts (summary, misfit reasons, review responses) are kept with the snapshot, not typed into the copy. The calibration site keeps changing as runs are added and targets change; the snapshot and the report do not. Corrections are published as errata or in a new version, never by editing the released copy ([4.5](release.md#s4-5)).
+4. **Publish a fixed snapshot per version.** At release, freeze the adopted run's results scored against the targets and tolerances in force on the release date, with the target versions, the tolerance file, and the source commits recorded beside them. The report is generated from that snapshot: the calibration and validation site shows it as the release's validation page, and the official Validation Report is a static copy rendered from it (HTML and PDF), labeled with the release version and stored with the documentation set ([4.2](release.md#s4-2)). Written parts (summary, misfit reasons, review responses) are kept with the snapshot, not typed into the copy. The calibration and validation site keeps changing as runs are added and targets change; the snapshot and the report do not. Corrections are published as errata or in a new version, never by editing the released copy ([4.5](release.md#s4-5)).
 5. **Releases made before this practice** get a retroactive snapshot, labeled as such, that states what it could not meet: tolerances set after results were known, targets reconstructed from history, or a report kept only as it was published. Reconstructing from records is fine; presenting it as if set in advance is not.
 
 ### Contents of the Validation Report
 
 | Report section | Content | Level |
 |---|---|---|
-| 1. Summary | One page: what was compared, headline fit at region and functional-class level, targets met or missed, main limitations | Level 1 |
+| 1. Summary | One page: what was compared, headline fit at region and functional-class level, targets met or missed, sensitivity tests rated Good, Watch, and Off, main limitations | Level 1 |
 | 2. Data and method | Observed sources and years, day type, exclusions, matching rules, which data were used in calibration vs. held out, metrics and targets used; link to the parameter register ([2.2](development.md#s2-2)) | — |
 | 3. Calibration in brief | One paragraph: what was calibrated, to what data, and any adjustment large enough to affect how results should be used. Link to the release calibration page ([3.4](#s3-4)) for rounds, constants, and factors. | Level 1 |
 | 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts in the body, Level 2 tables in an appendix or interactive view. Every stage is listed; one with no comparison is reported as "not validated." | Levels 1 and 2 |
 | 5. Independent validation | Results against data not used in calibration (held-out stations, speeds, route ridership), and the check against another year ([3.1](#s3-1) rule 6). If none exist, say so. | Levels 1 and 2 |
-| 6. Reviewed without scoring | What was reviewed but not scored, each with what it shows: diagnostics with no observed counterpart (convergence, toll stability), outputs with none (e.g. commercial vehicle trips, emissions model inputs), reasonableness checks ([3.1](#s3-1)), and comparisons shown against observed data without a check of their own. These show the model is consistent and behaves sensibly, not that it matches observed travel. Adjustments and tuning views stay on the calibration site (below). | — |
+| 6. Reviewed without scoring | What was reviewed but not scored, each with what it shows: diagnostics with no observed counterpart (convergence, toll stability), outputs with none (e.g. commercial vehicle trips, emissions model inputs), reasonableness checks ([3.1](#s3-1)), and comparisons shown against observed data without a check of their own. These show the model is consistent and behaves sensibly, not that it matches observed travel. Adjustments and tuning views stay on the calibration and validation site (below). | — |
 | 7. Known misfits | Outlier list with one-line reasons ([3.2](#s3-2) rule 6) | Level 2 |
-| 8. Sensitivity tests and forecast reasonableness | Results of the standard test set and the forecast-year checks, each against its stated range ([3.6](#s3-6)) | Level 1 |
+| 8. Sensitivity tests and forecast reasonableness | Results of the standard test set and the forecast-year checks, each against its stated range ([3.6](#s3-6)); tests that the model was adjusted to pass are flagged | Level 1 |
 | 9. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
 | 10. Appropriate use and limits | Model-use notes ([1.3](sharing.md#s1-3)); the range of key input values the model was developed on (e.g. parking cost, fares, operating cost, density), so users can tell when a scenario goes beyond it | — |
 | 11. Next steps | Components to improve next, data needed, and planned work | — |
 | Appendix | Station table, screenline table, data dictionary for the tables | Level 2 |
 
-### What stays on the calibration site only
+### What stays on the calibration and validation site only
 
 - Rounds, final constants, and adjustment factors, on the release calibration page.
 - Intermediate and abandoned runs, run-to-run comparisons, and the run selector.
@@ -229,7 +230,25 @@ Rules:
 9. **Expect a weaker response near the model's edges,** where external trips, which respond less, are a larger share of travel. Place corridor and district tests away from the boundary.
 10. **Do not trade sensitivity for a closer calibration fit.** A slightly looser match to base-year targets is acceptable when the closer match would come from weakening the model's response to time, cost, or land use ([2.3](development.md#s2-3)).
 
+11. **Flag a test the model was adjusted to pass.** Once a parameter is changed because of a test result, passing that test shows fit, not an independent check, just as with observed data ([3.1](#s3-1)). Record the adjustment on the release calibration page ([3.4](#s3-4)) and flag the test in the Validation Report.
+
 The parking cost, densification, and link removal tests, and rules 6 to 10, draw on RSG's advice to WFRC (RSG 2026).
+
+### One set of results, three uses
+
+Sensitivity tests are part of validation (FHWA 2010, 1.4). Calibration and conformity use the same results; they do not keep their own.
+
+| Use | Question | What it shows |
+|---|---|---|
+| **Validation** (holds the results) | Does the model respond sensibly to change? | Every test with its range, rating, and explanation |
+| **Calibration** | Is this run ready to adopt, or does calibration need to go back? | Whether the set has been run on the candidate run, and any adjustment made because of a test |
+| **Conformity** | Is there evidence that the model is sensitive to time, cost, and other factors (40 CFR 93.122(b)(1)(vi))? | One line and a link to the results |
+
+: {tbl-colwidths="[22,42,36]"}
+
+- **In calibration, the tests are a gate, not a target.** Run the set on a candidate run near the end of calibration, not every round. Before the run is adopted, fix or explain every result rated Off. If the model changes after the tests, rerun the ones the change could affect. The released model's results come from the adopted run.
+- **Keep these ratings apart from the scorecard's.** On the scorecard, Good means close to observed data. Here it means inside an expected range. Show the two separately, and do not combine them into one count.
+- **Forecast reasonableness checks work the same way:** validation holds the results, and conformity links to them ((b)(1)(i)).
 
 ### Forecast reasonableness
 

@@ -18,7 +18,7 @@ title: "Glossary"
 | **Model Users Group** | The community of model users: open to anyone, with release notices, onboarding, and an annual meeting |
 | **Official** | A run or result from a tagged release, approved per [6.2](governance.md#s6-2) |
 | **Reasonableness check** | A comparison with other models, rates, or expectations, where no observed data exists |
-| **Release calibration page** | The official record of how a released model was adjusted: targets, data used, rounds, constants, and factors; frozen on the calibration site at release ([3.4](validation.md#s3-4)) |
+| **Release calibration page** | The official record of how a released model was adjusted: targets, data used, rounds, constants, and factors; frozen on the calibration and validation site at release ([3.4](validation.md#s3-4)) |
 | **Restricted data** | Data WFRC/MAG may not redistribute; shared only on its owner's terms |
 | **Run** | One execution of the model for one scenario, with its run record |
 | **Scenario** | A defined set of inputs: SE data, networks, projects, and policy assumptions for one year |
@@ -26,4 +26,4 @@ title: "Glossary"
 | **Sensitivity test** | A run that changes one input to check the direction and size of the model's response |
 | **Validation** | Checking how well the model reproduces observed travel and responds to change; includes independent validation, sensitivity tests, and reasonableness checks |
 | **Validation Report** | The official report of how well a released model performs and its limits ([3.5](validation.md#s3-5)) |
-| **Working material** | Published draft and development material, such as calibration sites and run records, carrying the working-material disclaimer |
+| **Working material** | Published draft and development material, such as calibration and validation sites and run records, carrying the working-material disclaimer |
