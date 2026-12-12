@@ -97,7 +97,14 @@ The same register and report standard apply when estimating ActivitySim componen
 
 ## 2.3 Calibration practice {#s2-3}
 
-Calibration adjusts a limited set of constants and factors so the base-year model matches observed targets. Section [3.1](validation.md#s3-1) covers how calibration results are labeled; this section covers how calibration is done.
+Calibration adjusts a limited set of constants and factors so the base-year model matches observed targets. This section covers how calibration is done. Part 3 covers how its results are shown and judged:
+
+- **Labels** for every comparison with observed data: [3.1](validation.md#s3-1)
+- **The calibration and validation site, and the release calibration page:** [3.4](validation.md#s3-4)
+- **What moves into the Validation Report:** [3.5](validation.md#s3-5)
+- **Sensitivity tests,** which a run passes through before it is adopted: [3.6](validation.md#s3-6)
+
+Rules:
 
 1. **Write a calibration plan before calibrating.** It lists, for each model step: targets, their sources and years, tolerances, and which parameters may be adjusted.
 2. **Set targets and tolerances in advance.** Changing a target or tolerance during calibration is logged with the reason. Targets are versioned in a **target register**: for each observed dataset, every version with its date, source commit, what changed (the data, or the code that computes a target from it, such as station matching or vehicle-class splits), and why. A target change is committed with its register entry. The calibration and validation site scores every run against the current targets, so runs stay comparable, and marks when each check's targets last changed; a released Validation Report keeps the versions in force on its release date ([3.5](validation.md#s3-5)).
@@ -107,6 +114,8 @@ Calibration adjusts a limited set of constants and factors so the base-year mode
 6. **Stopping rule.** Calibration of a step ends when its targets are within tolerance, or when further change gives no clear improvement; the log says which.
 7. **Hold out data for validation** where possible: a set of count stations, another count year, or route-level ridership not used as a target.
 8. **Track conformity considerations during calibration.** List each travel model method air quality conformity requires (40 CFR 93.122(b)): validation against counts for a recent base year, forecast reasonableness, capacity-sensitive assignment, feedback between assignment and distribution, sensitivity to time and cost, and speed estimation. For each, record how the model meets it, its status, what is still missing, and the calibration checks that show the run's fit for it, and review the list with every calibration run. This keeps the adopted run ready for conformity, so gaps surface while they can still be fixed in calibration rather than at the conformity determination. It is not the conformity analysis itself, which uses the released model ([5.1](application.md#s5-1)). For sensitivity and forecast reasonableness, the list links to the validation results ([3.6](validation.md#s3-6)) instead of keeping its own.
+9. **Run the sensitivity tests before adopting a run.** Run the standard set on the candidate run near the end of calibration, and fix or explain every result rated Off. Record any adjustment made because of a test ([3.6](validation.md#s3-6)).
+10. **Freeze the release calibration page when the release is tagged,** together with the Validation Report's snapshot ([3.4](validation.md#s3-4), [3.5](validation.md#s3-5)). It is the official record of what was adjusted, so keep the log, targets, and reasons complete enough to generate it.
 
 ## 2.4 Quality assurance and testing {#s2-4}
 

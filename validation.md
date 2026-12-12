@@ -6,6 +6,8 @@ title: "3. Validation"
 
 How to label calibration and validation results, how much detail to publish, how to group it, and how the model's response to change is tested. This is the spec for the public calibration and validation site, the calibration page frozen for each release, and the official Validation Report.
 
+This part covers publishing calibration results as well as validation. How to calibrate (the plan, targets, adjustments, and log) is in [2.3](development.md#s2-3).
+
 More detail always shows more misfit: any model looks good in aggregate and poor on single links. The goal is not less detail but **detail people read correctly**. Readers lose trust when:
 
 - groupings change between releases,
