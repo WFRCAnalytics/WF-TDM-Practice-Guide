@@ -50,7 +50,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
 | ***Building the model*** | |
 | **Code and repository** | Model scripts, the development repository, and branch protection ([6.7](#s6-7)); the computing environment (Cube, the Python environment, run machines) ([4.1](release.md#s4-1)); regression testing of changes ([2.4](development.md#s2-4)) |
 | **Estimation** | Estimation of model parameters, the estimation reports, and the parameter register ([2.2](development.md#s2-2)) |
-| **Calibration and validation** | Calibration plan and log, the target register, adoption of the calibration run ([2.3](development.md#s2-3)); the Validation Report ([part 3](validation.md)); the change-impact report ([4.3](release.md#s4-3)) |
+| **Calibration and validation** | Calibration plan and log, the target register, adoption of the calibration run ([2.3](development.md#s2-3)); the release calibration page and the Validation Report ([part 3](validation.md)); the change-impact report ([4.3](release.md#s4-3)) |
 | ***Use and sharing*** | |
 | **Application and scenario management**\* | Scenario definitions and official runs ([2.1](development.md#s2-1) rule 4); run records and the release archive ([2.5](development.md#s2-5)); the hand-off of plan and program runs for air-quality conformity; forecast support, review of third-party runs, and forecast look-backs ([part 5](application.md)) |
 | **Outputs and visualization** | Output summaries, the calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
@@ -80,7 +80,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
   | What is published | Approved by |
   |---|---|
   | Model release | Product lead and project lead, plus WFRC and MAG directors |
-  | Validation Report and change-impact report | Project lead, plus product lead |
+  | Release calibration page, Validation Report, and change-impact report | Project lead, plus product lead |
   | SE data version | Land-use lead |
   | Scenario summary | Project lead, plus program manager |
   | Working material (calibration site, run records) | Project lead; carries the working-material disclaimer |
@@ -162,7 +162,7 @@ A sequence that fits current staffing:
 6. **Parameter register** for the current version.
 7. **Calibration plan and single calibration log** for the current calibration.
 8. **Run records** for official runs through the run-management framework.
-9. **Validation Report** built to [part 3](validation.md), with the sensitivity test set, Process Report (including coefficient tables), and errata page.
+9. **Release calibration page and Validation Report** built to [part 3](validation.md), with the sensitivity test set, Process Report (including coefficient tables), and errata page.
 10. **Change-impact report** for the next release.
 11. **Count-station package.**
 12. **Forecast archive** started with the current plan scenarios.

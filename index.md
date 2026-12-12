@@ -59,7 +59,7 @@ The parts follow the model from input data to use. Each stage produces material 
 |---|---|---|
 | Input data | Socioeconomic (SE) forecasts, networks, zone system, external trips, observed data | [2.1](development.md#s2-1) |
 | Estimation | Model specifications, coefficients, rates, lookup tables | [2.2](development.md#s2-2) |
-| Calibration | Adjusted constants and factors, calibration log | [2.3](development.md#s2-3) |
+| Calibration | Adjusted constants and factors, calibration log, release calibration page | [2.3](development.md#s2-3), [3.4](validation.md#s3-4) |
 | Quality assurance | Checks, tests, run records | [2.4](development.md#s2-4), [2.5](development.md#s2-5) |
 | Validation | Validation Report, sensitivity tests, review findings | [3](validation.md) |
 | Release | Release package, documentation set, change-impact report | [4](release.md) |
@@ -71,7 +71,7 @@ The parts follow the model from input data to use. Each stage produces material 
 
 1. **[Sharing](sharing.md):** which document holds which level of detail, how to describe the model, the labels every output carries, and disclaimer text.
 2. **[Development](development.md):** input data, estimation, calibration, quality assurance, and run records.
-3. **[Validation](validation.md):** how to label and group comparisons with observed data, count stations, the Validation Report, and sensitivity tests.
+3. **[Validation](validation.md):** how to label and group comparisons with observed data, count stations, the release calibration page, the Validation Report, and sensitivity tests.
 4. **[Release](release.md):** release contents, documentation, change-impact report, and versions.
 5. **[Application](application.md):** using the model for plans and projects, forecast memos, third-party runs, and checking past forecasts.
 6. **[Governance](governance.md):** roles, approvals, data rights, privacy, support, and a rollout sequence.

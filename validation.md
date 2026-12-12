@@ -4,7 +4,7 @@ title: "3. Validation"
 
 {{< include _banner.md >}}
 
-How to label calibration and validation results, how much detail to publish, how to group it, and how the model's response to change is tested. This is the spec for both the official Validation Report and the public calibration site.
+How to label calibration and validation results, how much detail to publish, how to group it, and how the model's response to change is tested. This is the spec for the public calibration site, the calibration page frozen for each release, and the official Validation Report.
 
 More detail always shows more misfit: any model looks good in aggregate and poor on single links. The goal is not less detail but **detail people read correctly**. Readers lose trust when:
 
@@ -32,8 +32,9 @@ Rules:
 1. Record which stations, screenlines, and survey targets entered each calibration round ([2.3](development.md#s2-3), rule 5).
 2. If no independent data exists, say so. Possible sources: a different count year (e.g. 2022 or 2024 counts against the 2023 model), a held-out set of stations, UDOT speed or probe data, UTA ridership by route, or a backcast (running the model for an earlier year with that year's inputs).
 3. Show calibration and validation results side by side, even if the validation group is small.
-4. Never describe calibration fit as "validation."
+4. Never describe calibration fit as *independent* validation. Comparisons with data used in calibration belong in the Validation Report, labeled as calibration checks: FHWA (2010, 1.4) accepts them where no other data exist, but calls them less sound than a comparison with independent data.
 5. **Say whether the observed data were counted or estimated.** Counts from permanent recorders (CCS) are measured; many HPMS segment volumes, and most HPMS truck volumes, are estimated or factored from short counts. Where the two disagree, give more weight to the counts, and say which a target rests on. Note what a source does not cover: HPMS truck volumes cover state roads only, so truck comparisons leave local-agency roads out on the model side too.
+6. **Check the model against at least one year other than the base year,** with that year's inputs and counts or boardings (a backcast, or a more recent year). FHWA (2010, 1.5.1) calls this good validation practice, because matching one year does not show that the model holds over time. It is expected for each major release; if it is not done, the Validation Report says why.
 
 ## 3.2 How much detail, and how to group it {#s3-2}
 
@@ -63,7 +64,7 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
 | Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips | Access mode shares; boardings by route group and period; commuter-rail and light-rail station boardings; park-and-ride lot use | Route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
-| Calibration history | Final run, plus summary of rounds (target, change, result) | Calibration site as a labeled archive | Abandoned or hidden runs, run configs |
+| Calibration history | One-paragraph summary, linked to the release calibration page | Release calibration page ([3.4](#s3-4)): summary of rounds, final constants, adjustment factors | All other runs on the calibration site, abandoned or hidden runs, run configs |
 | Observed data | Aggregates only | Aggregated survey tables meeting [3.2](#s3-2) rule 3 | Aggregates below the minimum group size; record-level data is Level 4 and stays in the restricted package |
 
 A Level 1 topic with no observed data yet stays Level 1 and is reported as not available, with what it would take to fill, rather than moved down.
@@ -97,17 +98,55 @@ Continuous count stations (CCS) are UDOT's permanent recorders of volume, classi
 
 ## 3.4 The calibration site {#s3-4}
 
-A public calibration site, with its per-run reports, shows the process, and that openness supports trust. It holds Level 2 and Level 3 detail and meets these conditions:
+A public calibration site, with its run pages, shows the process, and that openness supports trust. It holds Level 2 and Level 3 detail and meets these conditions:
 
 1. **No record-level or licensed data.** Load survey records and licensed data from a secure share; commit only aggregates that meet the minimum group sizes, or extracts stripped to the fields the reports use (zone, district, county; never coordinates or addresses).
 2. **No record-level views.** Anything sent to the browser is aggregated first (e.g. access distance in bins, not one row per respondent).
-3. **Working-material disclaimer on every page** ([1.5](sharing.md#s1-5)).
+3. **Working-material disclaimer on every page** ([1.5](sharing.md#s1-5)), except the pages frozen for a release, which carry their own.
 4. **Standard groupings available,** including volume bands ([3.2](#s3-2) rule 4) and a `used_in_calibration` flag on stations and screenlines.
 5. **Same groupings as the Validation Report.** The adopted run's Level 1 and Level 2 views become the Validation Report ([3.5](#s3-5)), so the working site and the official report match.
+
+### The release calibration page
+
+The site keeps changing as runs are added, so it cannot answer "what was adjusted in v10.0?" later on. Each release therefore has one calibration page on the site, frozen when the release is tagged. It is official, and it replaces a separate calibration report.
+
+| Part | Content |
+|---|---|
+| Identity | Release version, adopted run, base year, date frozen |
+| Plan and targets | The calibration plan; each target and tolerance in force at release, with its source and version ([2.3](development.md#s2-3), rules 1 and 2) |
+| Data used | Which stations, screenlines, and survey targets were used in calibration, and which were held out |
+| Rounds | Table of calibration rounds grouped by stage: target, change made, result. Not one page per run. |
+| Final values | Final constants, and every adjustment factor with its size and reason ([2.3](development.md#s2-3), rule 4); any estimated coefficient that was changed, and why |
+| Links | The Validation Report, the parameter register ([2.2](development.md#s2-2)), and the full calibration log |
+
+: {tbl-colwidths="[20,80]"}
+
+Generate the page from the calibration log, target register, and parameter register, so it cannot disagree with them.
 
 ## 3.5 What moves from calibration into the Validation Report {#s3-5}
 
 The calibration site is the lab notebook; the Validation Report is the published result. Only results that describe the **released model** move across.
+
+### How the release calibration page and the Validation Report fit together {#s3-5-fit}
+
+They describe the same model and the same run, but answer different questions.
+
+| | Release calibration page | Validation Report |
+|---|---|---|
+| **Question** | What was adjusted, and why? | How well does the released model perform, and what are its limits? |
+| **Main readers** | Modelers, reviewers, staff starting the next calibration | Anyone using or relying on the model's results |
+| **Holds** | Targets, data used, rounds, final constants, adjustment factors | Comparisons with observed data, misfits, sensitivity tests, forecast checks, review, appropriate use |
+| **Does not hold** | Fit charts, or claims about accuracy | Rounds, constants, or lists of factors |
+| **Where** | Calibration site | Documentation set ([4.2](release.md#s4-2)), rendered from the snapshot on the calibration site |
+
+: {tbl-colwidths="[16,42,42]"}
+
+1. **One snapshot, two documents.** Both come from the adopted run's frozen snapshot, with the same targets, tolerances, and versions. Freeze them together.
+2. **Each fact has one home, and the other document links to it.** Adjustments are on the calibration page; results are in the Validation Report. FHWA (2010, chapter 11) recommends a standalone validation document, with adjustments covered in calibration documentation, because copies in two places are hard to keep consistent.
+3. **The calibration page decides the labels.** Its list of data used determines which comparisons in the Validation Report are calibration checks and which are independent validation ([3.1](#s3-1)). Settle that list before the report is rendered.
+4. **The Validation Report stands on its own for a general reader.** It summarizes calibration in one paragraph, names any adjustment large enough to affect how results should be used, and links to the calibration page for the rest.
+5. **They are reviewed, approved, and published together** ([6.2](governance.md#s6-2)). A release does not go out with one and not the other.
+6. **A correction to one is checked against the other.** If a constant, factor, or target was recorded wrongly, check whether any result or label in the report changes, and list the correction in the errata ([4.5](release.md#s4-5)).
 
 ### Gate
 
@@ -133,17 +172,19 @@ A result moves into the Validation Report only when all of these hold:
 |---|---|---|
 | 1. Summary | One page: what was compared, headline fit at region and functional-class level, targets met or missed, main limitations | Level 1 |
 | 2. Data and method | Observed sources and years, day type, exclusions, matching rules, which data were used in calibration vs. held out, metrics and targets used; link to the parameter register ([2.2](development.md#s2-2)) | — |
-| 3. Calibration summary | Table of calibration rounds grouped by stage: target, change made, result. Final constants and every adjustment factor ([2.3](development.md#s2-3), rule 4). Not one page per run. | Summary of calibration log |
-| 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts in the body, Level 2 tables in an appendix or interactive view | Levels 1 and 2 |
-| 5. Independent validation | Results against data not used in calibration (other count years, held-out stations, speeds, route ridership, backcast). If none exist, say so. | Levels 1 and 2 |
+| 3. Calibration in brief | One paragraph: what was calibrated, to what data, and any adjustment large enough to affect how results should be used. Link to the release calibration page ([3.4](#s3-4)) for rounds, constants, and factors. | Level 1 |
+| 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts in the body, Level 2 tables in an appendix or interactive view. Every stage is listed; one with no comparison is reported as "not validated." | Levels 1 and 2 |
+| 5. Independent validation | Results against data not used in calibration (held-out stations, speeds, route ridership), and the check against another year ([3.1](#s3-1) rule 6). If none exist, say so. | Levels 1 and 2 |
 | 6. Known misfits | Outlier list with one-line reasons ([3.2](#s3-2) rule 6) | Level 2 |
 | 7. Sensitivity tests and forecast reasonableness | Results of the standard test set and the forecast-year checks, each against its stated range ([3.6](#s3-6)) | Level 1 |
 | 8. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
-| 9. Appropriate use | Model-use notes ([1.3](sharing.md#s1-3)) | — |
+| 9. Appropriate use and limits | Model-use notes ([1.3](sharing.md#s1-3)); the range of key input values the model was developed on (e.g. parking cost, fares, operating cost, density), so users can tell when a scenario goes beyond it | — |
+| 10. Next steps | Components to improve next, data needed, and planned work | — |
 | Appendix | Station table, screenline table, data dictionary for the tables | Level 2 |
 
 ### What stays on the calibration site only
 
+- Rounds, final constants, and adjustment factors, on the release calibration page.
 - Intermediate and abandoned runs, run-to-run comparisons, and the run selector.
 - Tuning views (parallel-corridor calibration, single-station hourly profiles, county-by-class-by-period combinations).
 - Level 3 detail generally, and anything that fails the minimum group size.
@@ -151,7 +192,7 @@ A result moves into the Validation Report only when all of these hold:
 
 ### Before release
 
-Until a release is tagged, any public validation page is a **draft**: it names the calibration run it shows and carries the draft disclaimer.
+Until a release is tagged, any public validation page or release calibration page is a **draft**: it names the calibration run it shows and carries the draft disclaimer.
 
 ## 3.6 Sensitivity and reasonableness testing {#s3-6}
 

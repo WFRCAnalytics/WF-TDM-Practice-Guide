@@ -26,13 +26,14 @@ Each release publishes, under one version table:
 | What's New | Changes since the previous version, in plain language |
 | Process Report | Model structure and each step's method; coefficient and rate tables |
 | Estimation reports | One per re-estimated component ([2.2](development.md#s2-2)) |
+| Release calibration page | Per [3.4](validation.md#s3-4): how the model was adjusted; frozen on the calibration site and linked from the version table |
 | Validation Report | Per [3.5](validation.md#s3-5): a static copy rendered from the release's validation snapshot on the calibration site |
 | Change-impact report | Per [4.3](#s4-3) |
 | Data Dictionary | Input and output fields |
 | User guide | Running the model, coding projects, reading outputs |
 | Errata | Corrections since release |
 
-A release is not "official" until the What's New, Validation Report, change-impact report, and errata page are published.
+A release is not "official" until the What's New, release calibration page, Validation Report, change-impact report, and errata page are published.
 
 ## 4.3 Change-impact report {#s4-3}
 

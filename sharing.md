@@ -39,10 +39,11 @@ Every piece of model information sits at one of four levels. Each document holds
 | What's New | Changes since the previous version | 1 | Official | Process Report and related |
 | Process Report | Model structure and methods, coefficient and rate tables | 2 | Official | Process Report and related |
 | Estimation reports and parameter register | Where each parameter came from ([2.2](development.md#s2-2)) | 2 | Official | Process Report and related |
+| Release calibration page | How the released model was adjusted: targets, data used, rounds, final constants, every factor ([3.4](validation.md#s3-4)); frozen per version on the calibration site | 2 | Official; Draft before release | Release calibration page |
 | Calibration plan and log | Targets, tolerances, changes, results ([2.3](development.md#s2-3)) | 2 | Official at release; working before | Process Report and related, or Calibration site |
 | Validation Report | Fit, independent validation, sensitivity tests, review ([3.5](validation.md#s3-5)); generated from the calibration site's data and published as a fixed snapshot per version | 1 in the body, 2 in the appendix | Official; Draft before release | Validation Report (released or before release) |
 | Change-impact report | How results moved from the previous version ([4.3](release.md#s4-3)) | 1 and 2 | Official | Process Report and related |
-| Calibration site | Per-run calibration reports and checks against targets; the source the Validation Report is generated from | 2 and 3 | Working material | Calibration site |
+| Calibration site | Run pages and checks against targets; the source of the release calibration page and the Validation Report | 2 and 3 | Working material | Calibration site |
 | Run records site | Records and outputs of model runs | 3 | Working material | Model runs site |
 | Scenario summaries and maps | Published results for official scenarios | 1 | Official | Published scenario summaries and maps |
 | Output downloads | Link-, segment-, and TAZ-level results from official runs | 3 | Official run, working detail | Downloads |
@@ -143,6 +144,7 @@ Anyone can land on any page from a search result or a forwarded link, without th
 | **Restricted data package** | Restricted | "Restricted data for use with WF-TDM v[X.Y.Z], shared under [owner]'s terms. Do not redistribute. Owner: [name and link]." |
 | **Validation Report** (released) | Official, public | "Validation of WF-TDM v[X.Y.Z], base year [2023]. Most comparisons use observed data that were also used to calibrate the model; they show fit, not independent accuracy. Sections labeled 'Independent validation' use data held out from calibration. Model results are estimates with known limits; see 'Appropriate use.'" |
 | **Validation Report** (before release) | Draft, public | "DRAFT. Preliminary results from calibration run [C##], [date]. Numbers will change before WF-TDM v[X.Y] is released. Not for citation or decision use." |
+| **Release calibration page** | Official, public | "Calibration of WF-TDM v[X.Y.Z], released [date], frozen at release. Shows how the model was adjusted to match [2023] observed data. For how well the model performs and its limits, see the Validation Report: [link]." Before release: the Validation Report's draft text. |
 | **Process Report and related** (What's New, Data Dictionary, estimation reports, parameter register, calibration log, change-impact report, look-back summaries) | Official, public | "Documents WF-TDM v[X.Y.Z], released [date]. The current version is [link]." |
 | **Any page for a superseded version** | Superseded, public | "SUPERSEDED. This page documents WF-TDM v[X.Y], replaced by v[A.B] on [date]. Kept for reference. Use [link] for current work." |
 | **Calibration site** | Working material, public | "WORKING MATERIAL. This site records the calibration of WF-TDM v[X] while it is being built. It shows intermediate model runs; results change from run to run and most runs are not adopted. Observed targets were used to adjust the model, so agreement shows fit, not independent accuracy. Not an official WFRC/MAG product and not for citation. Official results: [Validation Report link]. Questions: [address]." |
@@ -163,7 +165,7 @@ The model's own GitHub repositories are named `WF-TDM-…`. Each one is the sour
 |---|---|---|---|
 | `WF-TDM-Development` | The model: official releases as tags on `main` ([4.1](release.md#s4-1)), development on other branches, and the input provenance record | 2 and 3 | Public; model home page and release package on `main` and tags, development repository on other branches |
 | `WF-TDM-Documentation` | Sources of What's New, the inputs documentation and the Validation Report ([4.2](release.md#s4-2)) | 1 and 2 | Public; Process Report and related, or Validation Report |
-| `WF-TDM-Calibration` | The calibration site and its curated run data ([2.3](development.md#s2-3)) | 2 and 3 | Public; calibration site |
+| `WF-TDM-Calibration` | The calibration site, its curated run data ([2.3](development.md#s2-3)), and the calibration page for each release ([3.4](validation.md#s3-4)) | 2 and 3 | Public; calibration site, or release calibration page |
 | `WF-TDM-Runs` | Run records and outputs ([2.5](development.md#s2-5)) | 3 | Public; model runs site |
 | `WF-TDM-Practice-Guide` | This guide | — | Public; this guidance |
 
