@@ -6,7 +6,7 @@ date: 2026-12-02
 
 {{< include _banner.md >}}
 
-## Executive summary
+## About the Guide
 
 ### What the model is
 

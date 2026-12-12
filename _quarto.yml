@@ -34,7 +34,7 @@ website:
     logo: _extensions/WFRCAnalytics/wf-tdm-brand/assets/logo/partners/wfrc-mag-logos.png
     logo-alt: "Wasatch Front Regional Council and Mountainland Association of Governments"
     contents:
-      - text: "Executive summary"
+      - text: "About the Guide"
         href: index.md
       - sharing.md
       - development.md

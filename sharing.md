@@ -67,6 +67,8 @@ Every piece of model information sits at one of four levels. Each document holds
 
 ## 1.3 About the model (model-use notes) {#s1-3}
 
+The notes below are the standard text that goes with the model's results. Publish them once, on the model home page ([6.8](governance.md#s6-8)), and link to that page instead of retyping them: from the release notes ([4.1](release.md#s4-1)), the Validation Report's "Appropriate use" section ([3.5](validation.md#s3-5)), every disclaimer ([1.5](#s1-5)), and the "Limits" field of every label ([1.4](#s1-4)). Charts and maps with no room for the full text carry the short form below. When results go to a partner, a consultant, or the public, send the link with them. Review the text with each release, since a new base year or model change can change what the model supports.
+
 > ### About the Wasatch Front Travel Demand Model (WF-TDM)
 >
 > **What it estimates.** WF-TDM is a regional model of daily and time-of-day travel by people and commercial vehicles on the Wasatch Front. It estimates trips, mode choice, vehicle volumes, speeds, transit ridership, and related measures for a base year and for future years, given assumptions about land use, population, jobs, roads, and transit.
