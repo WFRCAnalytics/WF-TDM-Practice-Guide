@@ -175,11 +175,12 @@ A result moves into the Validation Report only when all of these hold:
 | 3. Calibration in brief | One paragraph: what was calibrated, to what data, and any adjustment large enough to affect how results should be used. Link to the release calibration page ([3.4](#s3-4)) for rounds, constants, and factors. | Level 1 |
 | 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts in the body, Level 2 tables in an appendix or interactive view. Every stage is listed; one with no comparison is reported as "not validated." | Levels 1 and 2 |
 | 5. Independent validation | Results against data not used in calibration (held-out stations, speeds, route ridership), and the check against another year ([3.1](#s3-1) rule 6). If none exist, say so. | Levels 1 and 2 |
-| 6. Known misfits | Outlier list with one-line reasons ([3.2](#s3-2) rule 6) | Level 2 |
-| 7. Sensitivity tests and forecast reasonableness | Results of the standard test set and the forecast-year checks, each against its stated range ([3.6](#s3-6)) | Level 1 |
-| 8. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
-| 9. Appropriate use and limits | Model-use notes ([1.3](sharing.md#s1-3)); the range of key input values the model was developed on (e.g. parking cost, fares, operating cost, density), so users can tell when a scenario goes beyond it | — |
-| 10. Next steps | Components to improve next, data needed, and planned work | — |
+| 6. Reviewed without scoring | What was reviewed but not scored, each with what it shows: diagnostics with no observed counterpart (convergence, toll stability), outputs with none (e.g. commercial vehicle trips, emissions model inputs), reasonableness checks ([3.1](#s3-1)), and comparisons shown against observed data without a check of their own. These show the model is consistent and behaves sensibly, not that it matches observed travel. Adjustments and tuning views stay on the calibration site (below). | — |
+| 7. Known misfits | Outlier list with one-line reasons ([3.2](#s3-2) rule 6) | Level 2 |
+| 8. Sensitivity tests and forecast reasonableness | Results of the standard test set and the forecast-year checks, each against its stated range ([3.6](#s3-6)) | Level 1 |
+| 9. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
+| 10. Appropriate use and limits | Model-use notes ([1.3](sharing.md#s1-3)); the range of key input values the model was developed on (e.g. parking cost, fares, operating cost, density), so users can tell when a scenario goes beyond it | — |
+| 11. Next steps | Components to improve next, data needed, and planned work | — |
 | Appendix | Station table, screenline table, data dictionary for the tables | Level 2 |
 
 ### What stays on the calibration site only
