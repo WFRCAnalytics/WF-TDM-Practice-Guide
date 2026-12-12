@@ -43,14 +43,14 @@ Two leads share direction. The product lead guides the model's **design** (what 
 
 | Focus area | Covers |
 |---|---|
-| **Code and repository** | Model scripts, the development repository, and branch protection ([2.4](development.md#s2-4), [6.7](#s6-7)) |
-| **Model network**\* | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
-| **Model zones**\* | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
-| **Application and scenario management**\* | Scenario definitions, official runs, and forecast support ([2.1](development.md#s2-1) rule 4, [part 5](application.md)) |
-| **Input and post-processing** | Scripts that turn source data into model-ready inputs, the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)), and output summaries |
-| **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
-| **Visualization** | Calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
 | **Data steward** | Rights inventory for model input and observed data, data handling, and privacy: confirms an owner's terms before data is used or published ([6.3](#s6-3)), keeps record-level data out of repositories ([6.4](#s6-4)), and checks a repository before it is made public ([6.5](#s6-5)) |
+| **Model zones**\* | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
+| **Model network**\* | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
+| **Input and post-processing** | Scripts that turn source data into model-ready inputs, the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)), and output summaries |
+| **Code and repository** | Model scripts, the development repository, and branch protection ([2.4](development.md#s2-4), [6.7](#s6-7)) |
+| **Application and scenario management**\* | Scenario definitions, official runs, and forecast support ([2.1](development.md#s2-1) rule 4, [part 5](application.md)) |
+| **Visualization** | Calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
+| **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 
 : {tbl-colwidths="[28,72]"}
 

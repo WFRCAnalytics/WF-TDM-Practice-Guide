@@ -73,17 +73,17 @@
     <rect x="710" y="432" width="200" height="64" rx="32"/>
   </g>
   <g font-size="14" font-weight="600" fill="#1F3A5F" text-anchor="middle">
-    <text x="150" y="391">Code and repository</text>
-    <text x="370" y="391">Model network*</text>
-    <text x="590" y="391">Model zones*</text>
-    <text x="810" y="382">Application and</text>
-    <text x="810" y="400">scenario management*</text>
-    <text x="150" y="460">Input and</text>
-    <text x="150" y="478">post-processing</text>
-    <text x="370" y="460">Standards and</text>
-    <text x="370" y="478">documentation</text>
+    <text x="150" y="391">Data steward</text>
+    <text x="370" y="391">Model zones*</text>
+    <text x="590" y="391">Model network*</text>
+    <text x="810" y="382">Input and</text>
+    <text x="810" y="400">post-processing</text>
+    <text x="150" y="469">Code and repository</text>
+    <text x="370" y="460">Application and</text>
+    <text x="370" y="478">scenario management*</text>
     <text x="590" y="469">Visualization</text>
-    <text x="810" y="469">Data steward</text>
+    <text x="810" y="460">Standards and</text>
+    <text x="810" y="478">documentation</text>
   </g>
   <text x="480" y="532" font-size="12.5" fill="#4A5A6E" text-anchor="middle">Each lead sets out the area's plan, proposes scope, leads implementation, solves issues, and tests against agreed requirements</text>
 
