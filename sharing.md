@@ -97,7 +97,11 @@ The notes below are the standard text that goes with the model's results. Publis
 
 ## 1.4 Labels every chart, map, or download carries {#s1-4}
 
-Required on each item, or in a metadata block one click away:
+Charts, maps, and tables get copied into slides, reports, and emails, away from the page that explained them. A label lets a reader who sees only that one item know what it shows, which model version and run it came from, whether it is official, and who to ask. It also lets staff trace a number back to its run later.
+
+Labels describe a single item; disclaimers ([1.5](#s1-5)) describe the whole document or site it sits in. An item needs its label even on a page that carries a disclaimer. Whoever makes the item adds the label, from the run record ([2.5](development.md#s2-5)) where possible instead of by hand.
+
+Each item carries the fields below. Where space is short, show the model version, run status, data type, and year on the item itself, and put the rest in a metadata block one click away.
 
 | Item | Content |
 |---|---|
