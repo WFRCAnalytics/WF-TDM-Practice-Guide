@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="t d" font-family="Inter, Poppins, 'Segoe UI', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" role="img" aria-labelledby="t d" font-family="Inter, Poppins, 'Segoe UI', Arial, sans-serif">
   <title id="t">WF-TDM model development team</title>
-  <desc id="d">The product lead guides the model's design and the project lead guides the team's delivery; together they agree scope and priorities. A supervisor supports the team. Seven focus-area leads work under both. Roles marked with an asterisk have one person at each agency.</desc>
+  <desc id="d">The product lead guides the model's design and the project lead guides the team's delivery; together they agree scope and priorities. A supervisor supports the team. Nine focus-area leads work under both, in three groups. Data and inputs: data steward, model zones, model network. Building the model: code and repository, estimation, calibration and validation. Use and sharing: application and scenario management, outputs and visualization, standards and documentation. Roles marked with an asterisk have one person at each agency.</desc>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#5B6B80"/>
@@ -8,7 +8,7 @@
   </defs>
 
   <!-- panel: self-contained light background so the chart reads the same in light and dark mode -->
-  <rect x="1" y="1" width="958" height="598" rx="14" fill="#F5F8FB" stroke="#D5DEE8"/>
+  <rect x="1" y="1" width="958" height="678" rx="14" fill="#F5F8FB" stroke="#D5DEE8"/>
 
   <!-- header -->
   <text x="32" y="44" font-size="21" font-weight="700" fill="#385D90">Model development team</text>
@@ -42,52 +42,54 @@
   <!-- arrows to focus areas -->
   <line x1="205" y1="196" x2="205" y2="328" stroke="#5B6B80" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
   <line x1="655" y1="196" x2="655" y2="328" stroke="#5B6B80" stroke-width="2" marker-start="url(#ah)" marker-end="url(#ah)"/>
-
   <g font-size="12.5" fill="#4A5A6E" text-anchor="end">
-    <text x="192" y="214">Model specification</text>
-    <text x="192" y="230">High-level architecture</text>
-    <text x="192" y="246">Acceptance requirements</text>
-    <text x="192" y="262">Estimation and parameters</text>
-    <text x="192" y="278">Problem solving</text>
-    <text x="192" y="294">Technical guidance</text>
-    <text x="192" y="310">Research and peer exchange</text>
+    <text x="192" y="218">Model specification</text>
+    <text x="192" y="236">High-level architecture</text>
+    <text x="192" y="254">Acceptance requirements</text>
+    <text x="192" y="272">Problem solving</text>
+    <text x="192" y="290">Technical guidance</text>
+    <text x="192" y="308">Research and peer exchange</text>
   </g>
   <g font-size="12.5" fill="#4A5A6E">
-    <text x="668" y="214">Team meetings</text>
-    <text x="668" y="230">Lead assignment, scope</text>
-    <text x="668" y="246">Task and resource tracking</text>
-    <text x="668" y="262">Calibration and validation</text>
-    <text x="668" y="278">User needs</text>
-    <text x="668" y="294">Releases</text>
-    <text x="668" y="310">Training</text>
+    <text x="668" y="218">Team meetings</text>
+    <text x="668" y="236">Lead assignment, scope</text>
+    <text x="668" y="254">Task and resource tracking</text>
+    <text x="668" y="272">User needs and support</text>
+    <text x="668" y="290">Releases</text>
+    <text x="668" y="308">Training</text>
   </g>
 
-  <!-- focus areas -->
+  <!-- focus areas: three rows of three -->
   <text x="480" y="324" font-size="18" fill="#385D90" font-weight="600" text-anchor="middle">Focus-area leads</text>
-  <rect x="30" y="336" width="900" height="218" rx="12" fill="#FFFFFF" stroke="#B8C6D6"/>
-
+  <rect x="30" y="336" width="900" height="296" rx="12" fill="#FFFFFF" stroke="#B8C6D6"/>
+  <g font-size="11.5" font-style="italic" fill="#0093C5">
+    <text x="50" y="356">Data and inputs</text>
+    <text x="50" y="440">Building the model</text>
+    <text x="50" y="524">Use and sharing</text>
+  </g>
   <g fill="#E8F5FA" stroke="#0093C5" stroke-width="1.3">
-    <rect x="50"  y="354" width="200" height="64" rx="32"/>
-    <rect x="270" y="354" width="200" height="64" rx="32"/>
-    <rect x="490" y="354" width="200" height="64" rx="32"/>
-    <rect x="710" y="354" width="200" height="64" rx="32"/>
-    <rect x="160" y="432" width="200" height="64" rx="32"/>
-    <rect x="380" y="432" width="200" height="64" rx="32"/>
-    <rect x="600" y="432" width="200" height="64" rx="32"/>
+    <rect x="50"  y="363" width="270" height="56" rx="28"/>
+    <rect x="345" y="363" width="270" height="56" rx="28"/>
+    <rect x="640" y="363" width="270" height="56" rx="28"/>
+    <rect x="50"  y="447" width="270" height="56" rx="28"/>
+    <rect x="345" y="447" width="270" height="56" rx="28"/>
+    <rect x="640" y="447" width="270" height="56" rx="28"/>
+    <rect x="50"  y="531" width="270" height="56" rx="28"/>
+    <rect x="345" y="531" width="270" height="56" rx="28"/>
+    <rect x="640" y="531" width="270" height="56" rx="28"/>
   </g>
   <g font-size="14" font-weight="600" fill="#1F3A5F" text-anchor="middle">
-    <text x="150" y="391">Data steward</text>
-    <text x="370" y="391">Model zones*</text>
-    <text x="590" y="391">Model network*</text>
-    <text x="810" y="391">Code and repository</text>
-    <text x="260" y="460">Application and</text>
-    <text x="260" y="478">scenario management*</text>
-    <text x="480" y="460">Outputs and</text>
-    <text x="480" y="478">visualization</text>
-    <text x="700" y="460">Standards and</text>
-    <text x="700" y="478">documentation</text>
+    <text x="185" y="396">Data steward</text>
+    <text x="480" y="396">Model zones*</text>
+    <text x="775" y="396">Model network*</text>
+    <text x="185" y="480">Code and repository</text>
+    <text x="480" y="480">Estimation</text>
+    <text x="775" y="480">Calibration and validation</text>
+    <text x="185" y="564">Application and scenario management*</text>
+    <text x="480" y="564">Outputs and visualization</text>
+    <text x="775" y="564">Standards and documentation</text>
   </g>
-  <text x="480" y="532" font-size="12.5" fill="#4A5A6E" text-anchor="middle">Each lead sets out the area's plan, proposes scope, leads implementation, solves issues, and tests against agreed requirements</text>
+  <text x="480" y="612" font-size="12.5" fill="#4A5A6E" text-anchor="middle">Each lead sets out the area's plan, proposes scope, leads implementation, solves issues, and tests against agreed requirements</text>
 
-  <text x="928" y="582" font-size="12.5" fill="#4A5A6E" text-anchor="end">* One person at each agency, WFRC and MAG</text>
+  <text x="928" y="660" font-size="12.5" fill="#4A5A6E" text-anchor="end">* One person at each agency, WFRC and MAG</text>
 </svg>

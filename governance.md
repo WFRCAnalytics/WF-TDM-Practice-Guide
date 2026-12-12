@@ -28,14 +28,14 @@ The road map sets what each version is for. The model development team below tur
 
 Two leads share direction. The product lead guides the model's **design** (what the model should be and do, and how it works): the team develops it together, each focus-area lead states it for their own area, and the product lead keeps the pieces consistent. The project lead guides the team's **delivery** (how and when the work gets done). Together they agree each version's scope and priorities. The team meets at least every two weeks; the project lead runs the meetings.
 
-![Model development team](images/org-chart.svg){fig-alt="The model development team. The product lead guides the model's design and the project lead guides the team's delivery; they agree scope and priorities together, and a supervisor supports the team. Seven focus-area leads work under both. Roles marked with an asterisk have one person at each agency." width=100%}
+![Model development team](images/org-chart.svg){fig-alt="The model development team. The product lead guides the model's design and the project lead guides the team's delivery; they agree scope and priorities together, and a supervisor supports the team. Nine focus-area leads work under both, in three groups: data and inputs; building the model; use and sharing. Roles marked with an asterisk have one person at each agency." width=100%}
 
 | Role | Responsible for |
 |---|---|
-| **Product lead** | Guiding the model's design and high-level architecture across versions, including the activity-based model (v11); proposing the acceptance requirements each version must meet, agreed with the project lead; estimation and the parameter register ([2.2](development.md#s2-2)); review of estimation reports, reasonableness rules, and sensitivity tests ([3.6](validation.md#s3-6)); solving problems with the model's methods; technical guidance to staff and users on methods and appropriate use; research and peer exchange with other agencies and the research community, bringing proven methods into the model |
-| **Project lead** | Planning and tracking tasks and resources across WFRC and MAG; assigning focus-area leads; running the team's meetings; calibration and validation: the calibration plan and log, the target register, adoption of the calibration run, and the Validation Report ([2.3](development.md#s2-3), [part 3](validation.md)); carrying each release through sign-off ([6.2](#s6-2)) to its tag, with the model home page, terms of use, and version table; gathering user needs from planners, partners, and the Model Users Group, so each version delivers what users need; training for staff and model users with each major release ([6.6](#s6-6)) |
-| **Supervisor**\* | Supervises and supports the team: staff time, priorities set with management, and decisions the leads escalate |
-| **Focus-area leads** | One per area below, ongoing. Each sets out the plan for the area, proposes scope, leads implementation, finds and solves issues, and performs acceptance testing against the agreed requirements |
+| **Product lead** | Guiding the model's design and high-level architecture across versions, including the activity-based model (v11); proposing the acceptance requirements each version must meet, agreed with the project lead; review of estimation reports, reasonableness rules, and sensitivity tests ([2.2](development.md#s2-2), [3.6](validation.md#s3-6)); solving problems with the model's methods; technical guidance to staff and users on methods and appropriate use; research and peer exchange with other agencies and the research community, bringing proven methods into the model; model components with no focus area of their own (e.g. externals, commercial vehicles, transit ridership, technology and policy assumptions) until a lead is named |
+| **Project lead** | Planning and tracking tasks and resources across WFRC and MAG; assigning focus-area leads; running the team's meetings; checking each focus area's work against the acceptance requirements; carrying each release through sign-off ([6.2](#s6-2)) to its tag, with the model home page, terms of use, and version table; gathering user needs from planners, partners, and the Model Users Group, so each version delivers what users need; user support and the Model Users Group ([6.6](#s6-6)); training for staff and model users with each major release; staffing the Interagency Modeling Policy Committee: the road map, progress, and risks |
+| **Supervisor**\* | Supervises and supports the team: staff time, priorities set with management, and decisions the leads escalate; the contact with counsel on licensing, terms of use, and public records requests ([6.3](#s6-3), [6.4](#s6-4)) |
+| **Focus-area leads** | One per area below, ongoing. A lead may also hold a focus area. Each sets out the plan for the area, proposes scope, leads implementation, finds and solves issues, and performs acceptance testing against the agreed requirements |
 
 : {tbl-colwidths="[28,72]"}
 
@@ -43,11 +43,16 @@ Two leads share direction. The product lead guides the model's **design** (what 
 
 | Focus area | Covers |
 |---|---|
-| **Data steward** | Model input and observed data from source to model: the rights inventory and privacy rules, confirming an owner's terms before data is used or published ([6.3](#s6-3), [6.4](#s6-4)); the scripts that turn source data into model-ready inputs and the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)); and the check before a repository is made public ([6.5](#s6-5)) |
+| ***Data and inputs*** | |
+| **Data steward** | Model input and observed data from source to model: the rights inventory and privacy rules, confirming an owner's terms before data is used or published ([6.3](#s6-3), [6.4](#s6-4)); receiving each SE data version from the land-use program and checking it before use; the scripts that turn source data into model-ready inputs and the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)); and the check before a repository is made public ([6.5](#s6-5)) |
 | **Model zones**\* | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
 | **Model network**\* | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
-| **Code and repository** | Model scripts, the development repository, and branch protection ([2.4](development.md#s2-4), [6.7](#s6-7)) |
-| **Application and scenario management**\* | Scenario definitions, official runs, and forecast support ([2.1](development.md#s2-1) rule 4, [part 5](application.md)) |
+| ***Building the model*** | |
+| **Code and repository** | Model scripts, the development repository, and branch protection ([6.7](#s6-7)); the computing environment (Cube, the Python environment, run machines) ([4.1](release.md#s4-1)); regression testing of changes ([2.4](development.md#s2-4)) |
+| **Estimation** | Estimation of model parameters, the estimation reports, and the parameter register ([2.2](development.md#s2-2)) |
+| **Calibration and validation** | Calibration plan and log, the target register, adoption of the calibration run ([2.3](development.md#s2-3)); the Validation Report ([part 3](validation.md)); the change-impact report ([4.3](release.md#s4-3)) |
+| ***Use and sharing*** | |
+| **Application and scenario management**\* | Scenario definitions and official runs ([2.1](development.md#s2-1) rule 4); run records and the release archive ([2.5](development.md#s2-5)); the hand-off of plan and program runs for air-quality conformity; forecast support, review of third-party runs, and forecast look-backs ([part 5](application.md)) |
 | **Outputs and visualization** | Output summaries, the calibration site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
 | **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 
@@ -59,7 +64,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
 
 | Role | Responsible for |
 |---|---|
-| **Land-use lead**\* | SE data versions: approves the version each official scenario uses and explains changes between versions by county and city ([2.1](development.md#s2-1)) |
+| **Land-use lead**\* | SE data versions: approves the version each official scenario uses, hands it to the data steward, and explains changes between versions by county and city ([2.1](development.md#s2-1)) |
 
 : {tbl-colwidths="[28,72]"}
 
