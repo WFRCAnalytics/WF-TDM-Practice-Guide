@@ -137,7 +137,7 @@ A public repository can be copied and cached within minutes, and the switch cann
 - **No obligation beyond the tiers.** Public access does not create a duty to support every user.
 - **Published response time** for restricted-data requests and support questions (e.g. 10 business days).
 - **Annual Model Users Group meeting** to review releases, errata, look-back results, and requests.
-- **Training** for new users with each major release.
+- **Training** for model users with each major release, planned from a training needs survey ([4.6](release.md#s4-6)).
 
 ## 6.7 Use, branding, and repository controls {#s6-7}
 

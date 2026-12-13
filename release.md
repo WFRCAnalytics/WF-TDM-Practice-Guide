@@ -4,7 +4,7 @@ title: "4. Release"
 
 {{< include _banner.md >}}
 
-What a release contains, how changes are explained, and how versions coexist and retire.
+What a release contains, how changes are explained, how versions coexist and retire, and how users are trained.
 
 ## 4.1 Release package {#s4-1}
 
@@ -60,3 +60,52 @@ Several model generations can be active at once (e.g. v9 trip-based, v10 trip-ba
 - **Errata page** for each version.
 - **Material errors** get a patch release or correction notice within a stated time, and known users are told.
 - **Retire old versions** on a stated schedule; their pages carry the superseded disclaimer.
+
+## 4.6 Training {#s4-6}
+
+A major release (about every four years, with the regional transportation plans) changes enough that users need training, not just release notes. Minor and patch releases are covered by the What's New and errata pages ([4.2](#s4-2)), and by a short update at the Model Users Group ([6.6](governance.md#s6-6)) when needed.
+
+### Training needs survey
+
+About a year before the release, survey model users and partners to plan the training. The survey describes what is changing (base year, new data, model components, software, run process) and asks:
+
+1. **Who they are:** type of organization (city or county, MPO or transit agency, state agency, consultant, university).
+2. **How they work with the model:** develop or maintain it, run it, use its results without running it, review or manage model work, or not using it now; and how often.
+3. **Which versions they use now,** including any beta of the new version.
+4. **When they expect to start using the new version:** already on the beta, before release, 1 to 3 months after, 3 to 12 months after, or not within a year.
+5. **How comfortable they are** with the skills the new version needs: the modeling software, GitHub, network editing, running scenarios, Python and scripting, visualizing outputs, interpreting results, and socioeconomic and land use inputs.
+6. **How interested they are in each proposed session** (see the curriculum below).
+7. **What concerns them about switching:** forecasts changing, time to migrate projects and scenarios, new software and setup, and explaining the differences.
+8. **One task or question they need help with now,** and any other suggestions.
+9. **Optional name and email** for follow-up. Contact details are kept with the survey responses and not published ([6.4](governance.md#s6-4)).
+
+Publish a summary of the results (counts by question, not individual responses) with the training plan, and use it to choose which sessions to offer, how often, and when.
+
+### Curriculum
+
+Sessions are built around what each audience does with the model. A typical set, adjusted to the survey results:
+
+| Session | Length | Audience | Content |
+|---|---|---|---|
+| Kickoff | 1.5 hours | Everyone | What's new in the model, data, and run process; how results will change ([4.3](#s4-3)) |
+| Model user basics | 4 × 45 minutes | New users, results users | How the model works, key inputs and outputs, reading results |
+| Land use inputs | 1.5 hours | Modelers, land use planners | Socioeconomic forecasts and control totals, zone data and zone splits, editing land use for developments and scenarios ([2.1](development.md#s2-1)) |
+| Network inputs | 1.5 hours | Modelers | Master network, coding highway and transit projects, centroid connectors, checking edits ([2.1](development.md#s2-1)) |
+| Hands-on model runner | Half day | Model runners | Setting up the new version, running scenarios, troubleshooting runs |
+| Advanced model runner | Half day | Experienced runners | Managing scenarios and runs with GitHub and the command line ([1.6](sharing.md#s1-6), [2.5](development.md#s2-5)) |
+| Project forecasting | Half day | Forecasters, consultants | Subarea and corridor calibration, subarea extraction, adjusting volumes, forecast memos ([5.1](application.md#s5-1), [5.2](application.md#s5-2)) |
+| Results for planners and managers | 1.5 hours | Planners, managers | Visualizing and interpreting outputs, explaining uncertainty ([5.4](application.md#s5-4)) |
+| Advanced and developer | As needed | Model developers | Model scripts, Python, calibration, the move to the next model generation |
+
+### Timing
+
+- **Before release:** kickoff and runner sessions on the beta for early users, so their questions shape the final user guide.
+- **At release:** kickoff, then the basics, inputs, and runner sessions within the first three months, when most users switch.
+- **During the overlap period** ([4.4](#s4-4)): project forecasting and results sessions, and repeats of sessions with high demand, before the older version is retired.
+
+### Materials
+
+- **Recorded and published** with the release's documentation set ([4.2](#s4-2)), labeled with the model version they cover, so later users can train themselves.
+- **Hands-on sessions use a training scenario** packaged with the release, so attendees practice on the same inputs.
+- **Questions from sessions** feed the user guide, the errata page, and GitHub Discussions.
+- **After the series,** a short evaluation of what worked, reported at the next Model Users Group meeting and used to plan training for the next major release.
