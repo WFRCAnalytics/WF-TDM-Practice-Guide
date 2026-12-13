@@ -91,14 +91,15 @@ Sessions are built around what each audience does with the model. A typical set,
 | Model user basics | 4 × 45 minutes | New users, results users | How the model works, key inputs and outputs, reading results |
 | Land use inputs | 1.5 hours | Modelers, land use planners | Socioeconomic forecasts and control totals, zone data and zone splits, editing land use for developments and scenarios ([2.1](development.md#s2-1)) |
 | Network inputs | 1.5 hours | Modelers | Master network, coding highway and transit projects, centroid connectors, checking edits ([2.1](development.md#s2-1)) |
-| Hands-on model runner | Half day | Model runners | Setting up the new version, running scenarios, troubleshooting runs |
-| Advanced model runner | Half day | Experienced runners | Managing scenarios and runs with GitHub and the command line ([1.6](sharing.md#s1-6), [2.5](development.md#s2-5)) |
-| Project forecasting | Half day | Forecasters, consultants | Subarea and corridor calibration, subarea extraction, adjusting volumes, forecast memos ([5.1](application.md#s5-1), [5.2](application.md#s5-2)) |
+| Hands-on model runner | 2 × 2 hours | Model runners | Setting up the new version and running a small scenario; between sessions, running one of their own; then troubleshooting the problems they hit |
+| Advanced model runner | 2 × 2 hours | Experienced runners | Managing scenarios and runs with GitHub and the command line; between sessions, cloning a scenario and committing a change ([1.6](sharing.md#s1-6), [2.5](development.md#s2-5)) |
+| Project forecasting | 2 × 2 hours | Forecasters, consultants | Subarea and corridor calibration, subarea extraction, adjusting volumes, forecast memos; between sessions, applying them to a project of their own and drafting a memo ([5.1](application.md#s5-1), [5.2](application.md#s5-2)) |
 | Results for planners and managers | 1.5 hours | Planners, managers | Visualizing and interpreting outputs, explaining uncertainty ([5.4](application.md#s5-4)) |
 | Advanced and developer | As needed | Model developers | Model scripts, Python, calibration, the move to the next model generation |
 
 ### Timing
 
+- **Two-part sessions:** the hands-on sessions meet twice, 1 to 2 weeks apart, so attendees try the work on their own between sessions and bring back what went wrong. Both parts are recorded, and an office hour or GitHub Discussions thread stays open between them.
 - **Before release:** kickoff and runner sessions on the beta for early users, so their questions shape the final user guide.
 - **At release:** kickoff, then the basics, inputs, and runner sessions within the first three months, when most users switch.
 - **During the overlap period** ([4.4](#s4-4)): project forecasting and results sessions, and repeats of sessions with high demand, before the older version is retired.
