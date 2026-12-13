@@ -88,21 +88,26 @@ Sessions are built around what each audience does with the model. A typical set,
 | Session | Length | Audience | Content |
 |---|---|---|---|
 | Kickoff | 1.5 hours | Everyone | What's new in the model, data, and run process; how results will change ([4.3](#s4-3)) |
-| Model user basics | 4 × 45 minutes | New users, results users | How the model works, key inputs and outputs, reading results |
+| Model user basics | 2 × 45 minutes | New users, results users | How the model works, key inputs and outputs, reading results |
 | Land use inputs | 1.5 hours | Modelers, land use planners | Socioeconomic forecasts and control totals, zone data and zone splits, editing land use for developments and scenarios ([2.1](development.md#s2-1)) |
-| Network inputs | 1.5 hours | Modelers | Master network, coding highway and transit projects, centroid connectors, checking edits ([2.1](development.md#s2-1)) |
+| Network inputs | 2 × 1.5 hours | Modelers | Master network, coding highway and transit projects, centroid connectors, checking edits; between sessions, coding a project of their own in the new network software ([2.1](development.md#s2-1)) |
+| Migrating to the new version | 2 hours | Model runners, forecasters | Carrying projects, networks, and land use edits from the previous version into the new one; checking that they came across correctly |
 | Hands-on model runner | 2 × 2 hours | Model runners | Setting up the new version and running a small scenario; between sessions, running one of their own; then troubleshooting the problems they hit |
-| Advanced model runner | 2 × 2 hours | Experienced runners | Managing scenarios and runs with GitHub and the command line; between sessions, cloning a scenario and committing a change ([1.6](sharing.md#s1-6), [2.5](development.md#s2-5)) |
-| Project forecasting | 2 × 2 hours | Forecasters, consultants | Subarea and corridor calibration, subarea extraction, adjusting volumes, forecast memos; between sessions, applying them to a project of their own and drafting a memo ([5.1](application.md#s5-1), [5.2](application.md#s5-2)) |
+| Advanced model runner | 2 hours | Experienced runners | Managing scenarios and runs with GitHub and the command line ([1.6](sharing.md#s1-6), [2.5](development.md#s2-5)) |
+| Project forecasting | 2 × 2 hours | Forecasters, consultants | Subarea and corridor calibration, subarea extraction, adjusting volumes, forecast memos; between sessions, applying them to a project of their own and comparing its results in the previous and new versions; then explaining the differences ([4.3](#s4-3), [5.1](application.md#s5-1), [5.2](application.md#s5-2)) |
 | Results for planners and managers | 1.5 hours | Planners, managers | Visualizing and interpreting outputs, explaining uncertainty ([5.4](application.md#s5-4)) |
 | Advanced and developer | As needed | Model developers | Model scripts, Python, calibration, the move to the next model generation |
+
+The kickoff, network inputs, migration, hands-on runner, and project forecasting sessions always run live, since they cover what changes most between versions. The others run live when the survey shows enough interest, and otherwise on request or as office hours.
 
 ### Timing
 
 - **Two-part sessions:** the hands-on sessions meet twice, 1 to 2 weeks apart, so attendees try the work on their own between sessions and bring back what went wrong. Both parts are recorded, and an office hour or GitHub Discussions thread stays open between them.
 - **Before release:** kickoff and runner sessions on the beta for early users, so their questions shape the final user guide.
-- **At release:** kickoff, then the basics, inputs, and runner sessions within the first three months, when most users switch.
+- **Setup before class:** a written setup guide (software, licenses, Python environment) and a drop-in setup clinic about a week before the runner sessions, so class time is not spent installing software.
+- **At release:** kickoff, then the basics, inputs, migration, and runner sessions within the first three months, when most users switch.
 - **During the overlap period** ([4.4](#s4-4)): project forecasting and results sessions, and repeats of sessions with high demand, before the older version is retired.
+- **Between major releases:** a yearly refresher for new users, held with the annual Model Users Group meeting ([6.6](governance.md#s6-6)), since staff change over four years.
 
 ### Materials
 
