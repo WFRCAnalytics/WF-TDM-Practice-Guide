@@ -113,5 +113,6 @@ The kickoff, network inputs, migration, hands-on runner, and project forecasting
 
 - **Recorded and published** with the release's documentation set ([4.2](#s4-2)), labeled with the model version they cover, so later users can train themselves.
 - **Hands-on sessions use a training scenario** packaged with the release, so attendees practice on the same inputs.
+- **Professional development hours (PDHs) for engineers:** each live session has 2 or 3 written learning objectives and an attendance record, and attendees receive a certificate of attendance (course title, date, hours, instructor), at one PDH per hour of class. Recordings do not earn PDHs. The hours are not pre-approved by any state licensing board, so engineers licensed in states that require approved providers check their own state's rules. Attendance records are kept for five years in case of a licensing audit.
 - **Questions from sessions** feed the user guide, the errata page, and GitHub Discussions.
 - **After the series,** a short evaluation of what worked, reported at the next Model Users Group meeting and used to plan training for the next major release.
