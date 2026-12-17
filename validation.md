@@ -49,6 +49,7 @@ Rules:
 5. **Single breakdowns are Level 2; combined breakdowns are Level 3.** County alone or functional class alone: Level 2. County × class × period × vehicle class: Level 3 working material, unless every cell meets rule 3.
 6. **Explain outliers; don't hide them.** List any station, screenline, or route that misses widely, with a one-line reason: count problem, network coding, known model limit, or unexplained. "Unexplained" is acceptable.
 7. **State a target for each Level 1 metric** before results are known (e.g. %RMSE by volume band, regional VMT within a stated percent), and report whether it was met.
+8. **Allow for the observed data's sampling error.** A model value can't be judged more finely than the survey value it's compared with. Where a target comes from a sample survey, add the survey's 90% sampling interval (1.645 standard errors) for that group to the tolerance, rounded up to 5 points, and set Watch a fixed step past it. Small groups then get wider limits by rule rather than by exception: in the 2024 on-board survey, express bus has 114 weekday records and a ±19% interval, against ±3% for local bus and light rail. Publish each group's standard error and how it was estimated with the tolerances.
 
 ### Levels by topic
 
