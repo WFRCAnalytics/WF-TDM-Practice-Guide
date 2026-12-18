@@ -52,7 +52,7 @@ Two leads share direction. The product lead guides the model's **design** (what 
 | **Estimation** | Estimation of model parameters, the estimation reports, and the parameter register ([2.2](development.md#s2-2)) |
 | **Calibration and validation** | Calibration plan and log, the target register, adoption of the calibration run ([2.3](development.md#s2-3)); the release calibration page and the Validation Report ([part 3](validation.md)); the change-impact report ([4.3](release.md#s4-3)) |
 | ***Use and sharing*** | |
-| **Application and scenario management**\* | Scenario definitions and official runs ([2.1](development.md#s2-1) rule 4); run records and the release archive ([2.5](development.md#s2-5)); the hand-off of plan and program runs for air-quality conformity; forecast support, review of third-party runs, and forecast look-backs ([part 5](application.md)) |
+| **Model application**\* | Scenario definitions and official runs ([2.1](development.md#s2-1) rule 4); run records and the release archive ([2.5](development.md#s2-5)); the hand-off of plan and program runs for air-quality conformity; forecast support, review of third-party runs, and forecast look-backs ([part 5](application.md)) |
 | **Outputs and visualization** | Output summaries, the calibration and validation site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
 | **Standards and documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 
