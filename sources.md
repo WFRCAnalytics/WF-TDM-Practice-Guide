@@ -19,7 +19,7 @@ title: "Sources"
 - NCHRP Report 765, *Analytical Travel Forecasting Approaches for Project-Level Planning and Design* (2014): post-processing methods for project forecasts. *Cited from general knowledge; confirm before quoting specific methods.*
 - NCHRP Report 934, *Traffic Forecasting Accuracy Assessment Research* (2020): forecast archiving and look-back methods. *Cited from general knowledge; confirm before quoting.*
 - RSG, *Model Sensitivity Testing,* memorandum to the WFRC modeling team (March 20, 2026, unpublished): basis for several sensitivity tests and rules in [3.6](validation.md#s3-6). RSG presents the elasticity ranges it cites as general guidance only.
-- ActivitySim estimation mode documentation (activitysim.github.io), for v11 estimation.
+- ActivitySim estimation mode documentation (activitysim.github.io), for estimating activity-based model components.
 - Utah Code Title 63G, Chapter 2 (GRAMA): [le.utah.gov](https://le.utah.gov/xcode/title63g/chapter2/C63G-2_1800010118000101.pdf). A 2024 bill amended sections; confirm current text.
 
 ## Agency examples (as read, not as endorsements)

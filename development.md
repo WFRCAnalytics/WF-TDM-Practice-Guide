@@ -91,7 +91,7 @@ An estimated coefficient that is changed during calibration becomes **asserted**
 - Scripts write the parameter files the model reads, with no hand copying between estimation output and model input.
 - Parameters set inside model scripts carry a register entry, not only a code comment.
 
-### Activity-based model (v11)
+### Activity-based models
 
 The same register and report standard apply when estimating ActivitySim components, including its estimation mode.
 

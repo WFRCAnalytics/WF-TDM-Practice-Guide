@@ -47,7 +47,7 @@ Users mainly need to know how a new version changes their numbers. Each release 
 
 ## 4.4 Version transitions {#s4-4}
 
-Several model generations can be active at once (e.g. v9 trip-based, v10 trip-based, v11 activity-based).
+Several model generations can be active at once (e.g. a trip-based and an activity-based generation).
 
 - **Current version for new work:** the version table names the version to use for new projects, by date.
 - **Work in progress:** a project that started on a previous version may finish on it, if the change-impact report shows no material difference for that project, or if the forecast memo ([5.2](application.md#s5-2)) states the version and reason.
