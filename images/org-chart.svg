@@ -60,7 +60,7 @@
   </g>
 
   <!-- focus areas: two rows of three, one of four -->
-  <text x="480" y="324" font-size="18" fill="#385D90" font-weight="600" text-anchor="middle">Focus-area leads</text>
+  <text x="480" y="324" font-size="18" fill="#385D90" font-weight="600" text-anchor="middle">Focus-Area Leads</text>
   <rect x="30" y="336" width="900" height="296" rx="12" fill="#FFFFFF" stroke="#B8C6D6"/>
   <g font-size="11.5" font-style="italic" fill="#0093C5">
     <text x="50" y="356">Data/Inputs</text>
