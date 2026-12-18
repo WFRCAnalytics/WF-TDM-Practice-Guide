@@ -21,11 +21,11 @@
 
   <!-- leads -->
   <rect x="70" y="118" width="270" height="72" rx="10" fill="#385D90"/>
-  <text x="205" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Product lead</text>
+  <text x="205" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Product Lead</text>
   <text x="205" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Guides the model's design</text>
 
   <rect x="520" y="118" width="270" height="72" rx="10" fill="#385D90"/>
-  <text x="655" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Project lead</text>
+  <text x="655" y="150" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Project Lead</text>
   <text x="655" y="173" font-size="13" fill="#DCE8F5" text-anchor="middle">Guides the team's delivery</text>
 
   <!-- agree scope and priorities -->
@@ -80,14 +80,14 @@
     <rect x="707" y="531" width="203" height="56" rx="28"/>
   </g>
   <g font-size="14" font-weight="600" fill="#1F3A5F" text-anchor="middle">
-    <text x="185" y="396">Data steward</text>
-    <text x="480" y="396">Model zones*</text>
-    <text x="775" y="396">Model network*</text>
+    <text x="185" y="396">Data Steward</text>
+    <text x="480" y="396">Model Zones*</text>
+    <text x="775" y="396">Model Network*</text>
     <text x="185" y="480">Code/Repository</text>
     <text x="480" y="480">Estimation</text>
     <text x="775" y="480">Calibration/Validation</text>
-    <text x="151.5" y="564">Model application*</text>
-    <text x="370.5" y="564">User experience</text>
+    <text x="151.5" y="564">Model Application*</text>
+    <text x="370.5" y="564">User Experience</text>
     <text x="589.5" y="564">Outputs/Visualization</text>
     <text x="808.5" y="564">Standards/Documentation</text>
   </g>

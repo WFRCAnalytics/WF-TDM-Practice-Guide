@@ -44,16 +44,16 @@ Two leads share direction. The product lead guides the model's **design** (what 
 | Focus area | Covers |
 |---|---|
 | ***Data/Inputs*** | |
-| **Data steward** | Model input and observed data from source to model: the rights inventory and privacy rules, confirming an owner's terms before data is used or published ([6.3](#s6-3), [6.4](#s6-4)); receiving each SE data version from the land-use program and checking it before use; the scripts that turn source data into model-ready inputs and the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)); and the check before a repository is made public ([6.5](#s6-5)) |
-| **Model zones**\* | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
-| **Model network**\* | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
+| **Data Steward** | Model input and observed data from source to model: the rights inventory and privacy rules, confirming an owner's terms before data is used or published ([6.3](#s6-3), [6.4](#s6-4)); receiving each SE data version from the land-use program and checking it before use; the scripts that turn source data into model-ready inputs and the input provenance record ([2.1](development.md#s2-1), [1.6](sharing.md#s1-6)); and the check before a repository is made public ([6.5](#s6-5)) |
+| **Model Zones**\* | Zone system (TAZ and MAZ), districts, and crosswalks to Census geography and the previous zone system ([2.1](development.md#s2-1)) |
+| **Model Network**\* | Master highway network, project coding, and transit lines, kept in step with the adopted plan and TIP ([2.1](development.md#s2-1)) |
 | ***Building the model*** | |
 | **Code/Repository** | Model scripts, the development repository, and branch protection ([6.7](#s6-7)); the computing environment (Cube, the Python environment, run machines) ([4.1](release.md#s4-1)); regression testing of changes ([2.4](development.md#s2-4)) |
 | **Estimation** | Estimation of model parameters, the estimation reports, and the parameter register ([2.2](development.md#s2-2)) |
 | **Calibration/Validation** | Calibration plan and log, the target register, adoption of the calibration run ([2.3](development.md#s2-3)); the release calibration page and the Validation Report ([part 3](validation.md)); the change-impact report ([4.3](release.md#s4-3)) |
 | ***Use/Sharing*** | |
-| **Model application**\* | Scenario definitions and official runs ([2.1](development.md#s2-1) rule 4); run records and the release archive ([2.5](development.md#s2-5)); the hand-off of plan and program runs for air-quality conformity; forecast support, review of third-party runs, and forecast look-backs ([part 5](application.md)) |
-| **User experience** | How people set up, run, and understand the model: installation, the run interface and settings, error messages, and testing with users before each release |
+| **Model Application**\* | Scenario definitions and official runs ([2.1](development.md#s2-1) rule 4); run records and the release archive ([2.5](development.md#s2-5)); the hand-off of plan and program runs for air-quality conformity; forecast support, review of third-party runs, and forecast look-backs ([part 5](application.md)) |
+| **User Experience** | How people set up, run, and understand the model: installation, the run interface and settings, error messages, and testing with users before each release |
 | **Outputs/Visualization** | Output summaries, the calibration and validation site, dashboards, charts, and maps, each carrying the labels in [1.4](sharing.md#s1-4) |
 | **Standards/Documentation** | This guide, the documentation set ([4.2](release.md#s4-2)), labels and disclaimers ([1.4](sharing.md#s1-4), [1.5](sharing.md#s1-5)) |
 
