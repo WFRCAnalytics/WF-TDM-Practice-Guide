@@ -61,7 +61,7 @@ Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the
 | Time of day | Regional share of daily volume by period | Period by facility class | Hourly profiles |
 | VMT | Region; county | County × roadway class; vehicle class | Super district × facility type targets |
 | Screenlines | Major TDM screenlines (over 200,000 vehicles a day observed), total and each one | Smaller screenlines; special-purpose cordons (e.g. university); by vehicle class | By period |
-| Speeds and travel time | Region by period and facility class | Corridor travel-time comparisons | Google API origin-destination samples (check terms) |
+| Speeds and travel time | Region by period and facility class | County by period (county errors can cancel in the regional average); corridor travel-time comparisons | Google API origin-destination samples (check terms) |
 | Household model and auto ownership | Region and county distributions | PUMA; large district | Small district, city, TAZ |
 | Trip generation and distribution | Trips per household by purpose (region); trips per household, all purposes (county); average trip length by purpose; trip-length curves | County productions and attractions; intrazonal share; district flows | District-to-district matrices; home-based work by income × autos |
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
