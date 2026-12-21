@@ -43,7 +43,7 @@ Rules:
 ### Rules
 
 1. **Fix the groupings in advance and keep them across releases.** Choose them before results are known and publish the list. Stable groupings make misfit read as honest; changing them reads as selection. Any change needs a version note. How the observed data are classified is part of the grouping: when a target's classes come from another source (e.g. HPMS functional class), map them to the model's classes explicitly and publish the map. **Freeway** means the Interstates plus the other limited-access highways the model codes as freeways (in v10: SR-201 west of I-15, Legacy Parkway, and US-89 from Farmington to I-84), on both sides of the comparison.
-2. **Match openness to the scale the model claims.** The model claims reliability at regional, county, and major-corridor scales. Those are the headline results. Finer groupings are supporting evidence, not claims.
+2. **Match openness to the scale the model claims.** The model claims reliability at regional, county, and major-corridor scales. Those are the primary results. Finer groupings are supporting evidence, not claims.
 3. **Set a minimum size per group.** Report a group statistic (percent difference, %RMSE) only when the group has enough observations. Suggested minimums: 10 count stations, 5 screenline crossings, 50 unweighted survey records, 3 transit routes. Below that, show the individual points with no summary statistic, or merge the group into its parent. *These are suggestions, not FHWA thresholds; check against the FHWA manual before citing.*
 4. **Show error against volume.** Percent error on low-volume roads is high by nature. Group by volume band (e.g. under 5k, 5k to 10k, 10k to 25k, 25k to 50k, over 50k) and show a scatter or %RMSE by band, so local misfit is seen at its scale.
 5. **Single breakdowns are Level 2; combined breakdowns are Level 3.** County alone or functional class alone: Level 2. County × class × period × vehicle class: Level 3 working material, unless every cell meets rule 3.
@@ -53,19 +53,19 @@ Rules:
 
 ### Levels by topic
 
-Levels as defined in [1.2](sharing.md#s1-2): **Level 1** goes in the body of the Validation Report; **Level 2** in its appendix or interactive views; **Level 3** stays in working material.
+Levels are the information levels of [1.2](sharing.md#s1-2): **Level 1**, primary, the main calibration targets; **Level 2**, supporting checks; **Level 3**, working detail. Record-level data (Level 4) is never a check; checks use its aggregates.
 
 | Topic | Level 1 | Level 2 | Level 3 |
 |---|---|---|---|
 | Highway volumes (count stations) | Region and functional class: count, percent difference, %RMSE; %RMSE by volume band; scatter | County; area type; period; vehicle class (one at a time); station table ([3.3](#s3-3)) with calibration flag | Combined breakdowns; hourly profiles; parallel-corridor tuning |
 | Time of day | Regional share of daily volume by period | Period by facility class | Hourly profiles |
 | VMT | Region; county | County × roadway class; vehicle class | Super district × facility type targets |
-| Screenlines | Major TDM screenlines (over 200,000 vehicles a day observed), total and each one | Smaller screenlines; special-purpose cordons (e.g. university); by vehicle class | By period |
+| Screenlines | None: screenlines are compared with HPMS volumes, many of them estimates, and VMT and count stations already test volumes at Level 1 | Major TDM screenlines (over 200,000 vehicles a day observed), total and each one; smaller screenlines; special-purpose cordons (e.g. university); by vehicle class | By period |
 | Speeds and travel time | Region by period and facility class | County by period (county errors can cancel in the regional average); corridor travel-time comparisons | Google API origin-destination samples (check terms) |
 | Household model and auto ownership | Region and county distributions | PUMA; large district | Small district, city, TAZ |
 | Trip generation and distribution | Trips per household by purpose (region); trips per household, all purposes (county); average trip length by purpose; trip-length curves | County productions and attractions; intrazonal share; district flows | District-to-district matrices; home-based work by income × autos |
 | Mode choice | Region mode share by purpose; trip length by mode | Mode share by county and period; by vehicle ownership | District-level mode share |
-| Transit | Boardings by mode (commuter rail, light rail, BRT, bus); linked trips | Access mode shares; boardings by route group and period; light-rail station boardings; park-and-ride lot use | Commuter-rail station boardings (a breakdown of commuter-rail boardings, which Levels 1 and 2 cover); route and stop level; stop-to-stop flows |
+| Transit | Linked trips, all transit and by the trip's highest mode used; total boardings | Boardings by mode of the route boarded (commuter rail, light rail, BRT, bus); transfer ratio (boardings per linked trip) by highest mode used; access mode shares; boardings by route group and period; light-rail station boardings; park-and-ride lot use | Boardings by the trip's highest mode used (linked trips times the transfer ratio, which Levels 1 and 2 cover); commuter-rail station boardings (a breakdown of commuter-rail boardings, which Levels 1 and 2 cover); route and stop level; stop-to-stop flows |
 | Commercial vehicles | Region by class | By purpose | LOCUS-based tables (licensed) |
 | Calibration history | One-paragraph summary, linked to the release calibration page | Release calibration page ([3.4](#s3-4)): summary of rounds, final constants, adjustment factors | All other runs on the calibration and validation site, abandoned or hidden runs, run configs |
 | Observed data | Aggregates only | Aggregated survey tables meeting [3.2](#s3-2) rule 3 | Aggregates below the minimum group size; record-level data is Level 4 and stays in the restricted package |
@@ -174,10 +174,10 @@ A result moves into the Validation Report only when all of these hold:
 
 | Report section | Content | Level |
 |---|---|---|
-| 1. Summary | One page: what was compared, headline fit at region and functional-class level, targets met or missed, sensitivity tests rated Good, Watch, and Off, main limitations | Level 1 |
+| 1. Summary | One page: what was compared, overall fit at region and functional-class level, targets met or missed, sensitivity tests rated Good, Watch, and Off, main limitations | Level 1 |
 | 2. Data and method | Observed sources and years, day type, exclusions, matching rules, which data were used in calibration vs. held out, metrics and targets used; link to the parameter register ([2.2](development.md#s2-2)) | — |
 | 3. Calibration in brief | One paragraph: what was calibrated, to what data, and any adjustment large enough to affect how results should be used. Link to the release calibration page ([3.4](#s3-4)) for rounds, constants, and factors. | Level 1 |
-| 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts in the body, Level 2 tables in an appendix or interactive view. Every stage is listed; one with no comparison is reported as "not validated." | Levels 1 and 2 |
+| 4. Calibration checks by model stage | Household model, trip generation, distribution, mode choice, transit, assignment: Level 1 charts first, then Level 2 tables. Every stage is listed; one with no comparison is reported as "not validated." | Levels 1 and 2 |
 | 5. Independent validation | Results against data not used in calibration (held-out stations, speeds, route ridership), and the check against another year ([3.1](#s3-1) rule 6). If none exist, say so. | Levels 1 and 2 |
 | 6. Reviewed without scoring | What was reviewed but not scored, each with what it shows: diagnostics with no observed counterpart (convergence, toll stability), outputs with none (e.g. commercial vehicle trips, emissions model inputs), reasonableness checks ([3.1](#s3-1)), and comparisons shown against observed data without a check of their own. These show the model is consistent and behaves sensibly, not that it matches observed travel. Adjustments and tuning views stay on the calibration and validation site (below). | — |
 | 7. Known misfits | Outlier list with one-line reasons ([3.2](#s3-2) rule 6) | Level 2 |
@@ -185,7 +185,7 @@ A result moves into the Validation Report only when all of these hold:
 | 9. Review | Peer and partner review findings and responses ([3.7](#s3-7)) | — |
 | 10. Appropriate use and limits | Model-use notes ([1.3](sharing.md#s1-3)); the range of key input values the model was developed on (e.g. parking cost, fares, operating cost, density), so users can tell when a scenario goes beyond it | — |
 | 11. Next steps | Components to improve next, data needed, and planned work | — |
-| Appendix | Station table, screenline table, data dictionary for the tables | Level 2 |
+| Supporting tables | Station table, screenline table, data dictionary for the tables | Level 2 |
 
 ### What stays on the calibration and validation site only
 

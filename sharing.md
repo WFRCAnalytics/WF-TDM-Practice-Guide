@@ -22,9 +22,9 @@ Every piece of model information sits at one of four levels. Each document holds
 
 | Level | What it contains | Reader takeaway |
 |---|---|---|
-| **1. Headline** | Region, county, and major-corridor results; plain-language summaries; Level 1 validation metrics ([3.2](validation.md#s3-2)) | What the model says at the scale it claims to be reliable |
-| **2. Supporting** | Component-level detail: coefficients and rates, one-way breakdowns (county, facility class, period), station and screenline tables, change-impact detail | How the headline was produced and checked |
-| **3. Working** | Intermediate and abandoned runs, combined breakdowns, tuning views, link- and TAZ-level outputs, draft scenarios, code in development | How the work is being done; not for citation |
+| **1. Primary** | Region, county, and major-corridor results; plain-language summaries; the main calibration targets, the checks the Validation Report leads with ([3.2](validation.md#s3-2)) | What the model says at the scale it claims to be reliable |
+| **2. Supporting** | Component-level detail: coefficients and rates, one-way breakdowns (county, facility class, period), station and screenline tables, change-impact detail; supporting checks, which follow Level 1 in the Validation Report | How the primary results were produced and checked |
+| **3. Working** | Intermediate and abandoned runs, combined breakdowns, tuning views, link- and TAZ-level outputs, draft scenarios, code in development; detail checks, on the calibration and validation site's step pages | How the work is being done; not for citation |
 | **4. Restricted** | Record-level survey data, licensed data, partner data WFRC/MAG may not redistribute | Not published; held only in a restricted package or at its owner |
 
 : {tbl-colwidths="[20,50,30]"}
@@ -41,7 +41,7 @@ Every piece of model information sits at one of four levels. Each document holds
 | Estimation reports and parameter register | Where each parameter came from ([2.2](development.md#s2-2)) | 2 | Official | Process Report and related |
 | Release calibration page | How the released model was adjusted: targets, data used, rounds, final constants, every factor ([3.4](validation.md#s3-4)); frozen per version on the calibration and validation site | 2 | Official; Draft before release | Release calibration page |
 | Calibration plan and log | Targets, tolerances, changes, results ([2.3](development.md#s2-3)) | 2 | Official at release; working before | Process Report and related, or Calibration and validation site |
-| Validation Report | Fit, independent validation, sensitivity tests, review ([3.5](validation.md#s3-5)); generated from the calibration and validation site's data and published as a fixed snapshot per version | 1 in the body, 2 in the appendix | Official; Draft before release | Validation Report (released or before release) |
+| Validation Report | Fit, independent validation, sensitivity tests, review ([3.5](validation.md#s3-5)); generated from the calibration and validation site's data and published as a fixed snapshot per version | 1 first, then 2 | Official; Draft before release | Validation Report (released or before release) |
 | Change-impact report | How results moved from the previous version ([4.3](release.md#s4-3)) | 1 and 2 | Official | Process Report and related |
 | Calibration and validation site | Run pages and checks against targets; the source of the release calibration page and the Validation Report | 2 and 3 | Working material | Calibration and validation site |
 | Run records site | Records and outputs of model runs | 3 | Working material | Model runs site |
@@ -55,7 +55,7 @@ Every piece of model information sits at one of four levels. Each document holds
 
 1. **A document never holds a lower level than its row allows.** Level 4 data appears only in the restricted package or at its owner; other documents carry aggregates of it that meet the minimum group sizes ([3.2](validation.md#s3-2) rule 3).
 2. **Information moves up a level only through a gate.** Working material (Level 3) enters an official document only from the adopted run, in the standard groupings, with comparison labels ([3.5](validation.md#s3-5)).
-3. **Each level links down to the next,** so readers can trace a headline to its supporting detail and its working record: model home page to reports, reports to the calibration and validation site and run records.
+3. **Each level links down to the next,** so readers can trace a primary result to its supporting detail and its working record: model home page to reports, reports to the calibration and validation site and run records.
 4. **The disclaimer matches the level and status,** not the audience: anyone may read any document except the restricted package.
 
 ### Notes
